@@ -53,7 +53,7 @@ export default function MyWorkspacesCard() {
 	return (
 		<div className='bg-neutral-900 rounded-2xl p-5 space-y-3 border border-white/5'>
 			<div className='flex items-center gap-2'>
-				<Briefcase size={18} className='text-neutral-400' />
+				<Briefcase size={18} className='text-[var(--cp-primary,#22C55E)]' />
 				<h2 className='text-sm font-bold text-white'>Your workspaces</h2>
 			</div>
 			<ul className='space-y-2'>

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Building2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { cpApi } from '@/lib/cp-api';
 import { URLS } from '@/lib/const';
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store';
@@ -79,9 +80,9 @@ export default function WorkspaceInvitationsCard() {
 	if (invites.length === 0) return null;
 
 	return (
-		<div className='bg-neutral-900 rounded-2xl p-5 space-y-4 border border-emerald-500/30'>
+		<div className='bg-neutral-900 rounded-2xl p-5 space-y-4 border border-white/5'>
 			<div className='flex items-center gap-2'>
-				<Building2 size={18} className='text-emerald-400' />
+				<Building2 size={18} className='text-[var(--cp-primary,#22C55E)]' />
 				<h2 className='text-sm font-bold text-white'>
 					Workspace invitation{invites.length > 1 ? 's' : ''}
 				</h2>
@@ -103,20 +104,21 @@ export default function WorkspaceInvitationsCard() {
 							</p>
 						</div>
 						<div className='flex gap-2'>
-							<button
+							<Button
+								size='sm'
 								onClick={() => accept(invite)}
 								disabled={busyId === invite.id}
-								className='px-4 py-2 rounded-lg bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 disabled:opacity-50'
 							>
 								{busyId === invite.id ? 'Working...' : 'Accept'}
-							</button>
-							<button
+							</Button>
+							<Button
+								size='sm'
+								variant='ghost'
 								onClick={() => decline(invite)}
 								disabled={busyId === invite.id}
-								className='px-4 py-2 rounded-lg text-neutral-300 text-xs font-semibold hover:bg-white/5 disabled:opacity-50'
 							>
 								Decline
-							</button>
+							</Button>
 						</div>
 					</li>
 				))}
