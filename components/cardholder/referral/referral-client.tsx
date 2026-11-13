@@ -169,7 +169,7 @@ export default function ReferralClient({
   return (
     <div className="max-w-6xl mx-auto space-y-8 pb-12">
       {/* Hero & Referral Code Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-neutral-900 via-neutral-900/90 to-neutral-950 p-6 md:p-8 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-neutral-900 via-neutral-900/90 to-neutral-950 p-6 md:p-8 shadow-2xl">
         <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
         <div className="absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
 

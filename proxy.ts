@@ -14,6 +14,15 @@ function isProtectedPath(pathname: string) {
 	);
 }
 
+// Individuals (non-business accounts) may use a workspace they were invited to.
+// Organization creation, onboarding and the old invite pages stay business-only.
+// The API still enforces membership on every call.
+const BUSINESS_ONLY_CP_SEGMENTS = new Set(['org', 'onboarding', 'invites']);
+function isMemberWorkspacePath(pathname: string) {
+	const segment = pathname.split('/')[2];
+	return !!segment && !BUSINESS_ONLY_CP_SEGMENTS.has(segment);
+}
+
 export async function proxy(req: NextRequest) {
 	const { pathname } = req.nextUrl;
 
@@ -175,7 +184,7 @@ export async function proxy(req: NextRequest) {
 			}
 
 			// Non-business users cannot access protected Connect Plus routes
-			if (userType !== 'BUSINESS_USER' && pathname.startsWith('/cp') && !pathname.startsWith('/cp/public')) {
+			if (userType !== 'BUSINESS_USER' && pathname.startsWith('/cp') && !pathname.startsWith('/cp/public') && !isMemberWorkspacePath(pathname)) {
 				authLogger.log('PROXY', `Non-business user accessing ${pathname} -> redirecting to /dashboard`);
 				const response = NextResponse.redirect(new URL('/dashboard', req.nextUrl));
 				setCsrfCookie(response, req.cookies.get('csrf_token')?.value);

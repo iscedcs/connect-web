@@ -31,19 +31,83 @@ export interface CpWorkspace {
   updatedAt: string
 }
 
+export type CpMemberStatus = 'ACTIVE' | 'SUSPENDED' | 'REMOVED'
+
+/** Mirrors the paginated envelope returned by list endpoints (`paginateResult`). */
+export interface CpPaginated<T> {
+  data: T[]
+  meta: { total: number; page: number; limit: number; hasNext: boolean }
+}
+
+/** `CpStaffProfile` with its `member` relation, as returned by `/api/cp/staff`. */
 export interface CpStaffMember {
   id: string
-  workspaceId?: string
-  userId?: string
+  workspaceId: string
+  memberId: string
+  authUserId: string
   name: string
+  email: string | null
+  photo: string | null
+  jobTitle: string | null
+  department: string | null
+  phone: string | null
+  bio: string | null
+  staffNumber: string | null
+  createdAt: string
+  member: {
+    id: string
+    role: CpRole
+    status: CpMemberStatus
+    joinedAt: string | null
+  }
+}
+
+/** `CpWorkspaceInvite` as returned by `/api/cp/staff/invites`. */
+export interface CpStaffInvite {
+  id: string
   email: string
-  avatar?: string
-  jobTitle?: string
-  department?: string
   role: CpRole
-  status: 'ACTIVE' | 'SUSPENDED' | 'INACTIVE'
-  joinedAt?: string
-  createdAt?: string
+  status: string
+  expiresAt: string
+  createdAt: string
+  acceptedAt: string | null
+  updatedAt?: string
+}
+
+/** `POST /api/cp/public/invites/preview` — what an emailed invite link is for. */
+export interface CpInvitePreview {
+  workspaceName: string
+  inviterName: string
+  role: CpRole
+  email: string
+  expiresAt: string
+}
+
+/** `GET /api/cp/me/invites` — a pending invitation addressed to the signed-in account. */
+export interface CpMyInvite {
+  id: string
+  workspace: { id: string; slug: string; name: string }
+  role: CpRole
+  inviterName: string
+  createdAt: string
+  expiresAt: string
+}
+
+/** `POST /api/cp/me/invites/:id/accept` */
+export interface CpAcceptedInvite {
+  workspaceId: string
+  workspaceSlug: string
+  workspaceName: string
+  role: CpRole
+}
+
+/** One row of `GET /api/cp/my-workspaces`. */
+export interface CpMyWorkspaceMembership {
+  memberId: string
+  role: CpRole
+  status: string
+  joinedAt: string | null
+  workspace: { id: string; name: string; slug: string; status: string; organizationId: string }
 }
 
 export interface CpInvoice {

@@ -30,6 +30,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import ReferralCard from "@/components/pages/cardholder/home/referral-card";
 import ReferralStoreCard from "@/components/pages/cardholder/home/referral-store-card";
+import WorkspaceInvitationsCard from "@/components/pages/cardholder/home/workspace-invitations-card";
+import MyWorkspacesCard from "@/components/pages/cardholder/home/my-workspaces-card";
 
 export const metadata = generateMetadata({
 	title: "Dashboard",
@@ -197,6 +199,12 @@ export default async function DashboardPage({
 			{/* Content — mobile stacked / desktop single column */}
 			<div className="pt-80 space-y-10 lg:pt-4 lg:p-6">
 				<div className="space-y-10 lg:space-y-5">
+					{/* LYNCON Plus: invitations to accept + workspaces joined (render nothing when empty) */}
+					<section className="p-4 lg:p-0 space-y-4 empty:hidden">
+						<WorkspaceInvitationsCard />
+						<MyWorkspacesCard />
+					</section>
+
 					{/* Promo banner — mobile only */}
 					<section className="p-4 lg:hidden">
 						<PromoBanner

@@ -456,6 +456,14 @@ export const URLS = {
     one: "/api/cp/invites/{inviteId}",
     revoke: "/api/cp/invites/{inviteId}",
     resend: "/api/cp/invites/{inviteId}/resend",
+    // Public (no sign-in): what an emailed invite link is for.
+    preview: "/api/cp/public/invites/preview",
+  },
+  // Invitations addressed to the signed-in account (matched by email).
+  my_invites: {
+    all: "/api/cp/me/invites",
+    accept: "/api/cp/me/invites/{inviteId}/accept",
+    decline: "/api/cp/me/invites/{inviteId}/decline",
   },
   attendance: {
     check_in: "/api/cp/attendance/check-in",

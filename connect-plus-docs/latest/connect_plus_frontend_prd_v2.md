@@ -313,11 +313,16 @@ Figma frames: Employees list-item tap-through + profile screens. Shows name, rol
 
 API: `GET /api/cp/staff/{staffId}` · `PATCH /api/cp/staff/{staffId}/status` · `PATCH /api/cp/staff/{staffId}/role` (role change — present in `const.ts`, not covered in v1.0)
 
-### 7.4 Staff Invite Acceptance Flow (4 screens)
+### 7.4 Staff Invite Acceptance Flow (revised 2026-11-12)
 
-Figma frames: "AMG invited you to join their workspace" (email entry, step 1 of 3/4) → "Setup your password" (step 2, with live validation: lowercase, uppercase, number, min length) → "Enter OTP code" (step 3, 6-digit code sent to email) → "Edit your profile" (name, role display, profile photo, cover photo). Standalone, unauthenticated, accessed via invite link.
+Supersedes the original 4-screen mock (email → password → OTP → profile inside connect-web). Account creation now happens in the auth app; the invite is **accepted from the invitee's dashboard**. Spec: `connect-nest/docs/specs/staff-invite-onboarding.md`.
 
-API: underlying accept-invite call not itself listed in `const.ts` under a dedicated name — likely `webhooks.handle_invite_accepted` is backend-to-backend only, and the frontend flow submits through a different, currently-unlisted auth endpoint. Flag for backend confirmation (see §17).
+1. Email link → public landing `/cp/public/invite?token=…` (no sign-in). Calls `POST /api/cp/public/invites/preview { token }` and shows workspace, inviter, role and the invited email.
+2. **Continue** → auth app `/sign-up?email=…&accountType=individual&redirect_uri=…`. The auth app shows **Individual only** (no Business option), locks the email, and sends an existing account to sign-in. After auth the user lands on `/dashboard`.
+3. Dashboard shows a **Workspace invitation** card: `GET /api/cp/me/invites` (matched on the account email; never returns the token), **Accept** → `POST /api/cp/me/invites/{id}/accept` → `/cp/<slug>/dashboard`, or **Decline** → `POST /api/cp/me/invites/{id}/decline`. A **Your workspaces** card uses the existing `GET /api/cp/my-workspaces`.
+4. The inviter's Invitations card (Team screen) shows Pending / Accepted / Declined / Expired.
+
+Individuals are allowed into `/cp/<slug>/**` (not `/cp/org`, onboarding); the API enforces membership.
 
 ### 7.5 Invoices List
 
@@ -646,7 +651,7 @@ Every screen in §10 must be visually indistinguishable in component quality fro
 2. **Shop/Inventory/Orders**: `const.ts` has no product, inventory, or order endpoints at all, despite a fully designed CRUD flow (§7.13–§7.16). Needs a backend resource before frontend work starts.
 3. **Connect Cards & NFC Tap Landing**: v1.0 cited `GET/PATCH /api/cp/workspaces/:wsId/staff/cards` and `POST /api/cp/public/cards/:cardCode/tap` — neither exists in `const.ts`. Confirm whether these routes exist under different names, or haven't been built yet.
 4. **Workspace context resolution** (§6.3): no slug-filtered workspace lookup or "members/me" endpoint exists in `const.ts`. Confirm how the frontend is meant to resolve `slug → workspaceId → role/memberId`.
-5. **Staff invite acceptance submit endpoint** (§7.4): the 4-screen flow's final submission (email → password → OTP → profile) doesn't correspond to a clearly-named endpoint in the business section of `const.ts`. Confirm which endpoint(s) back it.
+5. ~~Staff invite acceptance submit endpoint (§7.4)~~ — **resolved 2026-11-12**: `URLS.my_invites.*` and `URLS.invites.preview`; see §7.4.
 6. **Chat attachment uploads** (§7.12): voice notes and images are clearly supported in the design; no upload endpoint is listed alongside `chat.send_message`. Confirm the upload path.
 7. **Company/organization edit surfaces**: `organization.update`/`archive` and `company_profile.update` are two different resources with no corresponding screens found anywhere in the exports beyond the read-only public profile (§8.1) — confirm both need dedicated settings screens (§10.13 covers one).
 8. **`const.ts` typos worth fixing at the source**: `company.public` has a stray trailing `}` in the path string (`.../appointments}`); the `appoinments` key is missing a "t". Neither breaks anything functionally but both are worth a quick cleanup pass so nobody copy-pastes the typo into new code.
