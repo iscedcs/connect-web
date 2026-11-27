@@ -272,6 +272,8 @@ The `[workspaceSlug]/layout.tsx` is responsible for resolving and storing the wo
 6. Render <CpShell>{children}</CpShell>
 ```
 
+**Update 2026-11-26:** `GET /api/cp/my-workspaces` items now include `staffProfileId` (the caller's own, or `null`), used for `GET /api/cp/analytics/staff/{staffId}`. Section visibility per role lives in `lib/cp-nav.ts`; the matrix and the role-specific dashboard are specified in `docs/specs/cp-dashboard-and-navigation.md`.
+
 ### 6.4 useCpRole Hook — Frontend RBAC
 
 Used for conditional rendering only. Never use for security — that is the backend's responsibility.

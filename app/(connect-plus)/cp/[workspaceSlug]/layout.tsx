@@ -1,11 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useParams, useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { useParams, usePathname, useRouter } from 'next/navigation'
+import { ShieldAlert } from 'lucide-react'
 import { cpApi } from '@/lib/cp-api'
 import { URLS } from '@/lib/const'
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store'
 import { CpShell } from '@/components/cp/layout/CpShell'
+import { CpEmptyState } from '@/components/cp/shared/CpEmptyState'
+import { canAccess, sectionFromPath } from '@/lib/cp-nav'
 import type { CpWorkspace } from '@/lib/types/cp'
 
 export default function WorkspaceSlugLayout({
@@ -19,6 +23,8 @@ export default function WorkspaceSlugLayout({
   const [loading, setLoading] = useState(true)
   const setContext = useCpWorkspaceStore((s) => s.setContext)
   const setBranding = useCpWorkspaceStore((s) => s.setBranding)
+  const role = useCpWorkspaceStore((s) => s.role)
+  const section = sectionFromPath(usePathname())
 
   useEffect(() => {
     if (!slug) return
@@ -68,8 +74,9 @@ export default function WorkspaceSlugLayout({
             map.set(ws.id, {
               ...(existing || ws),
               ...ws,
-              role: item.role || existing?.role || 'CREATOR',
+              role: item.role || existing?.role || 'STAFF',
               memberId: item.memberId || existing?.memberId,
+              staffProfileId: item.staffProfileId ?? existing?.staffProfileId,
             })
           }
         }
@@ -82,8 +89,9 @@ export default function WorkspaceSlugLayout({
             workspaceId: matched.id,
             workspaceSlug: matched.slug || slug,
             organizationId: matched.organizationId || '',
-            role: matched.role || 'WORKSPACE_ADMIN',
+            role: matched.role || 'STAFF',
             memberId: matched.memberId || '',
+            staffProfileId: matched.staffProfileId || undefined,
             workspaceName: matched.name,
             workspaceLogo: matched.logo,
           })
@@ -93,8 +101,9 @@ export default function WorkspaceSlugLayout({
             workspaceId: first.id,
             workspaceSlug: first.slug || slug,
             organizationId: first.organizationId || '',
-            role: first.role || 'WORKSPACE_ADMIN',
+            role: first.role || 'STAFF',
             memberId: first.memberId || '',
+            staffProfileId: first.staffProfileId || undefined,
             workspaceName: first.name,
             workspaceLogo: first.logo,
           })
@@ -142,5 +151,30 @@ export default function WorkspaceSlugLayout({
     )
   }
 
-  return <CpShell>{children}</CpShell>
+  // A typed URL must not open a screen this role has no data for.
+  const blocked = !!section && !canAccess(section, role)
+
+  return (
+    <CpShell>
+      {blocked ? (
+        <div className="p-4 lg:p-8 max-w-2xl mx-auto">
+          <CpEmptyState
+            icon={<ShieldAlert size={28} />}
+            title="Not available for your role"
+            description="Ask a workspace admin if you need access to this area."
+            action={
+              <Link
+                href={`/cp/${slug}/dashboard`}
+                className="px-5 py-2 rounded-full bg-white text-black text-xs font-bold hover:bg-neutral-200"
+              >
+                Back to overview
+              </Link>
+            }
+          />
+        </div>
+      ) : (
+        children
+      )}
+    </CpShell>
+  )
 }

@@ -10,6 +10,7 @@ import {
   Calendar,
   UserCheck,
   CreditCard,
+  Clock,
   ChevronRight,
   ChevronDown,
   Sparkles,
@@ -25,13 +26,14 @@ import {
 } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store'
+import { canAccess, type CpSection } from '@/lib/cp-nav'
 import { getCurrentUser } from '@/actions/auth'
 
 export function CpSidebar() {
   const params   = useParams()
   const pathname = usePathname()
   const slug     = (params?.workspaceSlug || params?.slug) as string
-  const { workspaceName, workspaceLogo } = useCpWorkspaceStore()
+  const { workspaceName, workspaceLogo, role } = useCpWorkspaceStore()
   const [user, setUser] = useState<any | null>(null)
 
   useEffect(() => {
@@ -40,21 +42,22 @@ export function CpSidebar() {
 
   // Core Workspace Navigation
   const workspaceItems = [
-    { icon: LayoutDashboard, label: 'Overview',              href: `/cp/${slug}/dashboard` },
-    { icon: Users,           label: 'Team Directory',        href: `/cp/${slug}/team` },
-    { icon: Receipt,         label: 'Invoices & Billing',    href: `/cp/${slug}/invoices` },
-    { icon: Calendar,        label: 'Appointments',          href: `/cp/${slug}/appointments` },
-    { icon: UserCheck,       label: 'Leads & CRM',           href: `/cp/${slug}/leads` },
-    { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
+    { section: 'dashboard' as CpSection,    icon: LayoutDashboard, label: 'Overview',           href: `/cp/${slug}/dashboard` },
+    { section: 'team' as CpSection,         icon: Users,           label: 'Team Directory',     href: `/cp/${slug}/team` },
+    { section: 'invoices' as CpSection,     icon: Receipt,         label: 'Invoices & Billing', href: `/cp/${slug}/invoices` },
+    { section: 'appointments' as CpSection, icon: Calendar,        label: 'Appointments',       href: `/cp/${slug}/appointments` },
+    { section: 'leads' as CpSection,        icon: UserCheck,       label: 'Leads & CRM',        href: `/cp/${slug}/leads` },
+    { section: 'attendance' as CpSection,   icon: Clock,           label: 'Attendance',         href: `/cp/${slug}/attendance` },
+    { section: 'cards' as CpSection,        icon: CreditCard,      label: 'LYNCON Cards',       href: `/cp/${slug}/cards` },
   ]
 
   // Account & Support Settings Navigation
   const accountItems = [
-    { CustomIcon: AccountSettingsIcon, label: 'Edit profile',           href: `/cp/${slug}/settings/company` },
-    { CustomIcon: AccountSettingsIcon, label: 'Account settings',       href: `/cp/${slug}/settings` },
-    { CustomIcon: NotificationIcon,    label: 'Notification settings',  href: `/cp/${slug}/settings` },
-    { CustomIcon: InviteIcon,          label: 'Invite a friend',        href: `/cp/${slug}/invites` },
-    { CustomIcon: ContactIcon,         label: 'Contact support',        href: `/cp/${slug}/chat` },
+    { CustomIcon: AccountSettingsIcon, label: 'Edit profile',           href: `/cp/${slug}/settings/company`, section: 'settings' as CpSection },
+    { CustomIcon: AccountSettingsIcon, label: 'Account settings',       href: `/cp/${slug}/settings`, section: 'settings' as CpSection },
+    { CustomIcon: NotificationIcon,    label: 'Notification settings',  href: `/cp/${slug}/settings`, section: 'settings' as CpSection },
+    { CustomIcon: InviteIcon,          label: 'Invite a friend',        href: `/cp/${slug}/invites`, section: 'invites' as CpSection },
+    { CustomIcon: ContactIcon,         label: 'Contact support',        href: `/cp/${slug}/chat`, section: 'chat' as CpSection },
     { CustomIcon: TermsIcon,           label: 'Terms of service',       href: '/terms' },
     { CustomIcon: PrivacyIcon,         label: 'Privacy policy',         href: '/privacy' },
   ]
@@ -96,7 +99,7 @@ export function CpSidebar() {
             Workspace
           </p>
           <nav className="space-y-1">
-            {workspaceItems.map((item) => {
+            {workspaceItems.filter((item) => canAccess(item.section, role)).map((item) => {
               const Icon = item.icon
               const active = isActive(item.href)
               return (
@@ -127,7 +130,7 @@ export function CpSidebar() {
             Account Settings
           </p>
           <nav className="space-y-1">
-            {accountItems.map((item) => {
+            {accountItems.filter((item) => !item.section || canAccess(item.section, role)).map((item) => {
               const { CustomIcon } = item
               const active = isActive(item.href)
               return (
@@ -174,7 +177,8 @@ export function CpSidebar() {
         className="p-3 border-t border-[var(--cp-border,#222222)] bg-[#111111] shrink-0"
       >
         <Link
-          href="/cp/org"
+          // The organization dashboard is the owner's; everyone else goes home.
+          href={role === 'CREATOR' ? '/cp/org' : '/dashboard'}
           className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 transition-colors"
         >
           <div className="w-7 h-7 rounded-full bg-[#10B981] flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-sm">

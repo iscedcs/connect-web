@@ -412,6 +412,9 @@ export const URLS = {
     invoices: "/api/cp/analytics/invoices",
     staff: "/api/cp/analytics/staff/{staffId}",
   },
+  connect_cards: {
+    analytics: "/api/cp/staff/cards/analytics",
+  },
   organization_subscriptions: {
     active: "/api/cp/organizations/me/subscription",
     upgrade: "/api/cp/organizations/me/subscription/upgrade",

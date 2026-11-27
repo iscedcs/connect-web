@@ -65,7 +65,7 @@ export default function LeadsPipelinePage() {
   async function handleValidate(leadId: string) {
     try {
       const url = URLS.leads.validate.replace('{leadId}', leadId)
-      await cpApi.post(url)
+      await cpApi.patch(url)
       alert('Lead validated successfully!')
       loadLeads()
     } catch (err: any) {
@@ -79,7 +79,7 @@ export default function LeadsPipelinePage() {
     setProcessing(true)
     try {
       const url = URLS.leads.reject.replace('{leadId}', rejectingLead.id)
-      await cpApi.post(url, {
+      await cpApi.patch(url, {
         reason: rejectReason.trim() || 'Unresponsive / Duplicate',
       })
       alert('Lead rejected')

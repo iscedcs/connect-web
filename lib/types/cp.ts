@@ -27,6 +27,7 @@ export interface CpWorkspace {
   organizationId: string
   role?: CpRole
   memberId?: string
+  staffProfileId?: string | null
   createdAt: string
   updatedAt: string
 }
@@ -104,10 +105,20 @@ export interface CpAcceptedInvite {
 /** One row of `GET /api/cp/my-workspaces`. */
 export interface CpMyWorkspaceMembership {
   memberId: string
+  /** The caller's own staff profile id (null for owner rows without one). */
+  staffProfileId: string | null
   role: CpRole
   status: string
   joinedAt: string | null
   workspace: { id: string; name: string; slug: string; status: string; organizationId: string }
+}
+
+/** The parts of `GET /api/cp/analytics/staff/{staffId}` the dashboard shows. */
+export interface CpStaffMetrics {
+  attendance: { totalDays: number }
+  clients: { assignedCount: number }
+  appointments: { total: number }
+  invoices: { createdCount: number }
 }
 
 export interface CpInvoice {
@@ -280,21 +291,6 @@ export interface CpNotification {
   read: boolean
   actionUrl?: string
   createdAt: string
-}
-
-export interface CpAnalytics {
-  profileViews: number
-  followers?: number
-  taps?: number
-  tapCount?: number
-  leadsCaptured?: number
-  activeDevices?: number
-  activeStaff?: number
-  trends?: {
-    profileViews: number
-    followers: number
-    tapCount: number
-  }
 }
 
 export interface CpInvite {

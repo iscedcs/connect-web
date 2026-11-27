@@ -1,14 +1,6 @@
 ﻿import type { AuditLog } from "@/lib/types/cp";
 
 // â”€â”€ Fallback dashboard activities (shown while audit logs load or if empty) â”€â”€
-export const FALLBACK_ACTIVITIES: Array<{ title: string; time: string }> = [
-  { title: "Invoice #1234587 paid", time: "2 hours ago" },
-  { title: "New team member added: Donna...", time: "5 hours ago" },
-  { title: "Product 'Apple iMac 27\"' updated", time: "1 day ago" },
-  { title: "Appointment with Ralph Edwards", time: "2 days ago" },
-  { title: "Invoice #1846320 sent to Flowbite...", time: "3 days ago" },
-];
-
 // â”€â”€ Format an audit log entry into a human-readable activity title â”€â”€
 export function formatAuditAction(
   log: Partial<AuditLog> & Record<string, any>,

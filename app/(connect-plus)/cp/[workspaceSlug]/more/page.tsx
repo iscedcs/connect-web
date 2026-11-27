@@ -21,9 +21,10 @@ import {
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store'
 import { getCurrentUser } from '@/actions/auth'
 import { CpPageHeader } from '@/components/cp/shared/CpPageHeader'
+import { canAccess, sectionFromPath } from '@/lib/cp-nav'
 
 export default function MobileMorePage() {
-  const { workspaceSlug, workspaceName } = useCpWorkspaceStore()
+  const { workspaceSlug, workspaceName, role } = useCpWorkspaceStore()
   const [user, setUser] = useState<UserInfo | null>(null)
 
   useEffect(() => {
@@ -67,6 +68,16 @@ export default function MobileMorePage() {
     },
   ]
 
+  // Show only what this role can use; the organization dashboard is owner-only.
+  const visibleGroups = navGroups.map((group) => ({
+    ...group,
+    items: group.items.filter((item) => {
+      if (item.href === '/cp/org') return role === 'CREATOR'
+      const section = sectionFromPath(item.href)
+      return !section || canAccess(section, role)
+    }),
+  }))
+
   return (
     <div className="p-4 space-y-6 max-w-lg mx-auto pb-24">
       <CpPageHeader
@@ -101,7 +112,7 @@ export default function MobileMorePage() {
       </div>
 
       {/* Navigation Sections */}
-      {navGroups.map((group) => (
+      {visibleGroups.map((group) => (
         <div key={group.title} className="space-y-2">
           <p className="px-1 text-[10px] font-semibold uppercase tracking-widest text-[var(--cp-text-3,#666)]">
             {group.title}

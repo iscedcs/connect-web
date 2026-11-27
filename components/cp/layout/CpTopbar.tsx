@@ -1,10 +1,11 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Bell, Search, LogOut, Settings, Building, ArrowLeft, Image as ImageIcon, Mail } from 'lucide-react'
+import { Bell, Search, LogOut, Settings, Building, ArrowLeft, Mail } from 'lucide-react'
 import { usePathname, useParams } from 'next/navigation'
 import Link from 'next/link'
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store'
+import { canAccess } from '@/lib/cp-nav'
 import { getCurrentUser } from '@/actions/auth'
 import {
   DropdownMenu,
@@ -32,7 +33,7 @@ export function CpTopbar() {
   const pathname = usePathname()
   const params   = useParams()
   const slug     = (params?.workspaceSlug || params?.slug) as string
-  const { workspaceName } = useCpWorkspaceStore()
+  const { workspaceName, role } = useCpWorkspaceStore()
   const [user, setUser] = useState<UserInfo | null>(null)
 
   useEffect(() => {
@@ -70,30 +71,24 @@ export function CpTopbar() {
       </div>
 
       <div className="flex items-center gap-3 ml-auto">
-        {/* Media / Gallery Icon */}
-        <button
-          className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
-          aria-label="Media"
-        >
-          <ImageIcon size={18} />
-        </button>
-
         {/* Notification bell */}
         <button
           className="relative p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
           aria-label="Notifications"
         >
           <Bell size={18} />
-          <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#10B981]" />
         </button>
 
         {/* Mail / Message Icon */}
-        <button
-          className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
-          aria-label="Messages"
-        >
-          <Mail size={18} />
-        </button>
+        {slug && canAccess('chat', role) && (
+          <Link
+            href={`/cp/${slug}/chat`}
+            className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+            aria-label="Messages"
+          >
+            <Mail size={18} />
+          </Link>
+        )}
 
         {/* User profile dropdown menu */}
         <DropdownMenu>
@@ -132,7 +127,7 @@ export function CpTopbar() {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator className="bg-[var(--cp-border,#222)]" />
-            {slug && (
+            {slug && canAccess('settings', role) && (
               <DropdownMenuItem asChild>
                 <Link
                   href={`/cp/${slug}/settings`}
@@ -143,15 +138,17 @@ export function CpTopbar() {
                 </Link>
               </DropdownMenuItem>
             )}
-            <DropdownMenuItem asChild>
-              <Link
-                href="/cp/org"
-                className="flex items-center gap-2 cursor-pointer hover:bg-[var(--cp-surface-2)] text-xs py-2"
-              >
-                <Building size={14} className="text-[var(--cp-text-3)]" />
-                <span>Organization Dashboard</span>
-              </Link>
-            </DropdownMenuItem>
+            {role === 'CREATOR' && (
+              <DropdownMenuItem asChild>
+                <Link
+                  href="/cp/org"
+                  className="flex items-center gap-2 cursor-pointer hover:bg-[var(--cp-surface-2)] text-xs py-2"
+                >
+                  <Building size={14} className="text-[var(--cp-text-3)]" />
+                  <span>Organization Dashboard</span>
+                </Link>
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem asChild>
               <Link
                 href="/dashboard"

@@ -4,16 +4,14 @@ import React from 'react'
 import Link from 'next/link'
 import { useParams, usePathname } from 'next/navigation'
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store'
+import { canAccess, type CpSection } from '@/lib/cp-nav'
 
 interface WorkspaceHeroHeaderProps {
   coverImage?: string
   logoImage?: string
   name?: string
   location?: string
-  category?: string
   activeTab?: 'overview' | 'team' | 'invoices' | 'appointments'
-  onSendMoney?: () => void
-  onClientsClick?: () => void
 }
 
 const FALLBACK_COVER = '/cover-image.png'
@@ -22,16 +20,13 @@ export function WorkspaceHeroHeader({
   coverImage,
   logoImage,
   name,
-  location = 'California, United States',
-  category = 'Coffee shop',
+  location,
   activeTab,
-  onSendMoney,
-  onClientsClick,
 }: WorkspaceHeroHeaderProps) {
   const params = useParams()
   const pathname = usePathname()
   const slug = (params?.workspaceSlug || params?.slug) as string
-  const { workspaceName, workspaceLogo, workspaceCover } = useCpWorkspaceStore()
+  const { workspaceName, workspaceLogo, workspaceCover, role } = useCpWorkspaceStore()
 
   // Prop wins (page already fetched the profile), then the workspace-wide
   // branding resolved in the layout, then the bundled placeholder. Remote
@@ -40,11 +35,11 @@ export function WorkspaceHeroHeader({
   const resolvedCover = coverImage || workspaceCover || FALLBACK_COVER
 
   const tabs = [
-    { label: 'Overview', href: `/cp/${slug}/dashboard`, key: 'overview' },
-    { label: 'Team', href: `/cp/${slug}/team`, key: 'team' },
-    { label: 'Invoices', href: `/cp/${slug}/invoices`, key: 'invoices' },
-    { label: 'Appointments', href: `/cp/${slug}/appointments`, key: 'appointments' },
-  ]
+    { section: 'dashboard' as CpSection, label: 'Overview', href: `/cp/${slug}/dashboard`, key: 'overview' },
+    { section: 'team' as CpSection, label: 'Team', href: `/cp/${slug}/team`, key: 'team' },
+    { section: 'invoices' as CpSection, label: 'Invoices', href: `/cp/${slug}/invoices`, key: 'invoices' },
+    { section: 'appointments' as CpSection, label: 'Appointments', href: `/cp/${slug}/appointments`, key: 'appointments' },
+  ].filter((tab) => canAccess(tab.section, role))
 
   function currentIsActive(tabKey: string, href: string) {
     if (activeTab) return activeTab === tabKey
@@ -92,24 +87,20 @@ export function WorkspaceHeroHeader({
           <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
             {name || workspaceName || 'Workspace'}
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-400 font-medium mt-1">
-            {location} &bull; {category}
-          </p>
+          {location && (
+            <p className="text-xs sm:text-sm text-neutral-400 font-medium mt-1">{location}</p>
+          )}
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            onClick={onSendMoney || (() => alert('Send money modal opening...'))}
-            className="px-5 py-2.5 rounded-full bg-white text-black font-bold text-xs sm:text-sm hover:bg-neutral-200 transition-colors shadow-sm cursor-pointer"
-          >
-            Send money
-          </button>
-          <Link
-            href={`/cp/${slug}/clients`}
-            className="px-5 py-2.5 rounded-full bg-white/10 text-white font-semibold text-xs sm:text-sm border border-white/20 hover:bg-white/20 transition-colors cursor-pointer"
-          >
-            Clients
-          </Link>
+          {canAccess('clients', role) && (
+            <Link
+              href={`/cp/${slug}/clients`}
+              className="px-5 py-2.5 rounded-full bg-white/10 text-white font-semibold text-xs sm:text-sm border border-white/20 hover:bg-white/20 transition-colors cursor-pointer"
+            >
+              Clients
+            </Link>
+          )}
         </div>
       </div>
 

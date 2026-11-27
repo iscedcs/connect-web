@@ -64,7 +64,7 @@ export default function InvoiceDetailPage() {
     setProcessing(true)
     try {
       const url = URLS.invoices.send.replace('{invoiceId}', invoiceId)
-      await cpApi.post(url)
+      await cpApi.patch(url)
       alert('Invoice email sent to client!')
       fetchInvoice()
     } catch (err: any) {
@@ -78,7 +78,7 @@ export default function InvoiceDetailPage() {
     setProcessing(true)
     try {
       const url = URLS.invoices.paid.replace('{invoiceId}', invoiceId)
-      await cpApi.post(url)
+      await cpApi.patch(url)
       alert('Invoice marked as paid!')
       fetchInvoice()
     } catch (err: any) {
@@ -93,7 +93,7 @@ export default function InvoiceDetailPage() {
     setProcessing(true)
     try {
       const url = URLS.invoices.cancel.replace('{invoiceId}', invoiceId)
-      await cpApi.post(url)
+      await cpApi.patch(url)
       alert('Invoice cancelled!')
       fetchInvoice()
     } catch (err: any) {
