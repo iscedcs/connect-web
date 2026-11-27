@@ -121,35 +121,61 @@ export interface CpStaffMetrics {
   invoices: { createdCount: number }
 }
 
-export interface CpInvoice {
-  id: string
-  workspaceId?: string
-  invoiceNumber: string
-  clientId?: string
-  clientName?: string
-  clientEmail?: string
-  lineItems: CpLineItem[]
-  subtotal: number
-  tax: number
-  discount?: number
-  shipping?: number
-  total: number
-  status: 'DRAFT' | 'SENT' | 'UNPAID' | 'PAID' | 'OVERDUE' | 'CANCELLED'
-  dueDate?: string
-  instructions?: string
-  payTo?: string
-  createdById?: string
-  createdByName?: string
-  createdAt: string
-  updatedAt?: string
+export type CpInvoiceStatus = 'DRAFT' | 'SENT' | 'PAID' | 'OVERDUE' | 'CANCELLED'
+
+/** From Settings -> Company. */
+export interface CpInvoiceDefaults {
+  dueDays?: number
+  currency?: string
+  notes?: string
+  bankDetails?: { bankName?: string; accountName?: string; accountNumber?: string }
 }
 
-export interface CpLineItem {
-  id?: string
+/** Money and quantities are decimals serialised as strings. */
+export interface CpInvoiceItem {
+  id: string
   description: string
-  quantity: number
-  unitPrice: number
-  total: number
+  quantity: string
+  unitPrice: string
+  total: string
+  order: number
+}
+
+/** As returned by `/api/cp/invoices`. */
+export interface CpInvoice {
+  id: string
+  invoiceNumber: string
+  status: CpInvoiceStatus
+  clientId: string
+  createdByStaffId: string | null
+  dueDate: string | null
+  notes: string | null
+  totalAmount: string
+  taxAmount: string | null
+  discountAmount: string | null
+  currency: string
+  sentAt: string | null
+  paidAt: string | null
+  paidVia: string | null
+  externalRef: string | null
+  createdAt: string
+  items: CpInvoiceItem[]
+  client: {
+    id: string
+    name: string
+    email: string | null
+    phone: string | null
+    assignedStaffId: string | null
+  }
+  workspace?: {
+    name: string
+    companyProfile: {
+      name: string | null
+      contactEmail: string | null
+      contactPhone: string | null
+      invoiceDefaults?: CpInvoiceDefaults | null
+    } | null
+  }
 }
 
 export type CpAppointmentStatus =

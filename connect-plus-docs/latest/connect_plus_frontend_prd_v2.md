@@ -276,6 +276,8 @@ The `[workspaceSlug]/layout.tsx` is responsible for resolving and storing the wo
 
 **Update 2026-11-26 (leads, appointments, attendance):** `GET /api/cp/leads` accepts `search`. Appointment delete is `DELETE /api/cp/appointments/{id}` (there is no `/cancel` route). Staff may open and change only their own appointments, book only for themselves, and convert/reject only leads assigned to them. Converting a lead no longer emails a client invitation. Attendance correction requires `overrideReason`. Spec: `docs/specs/cp-leads-appointments-attendance.md`.
 
+**Update 2026-11-27 (invoices):** an invoice of another business is `404`; the owner has admin rights. Create/update take `items[{description, quantity, unitPrice}]` with decimal **strings**, plus `taxAmount` and `discountAmount`. Staff use `/api/cp/invoices/assigned`. CSV export and PDF download go through dedicated file routes (`app/api/cp/invoices/**`), not the JSON proxy. "Send" only marks the invoice sent; nothing is emailed. `mark-paid` (from Sent/Overdue) and `cancel` (from Draft/Sent/Overdue) answer `409` otherwise; invalid amounts answer `400`. The PDF is generated on download once sent (`404` before) for admins, the client, and staff assigned to that client; `pdfUrl` is no longer returned. Spec: `docs/specs/cp-invoices.md`.
+
 ### 6.4 useCpRole Hook — Frontend RBAC
 
 Used for conditional rendering only. Never use for security — that is the backend's responsibility.

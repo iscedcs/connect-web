@@ -33,7 +33,7 @@ const ACCESS: Record<CpSection, CpRole[]> = {
   dashboard: EVERYONE,
   more: EVERYONE,
   team: MANAGERS,
-  invoices: MANAGERS,
+  invoices: TEAM, // staff: their assigned clients only
   appointments: EVERYONE,
   leads: TEAM,
   clients: MANAGERS,
