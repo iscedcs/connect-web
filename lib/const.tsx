@@ -502,7 +502,7 @@ export const URLS = {
     create: "/api/cp/appointments",
     one: "/api/cp/appointments/{id}",
     update: "/api/cp/appointments/{id}",
-    cancel: "/api/cp/appointments/{id}/cancel",
+    cancel: "/api/cp/appointments/{id}", // DELETE
     update_appointment_status: "/api/cp/appointments/{id}/status",
   },
   invoices: {

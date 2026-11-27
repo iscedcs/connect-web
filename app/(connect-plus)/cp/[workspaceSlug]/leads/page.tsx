@@ -1,259 +1,244 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import {
-  Users,
-  Search,
-  CheckCircle2,
-  XCircle,
-  UserPlus,
-  Trash2,
-  Clock,
-  Filter,
-} from 'lucide-react'
+import Link from 'next/link'
+import { toast } from 'sonner'
+import { Search, Users } from 'lucide-react'
 import { cpApi } from '@/lib/cp-api'
 import { URLS } from '@/lib/const'
+import { isCpManager } from '@/lib/cp-nav'
+import { usePagedList } from '@/hooks/cp/usePagedList'
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store'
 import { CpPageHeader } from '@/components/cp/shared/CpPageHeader'
-import { Dialog } from '@/components/cp/shared/Dialog'
-import type { CpLead } from '@/lib/types/cp'
+import { CpListState } from '@/components/cp/shared/CpListState'
+import { CpEmptyState } from '@/components/cp/shared/CpEmptyState'
+import { CpConfirmDialog } from '@/components/cp/shared/CpConfirmDialog'
+import { LeadRow } from '@/components/cp/leads/LeadRow'
+import type { CpLead, CpLeadStatus, CpPaginated, CpStaffMember } from '@/lib/types/cp'
 
-export default function LeadsPipelinePage() {
-  const { workspaceId } = useCpWorkspaceStore()
-  const [leads, setLeads] = useState<CpLead[]>([])
-  const [loading, setLoading] = useState(true)
+const FILTERS: Array<{ value: CpLeadStatus | 'ALL'; label: string }> = [
+  { value: 'ALL', label: 'All' },
+  { value: 'NEW', label: 'New' },
+  { value: 'CONTACTED', label: 'Contacted' },
+  { value: 'CONVERTED', label: 'Converted' },
+  { value: 'REJECTED', label: 'Rejected' },
+]
+
+type Pending = { lead: CpLead; action: 'convert' | 'reject' | 'delete' } | null
+
+export default function LeadsPage() {
+  const { workspaceSlug, role, staffProfileId } = useCpWorkspaceStore()
+  const manager = isCpManager(role)
+
   const [search, setSearch] = useState('')
-  const [rejectingLead, setRejectingLead] = useState<CpLead | null>(null)
-  const [rejectReason, setRejectReason] = useState('')
-  const [processing, setProcessing] = useState(false)
-
-  function loadLeads() {
-    if (!workspaceId) return
-    setLoading(true)
-    cpApi
-      .get<{ leads: CpLead[] }>(URLS.leads.all)
-      .then((res) => setLeads(res.data.leads || []))
-      .catch(() => {
-        setLeads([
-          {
-            id: 'lead-1',
-            name: 'Alexander Wright',
-            email: 'alex.w@enterprise.com',
-            phone: '+234 801 234 5678',
-            status: 'NEW',
-            source: 'NFC Tap',
-            createdAt: new Date().toISOString(),
-          },
-          {
-            id: 'lead-2',
-            name: 'Victoria Vance',
-            email: 'v.vance@techcorp.io',
-            phone: '+234 802 987 6543',
-            status: 'VALIDATED',
-            source: 'Public Booking',
-            createdAt: new Date(Date.now() - 86400000).toISOString(),
-          },
-        ])
-      })
-      .finally(() => setLoading(false))
-  }
+  const [debounced, setDebounced] = useState('')
+  const [filter, setFilter] = useState<CpLeadStatus | 'ALL'>('ALL')
+  const [team, setTeam] = useState<CpStaffMember[]>([])
+  const [pending, setPending] = useState<Pending>(null)
+  const [reason, setReason] = useState('')
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    loadLeads()
-  }, [workspaceId])
+    const timer = setTimeout(() => setDebounced(search.trim()), 300)
+    return () => clearTimeout(timer)
+  }, [search])
 
-  async function handleValidate(leadId: string) {
-    try {
-      const url = URLS.leads.validate.replace('{leadId}', leadId)
-      await cpApi.patch(url)
-      alert('Lead validated successfully!')
-      loadLeads()
-    } catch (err: any) {
-      alert(err.message || 'Failed to validate lead')
-    }
-  }
+  const list = usePagedList<CpLead>(role ? URLS.leads.all : null, {
+    limit: 20,
+    status: filter === 'ALL' ? undefined : filter,
+    search: debounced || undefined,
+  })
 
-  async function handleRejectSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    if (!rejectingLead) return
-    setProcessing(true)
-    try {
-      const url = URLS.leads.reject.replace('{leadId}', rejectingLead.id)
-      await cpApi.patch(url, {
-        reason: rejectReason.trim() || 'Unresponsive / Duplicate',
+  // Only owners and admins may list the team (to assign leads).
+  useEffect(() => {
+    if (!manager) return
+    cpApi
+      .get<CpPaginated<CpStaffMember>>(URLS.staffs.staff, {
+        params: { limit: 100, status: 'ACTIVE' },
       })
-      alert('Lead rejected')
-      setRejectingLead(null)
-      setRejectReason('')
-      loadLeads()
-    } catch (err: any) {
-      alert(err.message || 'Failed to reject lead')
-    } finally {
-      setProcessing(false)
-    }
-  }
+      .then((res) => setTeam(res.data.data))
+      .catch((err) => toast.error(err instanceof Error ? err.message : 'Could not load the team'))
+  }, [manager])
 
-  async function handleDelete(leadId: string) {
-    if (!confirm('Are you sure you want to delete this lead record?')) return
+  async function assign(lead: CpLead, assignedStaffId: string) {
     try {
-      const url = URLS.leads.temporal_delete.replace('{leadId}', leadId)
-      await cpApi.delete(url)
-      loadLeads()
-    } catch (err: any) {
-      alert(err.message || 'Failed to delete lead')
+      await cpApi.patch(
+        URLS.leads.assign.replace('{leadId}', lead.id),
+        assignedStaffId ? { assignedStaffId } : {},
+      )
+      toast.success(assignedStaffId ? 'Lead assigned' : 'Lead unassigned')
+      list.reload()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not assign the lead')
     }
   }
 
-  const filteredLeads = leads.filter(
-    (l) =>
-      l.name.toLowerCase().includes(search.toLowerCase()) ||
-      (l.email && l.email.toLowerCase().includes(search.toLowerCase())),
-  )
+  async function confirmPending() {
+    if (!pending) return
+    const { lead, action } = pending
+    setBusy(true)
+    try {
+      if (action === 'convert') {
+        await cpApi.patch(URLS.leads.validate.replace('{leadId}', lead.id))
+        toast.success(`${lead.name} is now a client`)
+      } else if (action === 'reject') {
+        await cpApi.patch(
+          URLS.leads.reject.replace('{leadId}', lead.id),
+          reason.trim() ? { reason: reason.trim() } : {},
+        )
+        toast.success('Lead rejected')
+      } else {
+        await cpApi.delete(URLS.leads.temporal_delete.replace('{leadId}', lead.id))
+        toast.success('Lead deleted')
+      }
+      setPending(null)
+      setReason('')
+      list.reload()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Action failed')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const filtered = filter !== 'ALL' || debounced !== ''
 
   return (
-    <div className="p-4 lg:p-8 max-w-7xl mx-auto space-y-8">
-      {/* Header */}
+    <div className="p-4 lg:p-8 max-w-7xl mx-auto space-y-6">
       <CpPageHeader
-        title="Lead Pipeline & Capture"
-        subtitle="Validate incoming business leads captured via NFC cards, QR codes, and public profile booking"
+        title="Leads"
+        subtitle="People who reached you through your cards and public page"
       />
 
-      {/* Search & Stats Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[var(--cp-surface,#141414)] p-4 rounded-xl border border-[var(--cp-border,#222)]">
-        <div className="relative w-full sm:w-80">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--cp-text-3,#666)]" />
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="relative w-full lg:w-80">
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500" />
           <input
             type="text"
-            placeholder="Search leads by name or email..."
+            placeholder="Search name, email or phone"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-1,#FFF)] border border-[var(--cp-border,#333)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl bg-[#141414] text-white border border-[#222222] outline-none focus:border-neutral-600"
           />
         </div>
-
-        <div className="text-xs text-[var(--cp-text-2,#AAA)]">
-          Total Leads: <strong className="text-[var(--cp-text-1,#FFF)]">{leads.length}</strong>
+        <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+          {FILTERS.map((option) => (
+            <button
+              key={option.value}
+              onClick={() => setFilter(option.value)}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${
+                filter === option.value
+                  ? 'bg-white text-black'
+                  : 'text-neutral-400 border border-[#222222] hover:text-white'
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Leads Table */}
-      <div className="rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] overflow-hidden">
-        {loading ? (
-          <div className="p-8 text-center text-xs text-[var(--cp-text-2,#888)]">Loading lead pipeline...</div>
-        ) : filteredLeads.length === 0 ? (
-          <div className="p-8 text-center text-xs text-[var(--cp-text-2,#888)]">No leads found in pipeline.</div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-3,#777)] uppercase text-[10px] font-bold border-b border-[var(--cp-border,#222)]">
-                <tr>
-                  <th className="px-4 py-3">Lead Contact</th>
-                  <th className="px-4 py-3">Source Channel</th>
-                  <th className="px-4 py-3">Captured On</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--cp-border,#222)] text-[var(--cp-text-2,#AAA)]">
-                {filteredLeads.map((lead) => (
-                  <tr key={lead.id} className="hover:bg-[var(--cp-surface-2,#1A1A1A)]/50 transition-colors">
-                    <td className="px-4 py-3.5">
-                      <div className="font-bold text-[var(--cp-text-1,#FFF)]">{lead.name}</div>
-                      <div className="text-[10px] text-[var(--cp-text-3,#666)]">{lead.email || lead.phone || 'No contact'}</div>
-                    </td>
-                    <td className="px-4 py-3.5 text-[var(--cp-text-2,#AAA)]">{lead.source || 'Direct Tap'}</td>
-                    <td className="px-4 py-3.5 text-[var(--cp-text-3,#666)]">
-                      {new Date(lead.createdAt).toLocaleDateString()}
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <span
-                        className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
-                          lead.status === 'VALIDATED'
-                            ? 'bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)]'
-                            : lead.status === 'REJECTED'
-                            ? 'bg-red-500/10 text-red-400'
-                            : 'bg-amber-500/10 text-amber-400'
-                        }`}
-                      >
-                        {lead.status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3.5 text-right whitespace-nowrap">
-                      <div className="flex items-center justify-end gap-2">
-                        {lead.status !== 'VALIDATED' && (
-                          <button
-                            onClick={() => handleValidate(lead.id)}
-                            className="p-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] hover:bg-[var(--cp-primary,#10B981)]/20 transition-colors"
-                            title="Validate Lead"
-                          >
-                            <CheckCircle2 size={16} />
-                          </button>
-                        )}
-                        {lead.status !== 'REJECTED' && (
-                          <button
-                            onClick={() => setRejectingLead(lead)}
-                            className="p-1.5 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors"
-                            title="Reject Lead"
-                          >
-                            <XCircle size={16} />
-                          </button>
-                        )}
-                        <button
-                          onClick={() => handleDelete(lead.id)}
-                          className="p-1.5 rounded-lg text-[var(--cp-text-3,#666)] hover:text-red-400 transition-colors"
-                          title="Delete Lead"
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+      {!list.loading && !list.error && (
+        <p className="text-xs text-neutral-500">
+          {list.total} lead{list.total === 1 ? '' : 's'}
+        </p>
+      )}
 
-      {/* Lead Reject Modal */}
-      <Dialog
-        open={!!rejectingLead}
-        onOpenChange={(open) => !open && setRejectingLead(null)}
-        title="Reject Lead Record"
+      <CpListState
+        loading={list.loading}
+        error={list.error}
+        isEmpty={list.items.length === 0}
+        onRetry={list.reload}
+        hasNext={list.hasNext}
+        loadingMore={list.loadingMore}
+        onLoadMore={list.loadMore}
+        empty={
+          <CpEmptyState
+            icon={<Users size={28} />}
+            title={filtered ? 'No matching leads' : 'No leads yet'}
+            description={
+              filtered
+                ? 'Try a different search or filter.'
+                : 'Leads appear when someone taps your card or books through your public page.'
+            }
+            action={
+              !filtered && workspaceSlug ? (
+                <Link
+                  href={`/public/${workspaceSlug}`}
+                  target="_blank"
+                  className="px-5 py-2 rounded-full bg-white text-black text-xs font-bold hover:bg-neutral-200"
+                >
+                  Open public page
+                </Link>
+              ) : undefined
+            }
+          />
+        }
       >
-        <form onSubmit={handleRejectSubmit} className="space-y-4">
-          <p className="text-xs text-[var(--cp-text-2,#AAA)]">
-            Specify the reason for rejecting lead <strong className="text-[var(--cp-text-1,#FFF)]">{rejectingLead?.name}</strong>:
-          </p>
+        {list.items.map((lead) => (
+          <LeadRow
+            key={lead.id}
+            lead={lead}
+            manager={manager}
+            ownStaffId={staffProfileId}
+            team={team}
+            onAssign={(staffId) => assign(lead, staffId)}
+            onAction={(action) => setPending({ lead, action })}
+          />
+        ))}
+      </CpListState>
 
-          <div>
+      <CpConfirmDialog
+        open={!!pending}
+        busy={busy}
+        danger={pending?.action !== 'convert'}
+        title={
+          pending?.action === 'convert'
+            ? 'Convert to client'
+            : pending?.action === 'reject'
+              ? 'Reject lead'
+              : 'Delete lead'
+        }
+        confirmLabel={
+          pending?.action === 'convert'
+            ? 'Convert'
+            : pending?.action === 'reject'
+              ? 'Reject'
+              : 'Delete'
+        }
+        onConfirm={confirmPending}
+        onClose={() => {
+          setPending(null)
+          setReason('')
+        }}
+      >
+        {pending?.action === 'convert' && (
+          <p>
+            <strong className="text-white">{pending.lead.name}</strong> will become a client.
+            This counts towards your plan&apos;s client limit and can&apos;t be undone here. No
+            email is sent to them.
+          </p>
+        )}
+        {pending?.action === 'reject' && (
+          <>
+            <p>
+              Reject <strong className="text-white">{pending.lead.name}</strong>?
+            </p>
             <textarea
               rows={3}
-              value={rejectReason}
-              onChange={(e) => setRejectReason(e.target.value)}
-              placeholder="e.g. Duplicate entry, spam submission, out of target service area"
-              className="w-full p-3 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              placeholder="Reason (optional)"
+              className="w-full p-3 text-xs rounded-lg bg-[#1A1A1A] border border-[#333333] text-white outline-none focus:border-neutral-500"
             />
-          </div>
-
-          <div className="flex justify-end gap-3 pt-4">
-            <button
-              type="button"
-              onClick={() => setRejectingLead(null)}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-2,#AAA)]"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={processing}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-red-500 text-white hover:bg-red-600 disabled:opacity-50"
-            >
-              {processing ? 'Rejecting...' : 'Reject Lead'}
-            </button>
-          </div>
-        </form>
-      </Dialog>
+          </>
+        )}
+        {pending?.action === 'delete' && (
+          <p>
+            Remove <strong className="text-white">{pending.lead.name}</strong> from your leads?
+          </p>
+        )}
+      </CpConfirmDialog>
     </div>
   )
 }

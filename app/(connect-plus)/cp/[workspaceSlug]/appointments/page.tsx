@@ -1,227 +1,152 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-import {
-  Calendar as CalendarIcon,
-  Clock,
-  MapPin,
-  Video,
-  User,
-  Plus,
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-react'
-import { cpApi } from '@/lib/cp-api'
+import { CalendarDays, Plus } from 'lucide-react'
 import { URLS } from '@/lib/const'
+import { isCpManager } from '@/lib/cp-nav'
+import { appointmentMinutes, formatDateTime, splitAppointments } from '@/lib/cp-appointments'
+import { usePagedList } from '@/hooks/cp/usePagedList'
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store'
 import { CpPageHeader } from '@/components/cp/shared/CpPageHeader'
-
-interface AppointmentItem {
-  id: string
-  title: string
-  clientName: string
-  clientEmail?: string
-  scheduledAt: string
-  durationMinutes: number
-  type: 'ONSITE' | 'REMOTE'
-  location?: string
-  meetingUrl?: string
-  status: 'SCHEDULED' | 'COMPLETED' | 'CANCELLED'
-}
+import { CpListState } from '@/components/cp/shared/CpListState'
+import { CpEmptyState } from '@/components/cp/shared/CpEmptyState'
+import { CpStatusBadge } from '@/components/cp/shared/CpStatusBadge'
+import { AppointmentActions } from '@/components/cp/appointments/AppointmentActions'
+import { NewAppointmentDialog } from '@/components/cp/appointments/NewAppointmentDialog'
+import type { CpAppointment } from '@/lib/types/cp'
 
 export default function AppointmentsPage() {
-  const { workspaceId, workspaceSlug } = useCpWorkspaceStore()
-  const [appointments, setAppointments] = useState<AppointmentItem[]>([])
-  const [loading, setLoading] = useState(true)
-  const [filterTab, setFilterTab] = useState<'ALL' | 'ASSIGNED' | 'ME'>('ALL')
+  const { workspaceSlug, role } = useCpWorkspaceStore()
+  const manager = isCpManager(role)
+  const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming')
+  const [creating, setCreating] = useState(false)
 
-  function fetchAppointments() {
-    if (!workspaceId) return
-    setLoading(true)
+  // Owners and admins see the workspace; staff see only their own.
+  const url = manager
+    ? URLS.appointment.all
+    : role === 'STAFF'
+      ? URLS.appointment.assigned
+      : null
+  const list = usePagedList<CpAppointment>(url, { limit: 50 })
+  const groups = splitAppointments(list.items)
+  const shown = groups[tab]
 
-    const endpoint =
-      filterTab === 'ASSIGNED'
-        ? URLS.appointment.assigned
-        : filterTab === 'ME'
-        ? URLS.appointment.my_appointment
-        : URLS.appointment.all
-
-    cpApi
-      .get<{ appointments: AppointmentItem[] }>(endpoint)
-      .then((res) => setAppointments(res.data.appointments || []))
-      .catch(() => {
-        // Fallback sample appointments
-        setAppointments([
-          {
-            id: 'appt-1',
-            title: 'Initial Business Strategy Consultation',
-            clientName: 'David Miller',
-            clientEmail: 'd.miller@client.com',
-            scheduledAt: new Date(Date.now() + 86400000).toISOString(),
-            durationMinutes: 45,
-            type: 'REMOTE',
-            meetingUrl: 'https://meet.google.com/abc-defg-hij',
-            status: 'SCHEDULED',
-          },
-          {
-            id: 'appt-2',
-            title: 'Onsite System Audit & Installation',
-            clientName: 'Sarah Connor',
-            clientEmail: 's.connor@cyber.com',
-            scheduledAt: new Date(Date.now() + 86400000 * 3).toISOString(),
-            durationMinutes: 90,
-            type: 'ONSITE',
-            location: '12 Marina Road, Victoria Island, Lagos',
-            status: 'SCHEDULED',
-          },
-        ])
-      })
-      .finally(() => setLoading(false))
+  if (role === 'CLIENT') {
+    return (
+      <div className="p-4 lg:p-8 max-w-2xl mx-auto">
+        <CpEmptyState
+          icon={<CalendarDays size={28} />}
+          title="Not available yet"
+          description="Booking for clients is still being built."
+        />
+      </div>
+    )
   }
 
-  useEffect(() => {
-    fetchAppointments()
-  }, [workspaceId, filterTab])
-
   return (
-    <div className="p-4 lg:p-8 max-w-7xl mx-auto space-y-8">
-      {/* Header */}
+    <div className="p-4 lg:p-8 max-w-5xl mx-auto space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <CpPageHeader
-          title="Appointments & Bookings"
-          subtitle="Manage client consultation slots, onsite visits, and virtual meetings"
+          title="Appointments"
+          subtitle={manager ? 'Everything booked in this workspace' : 'Appointments assigned to you'}
         />
-
-        <div className="flex items-center gap-3">
-          <Link
-            href={`/public/${workspaceSlug}/book`}
-            target="_blank"
-            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 transition-colors shadow-sm"
+        <div className="flex items-center gap-2">
+          {workspaceSlug && (
+            <Link
+              href={`/public/${workspaceSlug}/book`}
+              target="_blank"
+              className="px-4 py-2 text-xs font-semibold rounded-xl border border-neutral-700 text-white hover:bg-neutral-800"
+            >
+              Public booking page
+            </Link>
+          )}
+          <button
+            onClick={() => setCreating(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-white text-black hover:bg-neutral-200"
           >
-            <Plus size={16} />
-            <span>Open Public Booking Page</span>
-          </Link>
+            <Plus size={15} />
+            New appointment
+          </button>
         </div>
       </div>
 
-      {/* Tabs Filter */}
-      <div className="flex items-center gap-2 bg-[var(--cp-surface,#141414)] p-2 rounded-xl border border-[var(--cp-border,#222)] w-fit">
-        {(['ALL', 'ASSIGNED', 'ME'] as const).map((tab) => (
+      <div className="flex gap-1.5">
+        {(['upcoming', 'past'] as const).map((value) => (
           <button
-            key={tab}
-            onClick={() => setFilterTab(tab)}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
-              filterTab === tab
-                ? 'bg-[var(--cp-primary,#10B981)] text-white'
-                : 'text-[var(--cp-text-2,#AAA)] hover:text-[var(--cp-text-1,#FFF)]'
+            key={value}
+            onClick={() => setTab(value)}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize ${
+              tab === value
+                ? 'bg-white text-black'
+                : 'text-neutral-400 border border-[#222222] hover:text-white'
             }`}
           >
-            {tab === 'ALL' ? 'All Workspace Appointments' : tab === 'ASSIGNED' ? 'Assigned to Me' : 'My Bookings'}
+            {value}
+            {!list.loading && !list.error && ` (${groups[value].length})`}
           </button>
         ))}
       </div>
 
-      {/* Main Grid: Calendar Month Preview + Appointments List */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Column (1 Col): Month Calendar Widget */}
-        <div className="p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-4">
-          <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--cp-text-1,#FFF)]">
-              Calendar Overview
-            </h4>
-            <div className="flex items-center gap-1 text-[var(--cp-text-3,#666)]">
-              <button className="p-1 hover:text-white"><ChevronLeft size={16} /></button>
-              <span className="text-xs font-semibold text-[var(--cp-text-2,#AAA)]">July 2026</span>
-              <button className="p-1 hover:text-white"><ChevronRight size={16} /></button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-[var(--cp-text-3,#666)] pt-2 border-t border-[var(--cp-border,#222)]">
-            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-          </div>
-
-          {/* Simple month grid representation */}
-          <div className="grid grid-cols-7 gap-1 text-center text-xs">
-            {Array.from({ length: 31 }).map((_, i) => {
-              const dayNum = i + 1
-              const hasAppt = dayNum === 24 || dayNum === 26 || dayNum === 28
-              return (
-                <div
-                  key={i}
-                  className={`py-2 rounded-lg relative font-semibold ${
-                    dayNum === 23
-                      ? 'bg-[var(--cp-primary,#10B981)] text-white'
-                      : 'text-[var(--cp-text-2,#AAA)] hover:bg-[var(--cp-surface-2,#1A1A1A)]'
-                  }`}
-                >
-                  <span>{dayNum}</span>
-                  {hasAppt && (
-                    <div className="w-1.5 h-1.5 rounded-full bg-[var(--cp-primary,#10B981)] mx-auto mt-0.5" />
-                  )}
+      <CpListState
+        loading={list.loading}
+        error={list.error}
+        isEmpty={shown.length === 0 && !list.hasNext}
+        onRetry={list.reload}
+        hasNext={list.hasNext}
+        loadingMore={list.loadingMore}
+        onLoadMore={list.loadMore}
+        empty={
+          <CpEmptyState
+            icon={<CalendarDays size={28} />}
+            title={tab === 'upcoming' ? 'Nothing coming up' : 'No past appointments'}
+            description={
+              tab === 'upcoming'
+                ? 'Create one, or share your public booking page.'
+                : 'Finished and cancelled appointments appear here.'
+            }
+          />
+        }
+      >
+        {shown.map((appointment) => {
+          const minutes = appointmentMinutes(appointment)
+          const who = appointment.client?.name ?? appointment.lead?.name
+          return (
+            <div
+              key={appointment.id}
+              className="p-4 rounded-xl bg-[#141414] border border-[#222222] space-y-3"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <Link
+                    href={`/cp/${workspaceSlug}/appointments/${appointment.id}`}
+                    className="text-sm font-bold text-white hover:underline"
+                  >
+                    {appointment.title}
+                  </Link>
+                  <p className="text-[11px] text-neutral-400 mt-0.5">
+                    {formatDateTime(appointment.scheduledAt)}
+                    {minutes && ` · ${minutes} min`}
+                  </p>
+                  <p className="text-[11px] text-neutral-500">
+                    {[who, manager ? (appointment.staff?.name ?? 'Unassigned') : null]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
                 </div>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Right Column (2 Cols): Appointments List */}
-        <div className="lg:col-span-2 space-y-4">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--cp-text-2,#888)]">
-            Upcoming Appointments ({appointments.length})
-          </h4>
-
-          {loading ? (
-            <div className="p-8 text-center text-xs text-[var(--cp-text-2,#888)]">Loading appointments...</div>
-          ) : appointments.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[var(--cp-text-2,#888)]">No upcoming appointments scheduled.</div>
-          ) : (
-            <div className="space-y-3">
-              {appointments.map((appt) => (
-                <div
-                  key={appt.id}
-                  className="p-5 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] hover:border-[var(--cp-primary,#10B981)]/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center shrink-0">
-                      {appt.type === 'REMOTE' ? <Video size={20} /> : <MapPin size={20} />}
-                    </div>
-
-                    <div>
-                      <h5 className="font-bold text-sm text-[var(--cp-text-1,#FFF)]">{appt.title}</h5>
-                      <div className="flex items-center gap-4 text-xs text-[var(--cp-text-3,#666)] mt-1 flex-wrap">
-                        <span className="flex items-center gap-1 text-[var(--cp-text-2,#AAA)]">
-                          <User size={14} />
-                          {appt.clientName}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock size={14} />
-                          {new Date(appt.scheduledAt).toLocaleString()} ({appt.durationMinutes}m)
-                        </span>
-                      </div>
-
-                      {appt.type === 'ONSITE' && appt.location && (
-                        <p className="text-[10px] text-[var(--cp-text-3,#666)] mt-1 flex items-center gap-1">
-                          <MapPin size={12} /> {appt.location}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <Link
-                      href={`/cp/${workspaceSlug}/appointments/${appt.id}`}
-                      className="px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-1,#FFF)] hover:bg-[var(--cp-surface-3,#252525)] border border-[var(--cp-border,#333)] transition-colors whitespace-nowrap"
-                    >
-                      View Details
-                    </Link>
-                  </div>
-                </div>
-              ))}
+                <CpStatusBadge status={appointment.status} />
+              </div>
+              <AppointmentActions appointment={appointment} onChanged={list.reload} />
             </div>
-          )}
-        </div>
-      </div>
+          )
+        })}
+      </CpListState>
+
+      <NewAppointmentDialog
+        open={creating}
+        onClose={() => setCreating(false)}
+        onCreated={list.reload}
+      />
     </div>
   )
 }

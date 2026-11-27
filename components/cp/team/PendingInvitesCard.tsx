@@ -28,6 +28,8 @@ const BADGE: Record<Kind, { label: string; className: string }> = {
 
 /** What to show for an invite, or null to hide it (revoked, or old history). */
 function kindOf(invite: CpStaffInvite, now: number): Kind | null {
+  // Client invitations share the table; they are not team invitations.
+  if (invite.role === 'CLIENT') return null
   if (invite.status === 'PENDING') {
     if (new Date(invite.expiresAt).getTime() > now) return 'pending'
     return now - new Date(invite.expiresAt).getTime() <= RECENT_MS ? 'expired' : null

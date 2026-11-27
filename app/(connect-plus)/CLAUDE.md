@@ -6,6 +6,7 @@ URL map (route groups don't add segments):
 
 ## Rules
 - Workspace context comes only from `useCpWorkspaceStore` (set by `[workspaceSlug]/layout.tsx`). `cpApi` injects `x-workspace-id`. Never add a workspace id to a path.
+- Paged lists use `hooks/cp/usePagedList` + `CpListState`; read `{ data, meta }`. **Never** fall back to sample rows when a request fails.
 - Which role sees which section (menus, tab bars, layout guard) is decided only in `lib/cp-nav.ts`. Add a new section there; never filter by role inside a menu component.
 - Role-conditional UI uses `useCpRole()`; it is cosmetic. The backend enforces — handle 403 gracefully.
 - All requests use `cpApi` + `URLS` from `lib/const.tsx`. Match the backend verb exactly (leads/invoices/clients transitions are **PATCH**, company-profile is **PUT**).

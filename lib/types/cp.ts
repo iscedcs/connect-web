@@ -152,46 +152,57 @@ export interface CpLineItem {
   total: number
 }
 
-export type AppointmentType = 'ONSITE' | 'REMOTE'
-export type AppointmentStatus = 'PENDING' | 'CONFIRMED' | 'SCHEDULED' | 'COMPLETED' | 'CANCELLED'
+export type CpAppointmentStatus =
+  | 'PENDING'
+  | 'CONFIRMED'
+  | 'RESCHEDULED'
+  | 'COMPLETED'
+  | 'CANCELLED'
+  | 'NO_SHOW'
 
+/** As returned by `/api/cp/appointments`; related records depend on the endpoint. */
 export interface CpAppointment {
   id: string
-  workspaceId?: string
+  workspaceId: string
+  type: 'PUBLIC' | 'CLIENT'
   title: string
-  clientId?: string
-  clientName: string
-  clientEmail?: string
-  staffId?: string
-  staffName?: string
-  staffAvatar?: string
-  type: AppointmentType
-  status: AppointmentStatus
+  reason: string | null
+  notes: string | null
   scheduledAt: string
-  durationMinutes?: number
-  duration?: number
-  location?: string
-  meetingUrl?: string
-  meetingLink?: string
-  platform?: 'GOOGLE_MEET' | 'ZOOM' | 'CUSTOM'
-  notes?: string
+  endsAt: string | null
+  status: CpAppointmentStatus
+  clientId: string | null
+  staffId: string | null
+  leadId: string | null
+  client?: { id: string; name: string; email: string | null; phone: string | null } | null
+  staff?: { id: string; name: string } | null
+  lead?: { id: string; name: string; email: string | null; phone: string | null } | null
   createdAt: string
 }
 
+export type CpLeadStatus = 'NEW' | 'CONTACTED' | 'VALIDATED' | 'REJECTED' | 'CONVERTED'
+export type CpLeadSource = 'CARD_TAP' | 'QR_SCAN' | 'MANUAL' | 'FORM_SUBMIT'
+
 export interface CpLead {
   id: string
-  workspaceId?: string
+  workspaceId: string
   name: string
-  email?: string
-  phone?: string
-  source?: 'CARD_TAP' | 'FORM_SUBMIT' | 'MANUAL' | 'NFC Tap' | 'Public Booking' | string
-  status: 'NEW' | 'CONTACTED' | 'VALIDATED' | 'REJECTED'
-  assignedStaffId?: string
-  assignedStaffName?: string
-  assignedStaffAvatar?: string
-  notes?: string
+  email: string | null
+  phone: string | null
+  source: CpLeadSource
+  status: CpLeadStatus
+  /** A staff profile id. */
+  assignedStaffId: string | null
+  notes: string | null
+  convertedAt: string | null
   createdAt: string
-  updatedAt?: string
+}
+
+/** The parts of a client record needed to pick one. */
+export interface CpClientOption {
+  id: string
+  name: string
+  email: string | null
 }
 
 export interface CpClient {
@@ -214,19 +225,23 @@ export interface CpClient {
 
 export interface CpAttendanceRecord {
   id: string
-  workspaceId?: string
-  staffId?: string
-  staffName: string
-  staffAvatar?: string
-  date?: string
+  staffId: string
+  /** The shift's UTC date. */
+  date: string
   checkIn: string
-  checkOut?: string
-  hoursWorked?: number
-  overtime?: number
-  status: 'CHECKED_IN' | 'CHECKED_OUT' | 'ON_TIME' | 'LATE' | 'ABSENT' | 'AUTO'
-  overriddenBy?: string
-  overriddenAt?: string
-  overrideReason?: string
+  checkOut: string | null
+  /** A decimal, serialised as a string. */
+  hoursWorked: string | number | null
+  isLate: boolean
+  isOvertime: boolean
+  autoCheckedOut: boolean
+  overriddenAt: string | null
+  overrideReason: string | null
+  staff?: { id: string; name: string; photo: string | null; jobTitle: string | null }
+}
+
+export interface CpAttendancePage extends CpPaginated<CpAttendanceRecord> {
+  summary: { totalDays: number; totalHours: number; lateDays: number; overtimeDays: number }
 }
 
 export interface CpConnectCard {

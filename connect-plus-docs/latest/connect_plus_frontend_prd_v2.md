@@ -274,6 +274,8 @@ The `[workspaceSlug]/layout.tsx` is responsible for resolving and storing the wo
 
 **Update 2026-11-26:** `GET /api/cp/my-workspaces` items now include `staffProfileId` (the caller's own, or `null`), used for `GET /api/cp/analytics/staff/{staffId}`. Section visibility per role lives in `lib/cp-nav.ts`; the matrix and the role-specific dashboard are specified in `docs/specs/cp-dashboard-and-navigation.md`.
 
+**Update 2026-11-26 (leads, appointments, attendance):** `GET /api/cp/leads` accepts `search`. Appointment delete is `DELETE /api/cp/appointments/{id}` (there is no `/cancel` route). Staff may open and change only their own appointments, book only for themselves, and convert/reject only leads assigned to them. Converting a lead no longer emails a client invitation. Attendance correction requires `overrideReason`. Spec: `docs/specs/cp-leads-appointments-attendance.md`.
+
 ### 6.4 useCpRole Hook — Frontend RBAC
 
 Used for conditional rendering only. Never use for security — that is the backend's responsibility.
