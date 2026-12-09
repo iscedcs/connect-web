@@ -452,10 +452,10 @@ API: profile update endpoint not listed under a dedicated name in `const.ts`'s b
 The following are required by the backend endpoint list but have no matching Figma frame in anything shared for this review. Build them to match the established dark-theme design language — visually indistinguishable in quality from the Figma screens. Items 10.1–10.7 were already flagged this way in v1.0 and remain confirmed absent from the new exports too. Items 10.8–10.12 are new: they surfaced from cross-referencing `const.ts` against the PRD and were never mentioned in v1.0 at all.
 
 ### 10.1 Lead Pipeline `/[slug]/leads`
-API: `GET /api/cp/leads` · `PATCH /api/cp/leads/{leadId}` · `POST /api/cp/leads/{leadId}/assign` · `POST /api/cp/leads/{leadId}/validate` · `POST /api/cp/leads/{leadId}/reject` **(reject was missing from v1.0's coverage)** · `DELETE /api/cp/leads/{leadId}`
+API: `POST /api/cp/leads` (manual lead creation, auto-places in default pipeline's first `OPEN` stage unless `pipelineId`/`stageId` supplied) · `GET /api/cp/leads` (smart-list query params: `status`, `source`, `assignedStaffId`, `pipelineId`, `stageId`, `tagIds`, `tagMatch=any|all`, `search`, `minDealValue`, `maxDealValue`, `sortBy=createdAt|dealValue|stageEnteredAt|updatedAt`, `sortOrder=asc|desc`; returns `pipeline`, `stage`, `dealValue` as 2-decimal string, `currency`, `stageEnteredAt`, and flattened `tags`) · `GET /api/cp/leads/{leadId}` · `PATCH /api/cp/leads/{leadId}` · `PATCH /api/cp/leads/{leadId}/stage` (`{ stageId, stageOrder?, dealValue? }`) · `POST /api/cp/leads/{leadId}/tags` (`{ tagIds }`) · `DELETE /api/cp/leads/{leadId}/tags/{tagId}` · `PATCH /api/cp/leads/{leadId}/assign` · `PATCH /api/cp/leads/{leadId}/validate` (copies lead tags to new client and moves lead to `WON` stage) · `PATCH /api/cp/leads/{leadId}/reject` **(reject was missing from v1.0's coverage; moves lead to `LOST` stage)** · `DELETE /api/cp/leads/{leadId}`
 
 ### 10.2 Client List `/[slug]/clients`
-API: `GET /api/cp/clients` · `GET /api/cp/clients/{clientId}` · `GET /api/cp/clients/assigned` · `POST /api/cp/clients/{clientId}/assign` (reassign) · `POST /api/cp/clients/{clientId}/invite` **(inviting a client to create an account — missing from v1.0)**
+API: `GET /api/cp/clients` (query params: `page`, `limit`, `tagIds`, `tagMatch=any|all`, `assignedStaffId`, `search`; includes flattened `tags`) · `GET /api/cp/clients/assigned` (query params: `page`, `limit`, `tagIds`, `tagMatch=any|all`, `search`; includes flattened `tags`) · `GET /api/cp/clients/{clientId}` (includes flattened `tags`) · `GET /api/cp/clients/me` (client self-service; omits internal CRM `tags`) · `POST /api/cp/clients/{clientId}/tags` (`{ tagIds }`) · `DELETE /api/cp/clients/{clientId}/tags/{tagId}` (`STAFF` restricted to assigned clients) · `PATCH /api/cp/clients/{clientId}/assign` (reassign) · `POST /api/cp/clients/{clientId}/invite` **(inviting a client to create an account — missing from v1.0)**
 
 ### 10.3 Attendance `/[slug]/attendance`
 API: `POST /api/cp/attendance/check-in` · `POST /api/cp/attendance/check-out` · `GET /api/cp/attendance/me` · `GET /api/cp/attendance` · `GET /api/cp/attendance/{staffId}` · `PATCH /api/cp/attendance/{recordId}/override`
@@ -495,6 +495,38 @@ API: `POST /api/cp/invites` · `GET /api/cp/invites` · `GET /api/cp/invites/{in
 §8.1 only specs the **public, read-only** profile page. There's a separate authenticated edit surface implied by `company_profile.update` that isn't the same as `organization.update` (workspace settings) — needs its own screen, likely part of Settings (§11.10).
 API: `GET /api/cp/company-profile` · `PATCH /api/cp/company-profile`
 
+### 10.14 Configurable Sales Pipelines & Contact Tags *(Phase 1.1)*
+- **Pipelines & Stages (`/api/cp/pipelines`):** Auto-seeds a default 6-stage `"Sales Pipeline"` (`New`, `Contacted`, `Qualified`, `Proposal`, `Won`, `Lost`) on workspace creation / first `GET /api/cp/pipelines`.
+  - Read (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `GET /api/cp/pipelines` (with per-stage `leadCount` & `totalDealValue`) · `GET /api/cp/pipelines/{pipelineId}` · `GET /api/cp/pipelines/{pipelineId}/board` (filters: `assignedStaffId`, `tagIds`, `tagMatch`, `search`, `source`, `status`, `limitPerStage`; returns `summary: { totalLeads, totalDealValue, totalWeightedDealValue }` and per-stage `leads`, `leadCount`, `totalDealValue`, `weightedDealValue` as 2-decimal strings).
+  - Manage (`CREATOR`, `WORKSPACE_ADMIN` only): `POST /api/cp/pipelines` · `PATCH /api/cp/pipelines/{pipelineId}` · `DELETE /api/cp/pipelines/{pipelineId}?reassignToStageId=...` (`409` if active leads remain without reassignment) · `POST /api/cp/pipelines/{pipelineId}/stages` · `PATCH /api/cp/pipelines/{pipelineId}/stages/reorder` (`{ stageIds }`) · `PATCH /api/cp/pipelines/{pipelineId}/stages/{stageId}` · `DELETE /api/cp/pipelines/{pipelineId}/stages/{stageId}?moveLeadsToStageId=...` (`400` on last active stage; `409` if leads remain without reassignment).
+- **Tags (`/api/cp/tags`):**
+  - Read (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `GET /api/cp/tags?search=...` (with `_count: { leadTags, clientTags }`).
+  - Manage (`CREATOR`, `WORKSPACE_ADMIN` only): `POST /api/cp/tags` (`{ name, color? }`) · `PATCH /api/cp/tags/{tagId}` · `DELETE /api/cp/tags/{tagId}`.
+  - Bulk (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `POST /api/cp/tags/bulk` (`{ entityType: 'LEAD' | 'CLIENT', entityIds, addTagIds?, removeTagIds? }`; `STAFF` restricted to assigned clients).
+- **RBAC note:** `CLIENT` role receives `403` on all pipeline, tag, and lead endpoints.
+
+### 10.15 Native Calendars, Staff Availability & 2-Way Calendar Sync *(Phase 1.2)*
+- **Calendars (`/api/cp/calendars`):**
+  - Read (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `GET /api/cp/calendars` · `GET /api/cp/calendars/{calendarId}` · `GET /api/cp/calendars/{calendarId}/slots?from=YYYY-MM-DD&to=YYYY-MM-DD&timezone=...`
+  - Manage (`CREATOR`, `WORKSPACE_ADMIN` only): `POST /api/cp/calendars` (`mode: PERSONAL | ROUND_ROBIN | COLLECTIVE`, `roundRobinStrategy: LEAST_RECENTLY_ASSIGNED | WEIGHTED`, durations/buffers/notice/daily-cap) · `PATCH /api/cp/calendars/{calendarId}` · `DELETE /api/cp/calendars/{calendarId}` · `PUT /api/cp/calendars/{calendarId}/members` (`[{ staffId, weight?, priority?, isActive? }]`).
+- **Staff Availability (`/api/cp/availability`):**
+  - Self (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `GET /api/cp/availability/me` · `PUT /api/cp/availability/me` (`windows: [{ dayOfWeek, startTime, endTime, timezone?, isActive? }]`) · `POST /api/cp/availability/me/overrides` · `DELETE /api/cp/availability/me/overrides/{overrideId}`
+  - Admin (`CREATOR`, `WORKSPACE_ADMIN` only): `GET/PUT /api/cp/availability/staff/{staffId}` · `POST /api/cp/availability/staff/{staffId}/overrides` · `DELETE /api/cp/availability/staff/{staffId}/overrides/{overrideId}`
+- **2-Way Calendar Sync (`/api/cp/calendars/connections`):**
+  - (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF` — `STAFF` scoped to own connections): `GET /api/cp/calendars/connections` · `POST /api/cp/calendars/connections/{provider}/oauth-url` (`google` | `microsoft`; returns `503` if OAuth/encryption is not configured on the server) · `PATCH /api/cp/calendars/connections/{connectionId}` (`syncDirection`, `externalCalendarId`) · `POST /api/cp/calendars/connections/{connectionId}/sync` · `DELETE /api/cp/calendars/connections/{connectionId}`.
+- **Public Calendar Booking (`/api/cp/public/{workspaceSlug}/calendars`):**
+  - `GET /api/cp/public/{workspaceSlug}/calendars` · `GET /api/cp/public/{workspaceSlug}/calendars/{calendarSlug}/slots?from=...&to=...&timezone=...` · `POST /api/cp/public/{workspaceSlug}/calendars/{calendarSlug}/book` (`{ name, email, phone?, startsAt, timezone?, reason?, notes? }`; performs round-robin/collective host allocation and auto-matches/creates `CpLead`). Existing `POST /api/cp/public/{workspaceSlug}/appointments` remains unchanged.
+
+### 10.16 Automated Appointment Reminders & E-Sign Proposals *(Phase 1.3)*
+- **Appointment Reminders:**
+  - `GET /api/cp/appointments/{id}/reminders` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`) — lists scheduled/sent/cancelled reminder records (default T-24h and T-1h, configurable via `CpCalendar.reminderOffsetsMins` or workspace `appointmentDefaults`). Reminders auto-cancel on reschedule/cancel.
+- **E-Sign Proposals (`/api/cp/proposals`):**
+  - `GET /api/cp/proposals/me` (`CLIENT` — own non-draft proposals)
+  - `POST /api/cp/proposals` · `GET /api/cp/proposals` (`?status=&leadId=&clientId=&search=`) · `GET /api/cp/proposals/{proposalId}` · `PATCH /api/cp/proposals/{proposalId}` (`DRAFT` only) · `PATCH /api/cp/proposals/{proposalId}/send` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF` — returns `{ proposal, shareToken, signingUrl }` once)
+  - `PATCH /api/cp/proposals/{proposalId}/cancel` · `DELETE /api/cp/proposals/{proposalId}` (`CREATOR`, `WORKSPACE_ADMIN` only; `409` on `SIGNED` proposals)
+- **Public Proposal Signing (`/api/cp/public/proposals/{shareToken}`):**
+  - `GET /api/cp/public/proposals/{shareToken}` (marks `SENT → VIEWED`) · `POST /api/cp/public/proposals/{shareToken}/sign` (`{ signerName, signerEmail, signatureType: 'DRAWN' | 'TYPED', signatureData }` — converts linked `CpLead` if needed and auto-creates `DRAFT` or `SENT` `CpInvoice`) · `POST /api/cp/public/proposals/{shareToken}/decline` (`{ reason? }`).
+
 ## 11. Desktop Screen Specifications
 
 **Read §2.1 first.** This entire section was written in v1.0 as "designed here, desktop doesn't exist in Figma." The shared exports contain frames that look like real desktop screens (sidebar + tabs + data table + right context panel), so before building any of the below, confirm in Figma whether these are real desktop frames. If confirmed, re-derive this section from them directly — what follows is the v1.0 adapted-from-mobile spec, corrected only where the exports gave enough detail to fix specific claims, kept as a fallback.
@@ -517,10 +549,10 @@ Confirmed in exports: four stat cards at top (Paid/Unpaid/Overdue/Draft totals w
 *Not independently confirmed in exports. A desktop chat frame (conversation list + active thread) does appear to exist per the exports, sized similarly to the Team/Invoices desktop frames — supports the "permanent split, no navigation-away" pattern v1.0 assumed. Exact column widths TBD.*
 
 ### 11.6 Leads — Desktop (Kanban + Table Toggle)
-Validate → Client modal: max-width 480px. Confirms name, email, assigned staff. Warning text. Confirm (green) + Cancel. **Add a parallel Reject action/modal** — `leads.reject` exists in `const.ts` and wasn't covered in v1.0's kanban spec.
+Pipeline selector at top + Kanban board (`GET /api/cp/pipelines/{pipelineId}/board`) showing stage `leadCount`, `totalDealValue`, and `weightedDealValue` headers, drag-and-drop stage move (`PATCH /api/cp/leads/{leadId}/stage`), manual lead create modal (`POST /api/cp/leads`), tag chips + smart-list filters (`tagIds`, `tagMatch=any|all`, `minDealValue`, `maxDealValue`, `search`). Validate → Client modal: max-width 480px. Confirms name, email, assigned staff. Warning text. Confirm (green) + Cancel. **Add a parallel Reject action/modal** — `leads.reject` exists in `const.ts` and wasn't covered in v1.0's kanban spec.
 
 ### 11.7 Clients — Desktop
-Context panel: profile + assigned staff (reassign) + appointments section + invoices section + "Message [name]" button.
+Smart-list tag filter bar + bulk tagging (`POST /api/cp/tags/bulk`). Context panel: profile + assigned staff (reassign) + tag chips (`POST/DELETE /api/cp/clients/{clientId}/tags`) + appointments section + invoices section + "Message [name]" button.
 
 ### 11.8 Attendance — Desktop
 Staff self-view: large clock + check-in/out button + live duration + calendar heatmap + own attendance table.
@@ -591,8 +623,12 @@ Empty in v1.0. Filled in below from the confirmed screens in §7–§12 and the 
 | Save contact (8.3) | `POST /public/{slug}/contacts/save` |
 | Notifications (9.1) | `GET /notifications`, `PATCH /notifications/{id}/read`, `PATCH /notifications/read-all` |
 | Company profile edit (10.13) | `GET/PATCH /company-profile` |
-| Leads (10.1) | `GET/PATCH /leads`, `POST /leads/{id}/assign`, `/validate`, `/reject`, `DELETE /leads/{id}` |
-| Clients (10.2) | `GET /clients`, `GET /clients/{id}`, `GET /clients/assigned`, `POST /clients/{id}/assign`, `/invite` |
+| Leads (10.1) | `POST/GET /leads`, `GET/PATCH/DELETE /leads/{id}`, `PATCH /leads/{id}/stage`, `POST/DELETE /leads/{id}/tags`, `PATCH /leads/{id}/assign`, `/validate`, `/reject` |
+| Clients (10.2) | `GET /clients`, `GET /clients/{id}`, `GET /clients/assigned`, `GET /clients/me`, `POST/DELETE /clients/{id}/tags`, `PATCH /clients/{id}/assign`, `POST /clients/{id}/invite` |
+| Pipelines & Kanban board (10.14) | `GET/POST /pipelines`, `GET/PATCH/DELETE /pipelines/{id}`, `GET /pipelines/{id}/board`, `POST /pipelines/{id}/stages`, `PATCH /pipelines/{id}/stages/reorder`, `PATCH/DELETE /pipelines/{id}/stages/{stageId}` |
+| Contact tags (10.14) | `GET/POST /tags`, `PATCH/DELETE /tags/{id}`, `POST /tags/bulk` |
+| Native calendars & sync (10.15) | `GET/POST /calendars`, `GET/PATCH/DELETE /calendars/{id}`, `PUT /calendars/{id}/members`, `GET /calendars/{id}/slots`, `GET/PUT /availability/me`, `POST/DELETE /availability/me/overrides[/{id}]`, `GET/PUT /availability/staff/{staffId}`, `GET/PATCH/DELETE /calendars/connections[/{id}]`, `POST /calendars/connections/{provider}/oauth-url`, `GET /public/{slug}/calendars`, `GET /public/{slug}/calendars/{calSlug}/slots`, `POST /public/{slug}/calendars/{calSlug}/book` |
+| Appointment reminders & proposals (10.16) | `GET /appointments/{id}/reminders`, `GET /proposals/me`, `POST/GET /proposals`, `GET/PATCH/DELETE /proposals/{id}`, `PATCH /proposals/{id}/send`, `PATCH /proposals/{id}/cancel`, `GET /public/proposals/{shareToken}`, `POST /public/proposals/{shareToken}/sign`, `POST /public/proposals/{shareToken}/decline` |
 | Attendance (10.3) | `POST /attendance/check-in`, `/check-out`, `GET /attendance/me`, `GET /attendance`, `GET /attendance/{staffId}`, `PATCH /attendance/{id}/override` |
 | Connect Cards (10.4, 11.9) | **unconfirmed — see §17** |
 | NFC Tap Landing (10.5) | **unconfirmed — see §17** |
