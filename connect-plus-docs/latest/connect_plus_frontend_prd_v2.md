@@ -527,6 +527,73 @@ API: `GET /api/cp/company-profile` · `PATCH /api/cp/company-profile`
 - **Public Proposal Signing (`/api/cp/public/proposals/{shareToken}`):**
   - `GET /api/cp/public/proposals/{shareToken}` (marks `SENT → VIEWED`) · `POST /api/cp/public/proposals/{shareToken}/sign` (`{ signerName, signerEmail, signatureType: 'DRAWN' | 'TYPED', signatureData }` — converts linked `CpLead` if needed and auto-creates `DRAFT` or `SENT` `CpInvoice`) · `POST /api/cp/public/proposals/{shareToken}/decline` (`{ reason? }`).
 
+### 10.17 Visual Workflow Automation Engine *(Phase 2.1)*
+- **Route:** `/[slug]/workflows` (workflow list, DAG step builder, execution history & manual test trigger).
+- **Triggers (`CpWorkflowTriggerType`):** `LEAD_CREATED`, `LEAD_STAGE_CHANGED`, `TAG_ADDED`, `TAG_REMOVED`, `APPOINTMENT_BOOKED`, `APPOINTMENT_RESCHEDULED`, `APPOINTMENT_CANCELLED`, `PROPOSAL_SENT`, `PROPOSAL_SIGNED`, `PROPOSAL_DECLINED`, `CARD_TAPPED`, `FORM_SUBMITTED`, `INVOICE_OVERDUE`, `MESSAGE_RECEIVED`, `CALL_MISSED`, `CALL_COMPLETED`, `REVIEW_RECEIVED`.
+- **Step Node Types (`CpWorkflowStepType`) & Actions (`CpWorkflowActionType`):** `ACTION` (`SEND_EMAIL`, `SEND_NOTIFICATION`, `ASSIGN_STAFF`, `MOVE_PIPELINE_STAGE`, `ADD_TAG`, `REMOVE_TAG`, `SEND_SMS`, `SEND_WHATSAPP`, `REQUEST_REVIEW`), `DELAY`, `CONDITION_IF_ELSE`, `WEBHOOK` (SSRF-checked + encrypted HMAC signing secret).
+- **Endpoints (`/api/cp/workflows`):**
+  - Read (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `GET /api/cp/workflows` · `GET /api/cp/workflows/{workflowId}` · `GET /api/cp/workflows/{workflowId}/executions` · `GET /api/cp/workflows/executions/{executionId}`
+  - Manage (`CREATOR`, `WORKSPACE_ADMIN` only): `POST /api/cp/workflows` · `PATCH /api/cp/workflows/{workflowId}` · `PATCH /api/cp/workflows/{workflowId}/status` (`DRAFT | ACTIVE | PAUSED`) · `POST /api/cp/workflows/{workflowId}/test` · `DELETE /api/cp/workflows/{workflowId}` · `PATCH /api/cp/workflows/executions/{executionId}/cancel`
+
+### 10.18 Omnichannel SMS & WhatsApp Unified Inbox *(Phase 3.1)*
+- **Route:** `/[slug]/inbox` (unified `IN_APP`, `SMS`, `WHATSAPP` thread view + channel settings under `/[slug]/settings`).
+- **Endpoints (`/api/cp/messaging`):**
+  - Channels: `POST /api/cp/messaging/channels` (`CREATOR`, `WORKSPACE_ADMIN`) · `GET /api/cp/messaging/channels` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`; provider credentials masked) · `PATCH /api/cp/messaging/channels/{channelId}` (`CREATOR`, `WORKSPACE_ADMIN`) · `DELETE /api/cp/messaging/channels/{channelId}` (`CREATOR`, `WORKSPACE_ADMIN`)
+  - Unified Inbox (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `GET /api/cp/messaging/inbox` · `GET /api/cp/messaging/inbox/{conversationId}/messages` · `POST /api/cp/messaging/send` (`402` if SMS/WhatsApp quota & credits exhausted)
+  - Public Webhooks (show callback URLs in channel settings): `GET/POST /api/cp/messaging/webhooks/whatsapp/{channelAccountId}` · `POST /api/cp/messaging/webhooks/termii/{channelAccountId}`
+  - Realtime WebSocket events: `cp:message-received`.
+
+### 10.19 Email Marketing Campaigns & Communication Metering *(Phase 3.2 + 3.3)*
+- **Campaigns Route (`/api/cp/campaigns`):**
+  - Templates: `POST/PATCH/DELETE /api/cp/campaigns/templates[/{templateId}]` (`CREATOR`, `WORKSPACE_ADMIN`) · `GET /api/cp/campaigns/templates[/{templateId}]` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`)
+  - Campaigns & Suppression: `GET /api/cp/campaigns/unsubscribes` · `GET /api/cp/campaigns` · `GET /api/cp/campaigns/{campaignId}` · `POST /api/cp/campaigns/{campaignId}/preview-audience` · `GET /api/cp/campaigns/{campaignId}/analytics` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`); `POST /api/cp/campaigns` · `PATCH /api/cp/campaigns/{campaignId}` · `POST /api/cp/campaigns/{campaignId}/send` (`402` on quota shortfall) · `PATCH /api/cp/campaigns/{campaignId}/cancel` · `DELETE /api/cp/campaigns/{campaignId}` (`CREATOR`, `WORKSPACE_ADMIN` only)
+  - Public Unsubscribe & Resend Webhook (`@PublicRoute()`): `GET/POST /api/cp/campaigns/public/unsubscribe/{token}` · `POST /api/cp/campaigns/webhooks/resend`
+- **Metering & Credits (`/api/cp/metering`):**
+  - `GET /api/cp/metering/summary` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF` — monthly `EMAIL`, `SMS`, `WHATSAPP`, `AI_TOKENS` allowances vs usage + prepaid `creditBalance`) · `GET /api/cp/metering/ledger` (`CREATOR`, `WORKSPACE_ADMIN`) · `POST /api/cp/metering/credits/grant` (`CREATOR`, `WORKSPACE_ADMIN`). Handle `402 Payment Required` cleanly with top-up CTA.
+
+### 10.20 AI Employees — Content AI & Conversation AI *(Phase 4.1 + 4.2)*
+- **Route:** `/[slug]/ai` (agent settings, FAQ knowledge base, generation logs) + Content AI modal inside email/reply/proposal/service editors + Inbox AI toolbar.
+- **Endpoints (`/api/cp/ai`):**
+  - Agent Config: `GET /api/cp/ai/config` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`) · `PUT /api/cp/ai/config` (`CREATOR`, `WORKSPACE_ADMIN`; default model `gemini-2.5-flash`)
+  - Knowledge Base: `POST/PATCH/DELETE /api/cp/ai/knowledge[/{itemId}]` (`CREATOR`, `WORKSPACE_ADMIN`) · `GET /api/cp/ai/knowledge` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`)
+  - Content AI & Logs (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `POST /api/cp/ai/content/generate` (`20/min` throttle; returns `402` when `AI_TOKENS` exhausted, `503` when `GEMINI_API_KEY` unconfigured) · `GET /api/cp/ai/logs`
+  - Conversation AI Controls (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `PATCH /api/cp/ai/conversations/{conversationId}/mode` (`AUTO | SUGGEST_ONLY | PAUSED | HANDED_OFF`) · `POST /api/cp/ai/conversations/{conversationId}/suggest` (`20/min`, drafts reply without auto-sending). Listen for WebSocket `cp:conversation-handoff` alerts.
+
+### 10.21 Voice AI Reception & Call Tracking *(Phase 4.3)*
+- **Route:** `/[slug]/ai/voice` (Voice AI configuration, Twilio webhook URL display, call logs, audio player, transcript & AI summary).
+- **Endpoints (`/api/cp/ai/voice`):**
+  - Config: `GET /api/cp/ai/voice/config` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF` — redacts `encryptedAuthToken`, returns `hasAuthToken`) · `PUT /api/cp/ai/voice/config` (`CREATOR`, `WORKSPACE_ADMIN` — accepts write-only `authToken`, `transferPhoneNumber`, `handoffKeywords`, `missedCallTextBackEnabled`, `missedCallTextBackChannel`, `missedCallTextBackMessage`)
+  - Calls & Summaries (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `GET /api/cp/ai/voice/calls` · `GET /api/cp/ai/voice/calls/{callId}` · `POST /api/cp/ai/voice/calls/{callId}/summarize` (`20/min`, debits `AI_TOKENS`)
+  - Twilio Webhook URLs (`@PublicRoute()`, signed `X-Twilio-Signature`): `POST /api/cp/ai/voice/webhooks/{workspaceId}/inbound` · `.../turn/{callId}` · `.../status` · `.../recording`
+  - Realtime WebSocket event: `cp:voice-call-handoff`.
+
+### 10.22 External Reputation Management *(Phase 5.1)*
+- **Route:** `/[slug]/reputation` (star rating overview, connected Google/Facebook/Manual sources, review feed with AI reply drafting, and review invitation history).
+- **Endpoints (`/api/cp/reputation`):**
+  - Sources: `GET /api/cp/reputation/sources` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`) · `POST/PATCH/DELETE /api/cp/reputation/sources[/{sourceId}]` (`CREATOR`, `WORKSPACE_ADMIN`; tokens redacted -> `hasOAuthTokens`) · `POST /api/cp/reputation/sources/{sourceId}/sync` (`CREATOR`, `WORKSPACE_ADMIN`)
+  - Reviews & Invites (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `GET /api/cp/reputation/overview` · `GET /api/cp/reputation/reviews` · `POST /api/cp/reputation/reviews/ingest` · `POST /api/cp/reputation/reviews/{reviewId}/suggest-reply` (`20/min`, Gemini `AI_TOKENS`) · `POST /api/cp/reputation/reviews/{reviewId}/reply` · `GET/POST /api/cp/reputation/requests` (`EMAIL | SMS | WHATSAPP`).
+
+### 10.23 Conditional Surveys & Quiz Funnels *(Phase 5.2)*
+- **Route:** `/[slug]/surveys` (multi-step conditional survey & scored quiz builder + submissions viewer) & public embed/hosted runner.
+- **Authenticated Endpoints (`/api/cp/surveys`):** `POST/PATCH/DELETE /api/cp/surveys[/{formId}]` (`CREATOR`, `WORKSPACE_ADMIN`) · `GET /api/cp/surveys` · `GET /api/cp/surveys/{formId}` · `GET /api/cp/surveys/{formId}/submissions` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`).
+- **Public Endpoints (`/api/cp/public/surveys`, `@PublicRoute()`):**
+  - `GET /api/cp/public/surveys/{formId}` · `POST /api/cp/public/surveys/{formId}/evaluate` (`{ currentPageId?, answers }` -> `{ nextPageId, disqualified, disqualifyReason, ended }`) · `POST /api/cp/public/surveys/{formId}/submit` (`30/min`; creates/updates `CpLead`, auto-applies tier `CpLeadTag`s, stores scored `Submission`, emits `FORM_SUBMITTED`).
+
+### 10.24 Workspace Snapshots *(Phase 6.1)*
+- **Route:** `/[slug]/snapshots` (organization snapshot export/import manager for cloning pipelines, tags, templates, surveys, workflows, and funnels across agency workspaces).
+- **Endpoints (`/api/cp/snapshots`):**
+  - Read (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `GET /api/cp/snapshots` · `GET /api/cp/snapshots/{snapshotId}`
+  - Export / Import / Delete (`CREATOR`, `WORKSPACE_ADMIN`): `POST /api/cp/snapshots` · `DELETE /api/cp/snapshots/{snapshotId}` · `POST /api/cp/snapshots/{snapshotId}/import` (`{ targetWorkspaceId?, activateWorkflows? }`, restricted to workspaces in same `CpOrganization`) · `POST /api/cp/snapshots/import-json`.
+
+### 10.25 Funnel/Page Builder, Custom Domains & White-Label SaaS Mode *(Phase 6.2)*
+- **Funnels & Custom Domains (`/api/cp/funnels`):**
+  - Domains: `GET /api/cp/funnels/domains` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`) · `POST /api/cp/funnels/domains` · `POST /api/cp/funnels/domains/{domainId}/verify` (`CNAME` / `_lyncon-verify` `TXT` DNS verification) · `DELETE /api/cp/funnels/domains/{domainId}` (`CREATOR`, `WORKSPACE_ADMIN`)
+  - Funnels & Pages: `POST/PATCH/DELETE /api/cp/funnels[/{funnelId}]` & `POST/PATCH/DELETE /api/cp/funnels/{funnelId}/pages[/{pageId}]` (`CREATOR`, `WORKSPACE_ADMIN`) · `GET /api/cp/funnels[/{funnelId}]` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`)
+  - Public Site Rendering (`@PublicRoute()`): `GET /api/cp/public/sites/resolve?host=...&path=...` · `GET /api/cp/public/sites/{workspaceSlug}/{funnelSlug}?pageSlug=...`
+- **White-Label SaaS & Reselling (`/api/cp/white-label`):**
+  - Config & Plans: `GET /api/cp/white-label/config` & `GET /api/cp/white-label/plans` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`); `PUT /api/cp/white-label/config` · `POST /api/cp/white-label/config/verify-mailer` (`SPF` + `DKIM`) · `POST/PATCH/DELETE /api/cp/white-label/plans[/{planId}]` · `POST /api/cp/white-label/sub-accounts` (`CREATOR` only — provisions client workspace and clones onboarding snapshot)
+  - Public Custom-Domain Branding (`@PublicRoute()`): `GET /api/cp/public/branding/resolve?host=...` (resolve on app boot when host matches an agency custom domain).
+
 ## 11. Desktop Screen Specifications
 
 **Read §2.1 first.** This entire section was written in v1.0 as "designed here, desktop doesn't exist in Figma." The shared exports contain frames that look like real desktop screens (sidebar + tabs + data table + right context panel), so before building any of the below, confirm in Figma whether these are real desktop frames. If confirmed, re-derive this section from them directly — what follows is the v1.0 adapted-from-mobile spec, corrected only where the exports gave enough detail to fix specific claims, kept as a fallback.
@@ -629,6 +696,15 @@ Empty in v1.0. Filled in below from the confirmed screens in §7–§12 and the 
 | Contact tags (10.14) | `GET/POST /tags`, `PATCH/DELETE /tags/{id}`, `POST /tags/bulk` |
 | Native calendars & sync (10.15) | `GET/POST /calendars`, `GET/PATCH/DELETE /calendars/{id}`, `PUT /calendars/{id}/members`, `GET /calendars/{id}/slots`, `GET/PUT /availability/me`, `POST/DELETE /availability/me/overrides[/{id}]`, `GET/PUT /availability/staff/{staffId}`, `GET/PATCH/DELETE /calendars/connections[/{id}]`, `POST /calendars/connections/{provider}/oauth-url`, `GET /public/{slug}/calendars`, `GET /public/{slug}/calendars/{calSlug}/slots`, `POST /public/{slug}/calendars/{calSlug}/book` |
 | Appointment reminders & proposals (10.16) | `GET /appointments/{id}/reminders`, `GET /proposals/me`, `POST/GET /proposals`, `GET/PATCH/DELETE /proposals/{id}`, `PATCH /proposals/{id}/send`, `PATCH /proposals/{id}/cancel`, `GET /public/proposals/{shareToken}`, `POST /public/proposals/{shareToken}/sign`, `POST /public/proposals/{shareToken}/decline` |
+| Visual workflow automation (10.17) | `GET/POST /workflows`, `GET/PATCH/DELETE /workflows/{id}`, `PATCH /workflows/{id}/status`, `POST /workflows/{id}/test`, `GET /workflows/{id}/executions`, `GET /workflows/executions/{execId}`, `PATCH /workflows/executions/{execId}/cancel` |
+| Omnichannel inbox & channels (10.18) | `GET/POST /messaging/channels`, `PATCH/DELETE /messaging/channels/{id}`, `GET /messaging/inbox`, `GET /messaging/inbox/{convId}/messages`, `POST /messaging/send`, `GET/POST /messaging/webhooks/whatsapp/{id}`, `POST /messaging/webhooks/termii/{id}` |
+| Email campaigns & metering (10.19) | `GET/POST /campaigns/templates`, `GET/PATCH/DELETE /campaigns/templates/{id}`, `GET /campaigns/unsubscribes`, `GET/POST /campaigns`, `GET/PATCH/DELETE /campaigns/{id}`, `POST /campaigns/{id}/preview-audience`, `POST /campaigns/{id}/send`, `PATCH /campaigns/{id}/cancel`, `GET /campaigns/{id}/analytics`, `GET/POST /campaigns/public/unsubscribe/{token}`, `GET /metering/summary`, `GET /metering/ledger`, `POST /metering/credits/grant` |
+| Content AI & Conversation AI (10.20) | `GET/PUT /ai/config`, `GET/POST /ai/knowledge`, `PATCH/DELETE /ai/knowledge/{itemId}`, `POST /ai/content/generate`, `GET /ai/logs`, `PATCH /ai/conversations/{convId}/mode`, `POST /ai/conversations/{convId}/suggest` |
+| Voice AI & call tracking (10.21) | `GET/PUT /ai/voice/config`, `GET /ai/voice/calls`, `GET /ai/voice/calls/{callId}`, `POST /ai/voice/calls/{callId}/summarize`, `POST /ai/voice/webhooks/{wsId}/{inbound\|turn/{callId}\|status\|recording}` |
+| Reputation & review invites (10.22) | `GET /reputation/overview`, `GET/POST /reputation/sources`, `PATCH/DELETE /reputation/sources/{id}`, `POST /reputation/sources/{id}/sync`, `GET /reputation/reviews`, `POST /reputation/reviews/ingest`, `POST /reputation/reviews/{id}/suggest-reply`, `POST /reputation/reviews/{id}/reply`, `GET/POST /reputation/requests` |
+| Conditional surveys & quizzes (10.23) | `GET/POST /surveys`, `GET/PATCH/DELETE /surveys/{formId}`, `GET /surveys/{formId}/submissions`, `GET /public/surveys/{formId}`, `POST /public/surveys/{formId}/evaluate`, `POST /public/surveys/{formId}/submit` |
+| Workspace snapshots (10.24) | `GET/POST /snapshots`, `POST /snapshots/import-json`, `GET/DELETE /snapshots/{id}`, `POST /snapshots/{id}/import` |
+| Funnels, domains & white-label (10.25) | `GET/POST /funnels/domains`, `POST /funnels/domains/{id}/verify`, `DELETE /funnels/domains/{id}`, `GET/POST /funnels`, `GET/PATCH/DELETE /funnels/{id}`, `POST /funnels/{id}/pages`, `PATCH/DELETE /funnels/{id}/pages/{pageId}`, `GET /public/sites/resolve`, `GET /public/sites/{wsSlug}/{funnelSlug}`, `GET/PUT /white-label/config`, `POST /white-label/config/verify-mailer`, `GET/POST /white-label/plans`, `PATCH/DELETE /white-label/plans/{id}`, `POST /white-label/sub-accounts`, `GET /public/branding/resolve` |
 | Attendance (10.3) | `POST /attendance/check-in`, `/check-out`, `GET /attendance/me`, `GET /attendance`, `GET /attendance/{staffId}`, `PATCH /attendance/{id}/override` |
 | Connect Cards (10.4, 11.9) | **unconfirmed — see §17** |
 | NFC Tap Landing (10.5) | **unconfirmed — see §17** |
