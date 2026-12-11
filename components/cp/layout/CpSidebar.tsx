@@ -8,6 +8,8 @@ import {
   Users,
   Receipt,
   Calendar,
+  CalendarClock,
+  FileSignature,
   UserCheck,
   CreditCard,
   ChevronRight,
@@ -44,7 +46,10 @@ export function CpSidebar() {
     { icon: Users,           label: 'Team Directory',        href: `/cp/${slug}/team` },
     { icon: Receipt,         label: 'Invoices & Billing',    href: `/cp/${slug}/invoices` },
     { icon: Calendar,        label: 'Appointments',          href: `/cp/${slug}/appointments` },
+    { icon: CalendarClock,   label: 'Calendars',             href: `/cp/${slug}/calendars` },
     { icon: UserCheck,       label: 'Leads & CRM',           href: `/cp/${slug}/leads` },
+    { icon: Users,           label: 'Clients',               href: `/cp/${slug}/clients` },
+    { icon: FileSignature,   label: 'Proposals',             href: `/cp/${slug}/proposals` },
     { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
   ]
 

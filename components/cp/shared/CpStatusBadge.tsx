@@ -2,11 +2,12 @@ import { cn } from '@/lib/utils'
 
 export type Status =
   | 'ACTIVE' | 'INACTIVE'
-  | 'DRAFT' | 'SENT' | 'PAID' | 'UNPAID' | 'OVERDUE' | 'CANCELLED'
-  | 'PENDING' | 'CONFIRMED' | 'SCHEDULED' | 'COMPLETED'
+  | 'DRAFT' | 'SENT' | 'VIEWED' | 'SIGNED' | 'DECLINED' | 'EXPIRED'
+  | 'PAID' | 'UNPAID' | 'OVERDUE' | 'CANCELLED'
+  | 'PENDING' | 'CONFIRMED' | 'SCHEDULED' | 'RESCHEDULED' | 'COMPLETED' | 'FAILED'
   | 'SUSPENDED' | 'NEW' | 'CONTACTED' | 'VALIDATED' | 'REJECTED'
   | 'ON_TIME' | 'LATE' | 'ABSENT' | 'AUTO' | 'CHECKED_IN' | 'CHECKED_OUT'
-  | 'UNASSIGNED' | 'LOST'
+  | 'UNASSIGNED' | 'LOST' | 'DISCONNECTED' | 'ERROR'
   | (string & {})
 
 const statusConfig: Record<
@@ -36,8 +37,16 @@ const statusConfig: Record<
   LATE:       { label: 'Late',        bg: 'bg-amber-500/15',            text: 'text-amber-400' },
   ABSENT:     { label: 'Absent',      bg: 'bg-red-500/15',              text: 'text-red-400' },
   AUTO:       { label: 'Auto',        bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
-  UNASSIGNED: { label: 'Unassigned',  bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
-  LOST:       { label: 'Lost',        bg: 'bg-red-500/15',              text: 'text-red-400' },
+  UNASSIGNED:  { label: 'Unassigned',  bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
+  LOST:        { label: 'Lost',        bg: 'bg-red-500/15',              text: 'text-red-400' },
+  VIEWED:      { label: 'Viewed',      bg: 'bg-purple-500/15',           text: 'text-purple-400' },
+  SIGNED:      { label: 'Signed',      bg: 'bg-[var(--cp-primary,#10B981)]/15', text: 'text-[var(--cp-primary,#10B981)]' },
+  DECLINED:    { label: 'Declined',    bg: 'bg-red-500/15',              text: 'text-red-400' },
+  EXPIRED:     { label: 'Expired',     bg: 'bg-amber-500/15',            text: 'text-amber-400' },
+  FAILED:      { label: 'Failed',      bg: 'bg-red-500/15',              text: 'text-red-400' },
+  RESCHEDULED: { label: 'Rescheduled', bg: 'bg-amber-500/15',            text: 'text-amber-400' },
+  DISCONNECTED:{ label: 'Disconnected',bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
+  ERROR:       { label: 'Error',       bg: 'bg-red-500/15',              text: 'text-red-400' },
 }
 
 interface Props {
