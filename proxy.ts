@@ -31,7 +31,8 @@ export async function proxy(req: NextRequest) {
     pathname.startsWith("/auth/logout") ||
     pathname.startsWith("/auth/login") ||
     pathname.startsWith("/api/auth") ||
-    pathname.startsWith("/cp/public/") // Connect Plus public pages — no auth required
+    pathname.startsWith("/cp/public/") || // Connect Plus public pages — no auth required
+    pathname.startsWith("/cp/proposals/") // Public proposal signing links — no auth required
   ) {
     const response = NextResponse.next();
     setCsrfCookie(response, req.cookies.get("csrf_token")?.value);
@@ -178,7 +179,8 @@ export async function proxy(req: NextRequest) {
       if (
         userType !== "BUSINESS_USER" &&
         pathname.startsWith("/cp") &&
-        !pathname.startsWith("/cp/public")
+        !pathname.startsWith("/cp/public") &&
+        !pathname.startsWith("/cp/proposals/")
       ) {
         authLogger.log(
           "PROXY",
