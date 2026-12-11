@@ -485,7 +485,8 @@ API: `GET /api/cp/audit-logs` · `GET /api/cp/audit-logs/me` · `GET /api/cp/aud
 
 ### 10.11 Organization Subscription / Billing `/cp/org/subscription` *(new)*
 This is the org's own SaaS plan, distinct from the "Payment flows / Paystack" item v1.0 excluded in §16.4 (which is about customers paying invoices, not the business paying Connect Plus).
-API: `GET /api/cp/organizations/me/subscription` · `POST /api/cp/organizations/me/subscription/upgrade`
+API: `GET /api/cp/organizations/me/subscription` · `POST /api/cp/organizations/me/subscription/upgrade` · `PATCH /api/cp/organizations/me/subscription/ai-plugin` (`CREATOR` only; body `{ enabled: boolean }` toggles platform-managed `PLATFORM` AI across the organization's workspaces — note that workspaces using their own BYOK provider key under `10.20` continue working independently even when `aiPluginEnabled` is `false`).
+- **UI Addition — AI Plugin Toggle Card:** Toggle switch backed by `aiPluginEnabled` (`true` = platform Gemini enabled & billed via `AI_TOKENS` allowance; `false` = platform AI disabled, workspaces must enable BYOK or re-enable plugin).
 
 ### 10.12 Invite Management `/[slug]/invites` *(new)*
 A generic invites resource, distinct from `staffs.invite` (§7.2) — appears to be a management view over all pending invites (view/revoke/resend), not just the send action.
@@ -551,12 +552,19 @@ API: `GET /api/cp/company-profile` · `PATCH /api/cp/company-profile`
 - **Metering & Credits (`/api/cp/metering`):**
   - `GET /api/cp/metering/summary` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF` — monthly `EMAIL`, `SMS`, `WHATSAPP`, `AI_TOKENS` allowances vs usage + prepaid `creditBalance`) · `GET /api/cp/metering/ledger` (`CREATOR`, `WORKSPACE_ADMIN`) · `POST /api/cp/metering/credits/grant` (`CREATOR`, `WORKSPACE_ADMIN`). Handle `402 Payment Required` cleanly with top-up CTA.
 
-### 10.20 AI Employees — Content AI & Conversation AI *(Phase 4.1 + 4.2)*
-- **Route:** `/[slug]/ai` (agent settings, FAQ knowledge base, generation logs) + Content AI modal inside email/reply/proposal/service editors + Inbox AI toolbar.
+### 10.20 AI Employees — Content AI, Conversation AI & Multi-Provider BYOK *(Phase 4.1 + 4.2 + Hybrid AI)*
+- **Route:** `/[slug]/ai` (agent settings + AI Provider & BYOK form, FAQ knowledge base, generation logs) + Content AI modal inside email/reply/proposal/service editors + Inbox AI toolbar.
 - **Endpoints (`/api/cp/ai`):**
-  - Agent Config: `GET /api/cp/ai/config` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`) · `PUT /api/cp/ai/config` (`CREATOR`, `WORKSPACE_ADMIN`; default model `gemini-2.5-flash`)
+  - Agent Config & Provider Settings: `GET /api/cp/ai/config` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF` — returns config with secrets redacted as `hasCustomApiKey: boolean`, `hasAwsSecret: boolean`) · `PUT /api/cp/ai/config` (`CREATOR`, `WORKSPACE_ADMIN`; default mode `PLATFORM` + model `gemini-2.5-flash`; supports optional BYOK mode: `keyMode: 'PLATFORM' | 'BYOK'`, `provider: 'GEMINI' | 'OPENAI' | 'ANTHROPIC' | 'CUSTOM_OPENAI' | 'SAGEMAKER'`, write-only `apiKey`, `clearApiKey`, `customBaseUrl` HTTPS URL, `awsRegion`, `sagemakerEndpoint`, write-only `awsSecretKey`, `clearAwsSecretKey`) · `POST /api/cp/ai/config/test` (`CREATOR`, `WORKSPACE_ADMIN`, `10/min` throttle — tests saved config or unsaved form values without charging credits; returns `{ ok, keyMode, provider, model, latencyMs, preview?, error? }`)
+  - **Hybrid AI / BYOK Form UX Rules:**
+    - Mode selector: **Platform Managed (`PLATFORM`)** vs **Bring Your Own Key (`BYOK`, Optional Tool)**. Display a **"Platform Credits Bypassed (BYOK)"** badge when `keyMode === 'BYOK'` (`AI_TOKENS` quota/wallet billing is bypassed while `CpAiGenerationLog` analytics still record). If `PLATFORM` is selected while org subscription `aiPluginEnabled === false`, show an inline banner linking CREATORs to `/cp/org/subscription` or prompting to switch to BYOK.
+    - Dynamic provider fields when `keyMode === 'BYOK'`:
+      - `GEMINI` / `OPENAI` / `ANTHROPIC` (Claude, default `claude-opus-5`): Model input + masked API Key input (show `"Saved"` chip + `"Clear Key"` button when `hasCustomApiKey === true`).
+      - `CUSTOM_OPENAI` (OpenRouter / Groq / vLLM / OpenAI-compatible): Model + HTTPS `customBaseUrl` + API Key.
+      - `SAGEMAKER` (AWS SageMaker): Supports either an OpenAI-compatible proxy (`customBaseUrl` + optional key) or direct AWS SigV4 Runtime (`awsRegion`, `sagemakerEndpoint`, AWS Access Key ID in `apiKey`, write-only `awsSecretKey` with `hasAwsSecret` + `"Clear"`).
+    - Include **"Test Connection"** button calling `POST /api/cp/ai/config/test` before saving.
   - Knowledge Base: `POST/PATCH/DELETE /api/cp/ai/knowledge[/{itemId}]` (`CREATOR`, `WORKSPACE_ADMIN`) · `GET /api/cp/ai/knowledge` (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`)
-  - Content AI & Logs (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `POST /api/cp/ai/content/generate` (`20/min` throttle; returns `402` when `AI_TOKENS` exhausted, `503` when `GEMINI_API_KEY` unconfigured) · `GET /api/cp/ai/logs`
+  - Content AI & Logs (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `POST /api/cp/ai/content/generate` (`20/min` throttle; returns `403` when subscription AI plugin is disabled in `PLATFORM` mode, `402` when `AI_TOKENS` exhausted in `PLATFORM` mode, `503` when provider credentials unconfigured) · `GET /api/cp/ai/logs`
   - Conversation AI Controls (`CREATOR`, `WORKSPACE_ADMIN`, `STAFF`): `PATCH /api/cp/ai/conversations/{conversationId}/mode` (`AUTO | SUGGEST_ONLY | PAUSED | HANDED_OFF`) · `POST /api/cp/ai/conversations/{conversationId}/suggest` (`20/min`, drafts reply without auto-sending). Listen for WebSocket `cp:conversation-handoff` alerts.
 
 ### 10.21 Voice AI Reception & Call Tracking *(Phase 4.3)*
@@ -699,7 +707,7 @@ Empty in v1.0. Filled in below from the confirmed screens in §7–§12 and the 
 | Visual workflow automation (10.17) | `GET/POST /workflows`, `GET/PATCH/DELETE /workflows/{id}`, `PATCH /workflows/{id}/status`, `POST /workflows/{id}/test`, `GET /workflows/{id}/executions`, `GET /workflows/executions/{execId}`, `PATCH /workflows/executions/{execId}/cancel` |
 | Omnichannel inbox & channels (10.18) | `GET/POST /messaging/channels`, `PATCH/DELETE /messaging/channels/{id}`, `GET /messaging/inbox`, `GET /messaging/inbox/{convId}/messages`, `POST /messaging/send`, `GET/POST /messaging/webhooks/whatsapp/{id}`, `POST /messaging/webhooks/termii/{id}` |
 | Email campaigns & metering (10.19) | `GET/POST /campaigns/templates`, `GET/PATCH/DELETE /campaigns/templates/{id}`, `GET /campaigns/unsubscribes`, `GET/POST /campaigns`, `GET/PATCH/DELETE /campaigns/{id}`, `POST /campaigns/{id}/preview-audience`, `POST /campaigns/{id}/send`, `PATCH /campaigns/{id}/cancel`, `GET /campaigns/{id}/analytics`, `GET/POST /campaigns/public/unsubscribe/{token}`, `GET /metering/summary`, `GET /metering/ledger`, `POST /metering/credits/grant` |
-| Content AI & Conversation AI (10.20) | `GET/PUT /ai/config`, `GET/POST /ai/knowledge`, `PATCH/DELETE /ai/knowledge/{itemId}`, `POST /ai/content/generate`, `GET /ai/logs`, `PATCH /ai/conversations/{convId}/mode`, `POST /ai/conversations/{convId}/suggest` |
+| Content AI, Conversation AI & BYOK (10.20) | `GET/PUT /ai/config`, `POST /ai/config/test`, `GET/POST /ai/knowledge`, `PATCH/DELETE /ai/knowledge/{itemId}`, `POST /ai/content/generate`, `GET /ai/logs`, `PATCH /ai/conversations/{convId}/mode`, `POST /ai/conversations/{convId}/suggest` |
 | Voice AI & call tracking (10.21) | `GET/PUT /ai/voice/config`, `GET /ai/voice/calls`, `GET /ai/voice/calls/{callId}`, `POST /ai/voice/calls/{callId}/summarize`, `POST /ai/voice/webhooks/{wsId}/{inbound\|turn/{callId}\|status\|recording}` |
 | Reputation & review invites (10.22) | `GET /reputation/overview`, `GET/POST /reputation/sources`, `PATCH/DELETE /reputation/sources/{id}`, `POST /reputation/sources/{id}/sync`, `GET /reputation/reviews`, `POST /reputation/reviews/ingest`, `POST /reputation/reviews/{id}/suggest-reply`, `POST /reputation/reviews/{id}/reply`, `GET/POST /reputation/requests` |
 | Conditional surveys & quizzes (10.23) | `GET/POST /surveys`, `GET/PATCH/DELETE /surveys/{formId}`, `GET /surveys/{formId}/submissions`, `GET /public/surveys/{formId}`, `POST /public/surveys/{formId}/evaluate`, `POST /public/surveys/{formId}/submit` |
@@ -713,7 +721,7 @@ Empty in v1.0. Filled in below from the confirmed screens in §7–§12 and the 
 | Jobs (10.8) | `POST/GET /jobs`, `GET /jobs/{id}`, `GET /jobs/{id}/applications`, `POST /jobs/{id}/apply` |
 | Talent search (10.9) | `GET /talent/search`, `POST /talent/{id}/invite/{jobId}`, `GET /talent/saved`, `POST/DELETE /talent/saved/{id}` |
 | Audit logs (10.10) | `GET /audit-logs`, `/me`, `/org`, `/export`, `/verify` |
-| Subscription (10.11) | `GET /organizations/me/subscription`, `POST .../upgrade` |
+| Subscription & AI Plugin Toggle (10.11) | `GET /organizations/me/subscription`, `PATCH /organizations/me/subscription/ai-plugin`, `POST .../upgrade` |
 | Invite management (10.12) | `POST/GET /invites`, `GET/DELETE /invites/{id}`, `POST /invites/{id}/resend` |
 
 *All paths above are relative to `/api/cp` and assume the `x-workspace-id` header per §4.3 — no path segment carries the workspace id.*
