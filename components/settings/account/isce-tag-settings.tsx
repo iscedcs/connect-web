@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { AtSign, CheckCircle2, Clock, History } from 'lucide-react';
+import { AtSign, CheckCircle2, History, Info, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -15,37 +15,45 @@ interface TagHistoryEntry {
 	changedAt: string;
 }
 
+/** From isce-auth GET /user/tag-change-status. verified is null when Fiscus couldn't be asked. */
+export interface TagChangeStatus {
+	changeUsed: boolean;
+	verified: boolean | null;
+}
+
 interface IsceTagSettingsProps {
 	currentTag: string | null;
 	tagHistory: TagHistoryEntry[];
+	changeStatus: TagChangeStatus | null;
 }
 
 const TAG_REGEX = /^[a-z0-9_-]{3,30}$/;
-const COOLDOWN_DAYS = 30;
 
-function msToDay(ms: number) {
-	return Math.floor(ms / (1000 * 60 * 60 * 24));
-}
-
-function getCooldownInfo(tagHistory: TagHistoryEntry[]) {
-	if (!tagHistory.length) return null;
-	const lastEntry = tagHistory[0];
-	const changedAt = new Date(lastEntry.changedAt).getTime();
-	const now = Date.now();
-	const daysSince = msToDay(now - changedAt);
-	if (daysSince < COOLDOWN_DAYS) {
-		return { daysLeft: COOLDOWN_DAYS - daysSince };
+// The rule (isce-auth docs/TAG_RULES.md): one change, ever, after the BVN is
+// verified on Fiscus. The server enforces it; this only explains it.
+function getRuleNotice(status: TagChangeStatus | null): { locked: boolean; text: string } {
+	if (status?.changeUsed) {
+		return { locked: true, text: "You've used your one ISCE Tag change, so your tag is now fixed." };
 	}
-	return null;
+	if (status?.verified === false) {
+		return {
+			locked: true,
+			text: 'Verify your identity (BVN) on Fiscus first. After that you can change your tag once.',
+		};
+	}
+	return {
+		locked: false,
+		text: 'You can change your ISCE Tag only once, so choose carefully. It is also your Fiscus payment tag.',
+	};
 }
 
-export default function IsceTagSettings({ currentTag, tagHistory }: IsceTagSettingsProps) {
+export default function IsceTagSettings({ currentTag, tagHistory, changeStatus }: IsceTagSettingsProps) {
 	const router = useRouter();
 	const [isPending, startTransition] = useTransition();
 	const [input, setInput] = useState('');
 	const [validationError, setValidationError] = useState<string | null>(null);
 
-	const cooldown = getCooldownInfo(tagHistory);
+	const notice = getRuleNotice(changeStatus);
 
 	function validateInput(value: string) {
 		const raw = value.startsWith('@') ? value.slice(1) : value;
@@ -136,17 +144,17 @@ export default function IsceTagSettings({ currentTag, tagHistory }: IsceTagSetti
 					)}
 				</div>
 
-				{/* Cooldown notice */}
-				{cooldown && (
-					<div className='flex items-start gap-3 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 px-4 py-3 text-sm text-yellow-300'>
-						<Clock className='size-4 mt-0.5 shrink-0' />
-						<p>
-							You can change your tag again in{' '}
-							<span className='font-semibold'>{cooldown.daysLeft} day{cooldown.daysLeft !== 1 ? 's' : ''}</span>.
-							Tags can only be changed once every {COOLDOWN_DAYS} days.
-						</p>
-					</div>
-				)}
+				{/* The one-change rule */}
+				<div
+					className={
+						notice.locked
+							? 'flex items-start gap-3 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 px-4 py-3 text-sm text-yellow-300'
+							: 'flex items-start gap-3 rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white/70'
+					}
+				>
+					{notice.locked ? <Lock className='size-4 mt-0.5 shrink-0' /> : <Info className='size-4 mt-0.5 shrink-0' />}
+					<p>{notice.text}</p>
+				</div>
 
 				{/* Update form */}
 				<form onSubmit={handleSubmit} className='space-y-4'>
@@ -161,7 +169,7 @@ export default function IsceTagSettings({ currentTag, tagHistory }: IsceTagSetti
 								value={input}
 								onChange={handleInputChange}
 								placeholder='yourhandle'
-								disabled={!!cooldown || isPending}
+								disabled={notice.locked || isPending}
 								className='pl-9 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-white/30 rounded-xl h-11'
 								maxLength={31}
 								autoComplete='off'
@@ -180,7 +188,7 @@ export default function IsceTagSettings({ currentTag, tagHistory }: IsceTagSetti
 
 					<Button
 						type='submit'
-						disabled={!!cooldown || isPending || !input || !!validationError}
+						disabled={notice.locked || isPending || !input || !!validationError}
 						className='w-full h-11 rounded-xl font-semibold bg-white text-black hover:bg-white/90 disabled:opacity-40'
 					>
 						{isPending ? 'Saving…' : 'Save ISCE Tag'}
