@@ -10,6 +10,8 @@ import {
   Calendar,
   UserCheck,
   CreditCard,
+  Star,
+  ClipboardList,
   ChevronRight,
   ChevronDown,
   Sparkles,
@@ -45,6 +47,8 @@ export function CpSidebar() {
     { icon: Receipt,         label: 'Invoices & Billing',    href: `/cp/${slug}/invoices` },
     { icon: Calendar,        label: 'Appointments',          href: `/cp/${slug}/appointments` },
     { icon: UserCheck,       label: 'Leads & CRM',           href: `/cp/${slug}/leads` },
+    { icon: Star,            label: 'Reputation',            href: `/cp/${slug}/reputation` },
+    { icon: ClipboardList,   label: 'Surveys & Quizzes',     href: `/cp/${slug}/surveys` },
     { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
   ]
 

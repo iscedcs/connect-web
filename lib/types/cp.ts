@@ -288,3 +288,199 @@ export interface AuditLog {
   description?: string
   workspaceId?: string
 }
+
+export interface CpPaginatedMeta {
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
+
+// ─── Phase 5: External Reputation Management (§10.22) ───────────
+
+export type CpReputationProvider = 'GOOGLE' | 'FACEBOOK' | 'MANUAL'
+export type CpReviewStatus = 'NEW' | 'REPLIED' | 'IGNORED' | 'FLAGGED'
+export type CpReviewRequestChannel = 'EMAIL' | 'SMS' | 'WHATSAPP'
+
+export interface CpReputationOverview {
+  totalReviews: number
+  averageRating: number
+  repliedCount: number
+  replyRate: number
+  requestsSent: number
+  starDistribution: Record<number, number>
+}
+
+export interface CpReputationSource {
+  id: string
+  workspaceId: string
+  provider: CpReputationProvider
+  displayName: string
+  reviewUrl: string
+  externalLocationId?: string | null
+  isActive: boolean
+  hasOAuthTokens: boolean
+  lastSyncedAt?: string | null
+  createdAt: string
+  updatedAt?: string
+}
+
+export interface CpExternalReview {
+  id: string
+  workspaceId: string
+  sourceId: string
+  provider: CpReputationProvider
+  externalReviewId: string
+  reviewerName: string
+  reviewerPhotoUrl?: string | null
+  rating: number
+  comment?: string | null
+  reviewCreatedAt: string
+  status: CpReviewStatus
+  aiDraftReply?: string | null
+  replyText?: string | null
+  repliedAt?: string | null
+  source?: {
+    id: string
+    displayName: string
+    provider: CpReputationProvider
+  } | null
+}
+
+export interface CpReviewRequest {
+  id: string
+  workspaceId: string
+  sourceId?: string | null
+  channel: CpReviewRequestChannel
+  recipient: string
+  leadId?: string | null
+  clientId?: string | null
+  subject?: string | null
+  message?: string | null
+  status: string
+  errorMessage?: string | null
+  sentAt?: string | null
+  createdAt: string
+}
+
+// ─── Phase 5: Conditional Surveys & Quiz Funnels (§10.23) ──────
+
+export type CpSurveyStatus = 'ACTIVE' | 'INACTIVE'
+export type CpSurveyFieldType =
+  | 'text'
+  | 'email'
+  | 'phone'
+  | 'number'
+  | 'textarea'
+  | 'select'
+  | 'radio'
+  | 'checkbox'
+
+export interface CpSurveyFieldDef {
+  key: string
+  label: string
+  type: CpSurveyFieldType
+  required?: boolean
+  placeholder?: string
+  options?: string[]
+}
+
+export interface CpSurveyPageDef {
+  id: string
+  title?: string
+  fields?: CpSurveyFieldDef[]
+}
+
+export type CpSurveyConditionOperator =
+  | 'EQUALS'
+  | 'NOT_EQUALS'
+  | 'CONTAINS'
+  | 'GT'
+  | 'GTE'
+  | 'LT'
+  | 'LTE'
+  | 'IN'
+  | 'IS_ANSWERED'
+
+export interface CpSurveyLogicRule {
+  id?: string
+  fromPageId?: string
+  fieldKey: string
+  operator: CpSurveyConditionOperator
+  value?: unknown
+  action: 'JUMP_TO_PAGE' | 'DISQUALIFY' | 'END_SURVEY'
+  targetPageId?: string
+  reason?: string
+}
+
+export interface CpSurveyScoreRule {
+  fieldKey: string
+  equals?: unknown
+  points: number
+}
+
+export interface CpSurveyScoreBand {
+  minScore: number
+  maxScore?: number
+  tierName: string
+  tagIds?: string[]
+  tagNames?: string[]
+  pipelineId?: string
+  stageId?: string
+  redirectUrl?: string
+}
+
+export interface CpSurveyScoringConfig {
+  rules?: CpSurveyScoreRule[]
+  bands?: CpSurveyScoreBand[]
+}
+
+export interface CpSurveyForm {
+  id: string
+  workspaceId: string
+  title: string
+  description?: string | null
+  form_type?: string | null
+  formType?: string | null
+  status: CpSurveyStatus
+  is_visible?: boolean
+  isMultiStep: boolean
+  fields?: CpSurveyFieldDef[] | null
+  pages?: CpSurveyPageDef[] | null
+  logicRules?: CpSurveyLogicRule[] | null
+  scoringRules?: CpSurveyScoringConfig | null
+  defaultPipelineId?: string | null
+  defaultStageId?: string | null
+  createdAt: string
+  updatedAt?: string
+}
+
+export interface CpSurveySubmission {
+  id: string
+  formId: string
+  answers: Record<string, unknown>
+  score?: number | null
+  scoreTier?: string | null
+  matchedTags?: string[]
+  leadId?: string | null
+  submitted_at: string
+}
+
+export interface CpSurveyLogicEvaluation {
+  nextPageId: string | null
+  disqualified: boolean
+  disqualifyReason: string | null
+  ended: boolean
+}
+
+export interface CpSurveySubmitResponse {
+  submissionId: string
+  formId: string
+  score: number
+  scoreTier: string | null
+  matchedTags: string[]
+  leadId: string | null
+  disqualified: boolean
+  disqualifyReason: string | null
+  redirectUrl: string | null
+}
