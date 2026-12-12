@@ -417,6 +417,7 @@ export const URLS = {
   organization_subscriptions: {
     active: "/api/cp/organizations/me/subscription",
     upgrade: "/api/cp/organizations/me/subscription/upgrade",
+    ai_plugin: "/api/cp/organizations/me/subscription/ai-plugin",
   },
   workspaces: {
     create: "/api/cp/workspaces",
@@ -652,6 +653,22 @@ export const URLS = {
     summary: "/api/cp/metering/summary",
     ledger: "/api/cp/metering/ledger",
     grant_credits: "/api/cp/metering/credits/grant",
+  },
+  ai: {
+    config: "/api/cp/ai/config",
+    config_test: "/api/cp/ai/config/test",
+    knowledge: "/api/cp/ai/knowledge",
+    knowledge_one: "/api/cp/ai/knowledge/{itemId}",
+    content_generate: "/api/cp/ai/content/generate",
+    logs: "/api/cp/ai/logs",
+    conversation_mode: "/api/cp/ai/conversations/{conversationId}/mode",
+    conversation_suggest: "/api/cp/ai/conversations/{conversationId}/suggest",
+  },
+  voice_ai: {
+    config: "/api/cp/ai/voice/config",
+    calls: "/api/cp/ai/voice/calls",
+    call_one: "/api/cp/ai/voice/calls/{callId}",
+    call_summarize: "/api/cp/ai/voice/calls/{callId}/summarize",
   },
 };
 

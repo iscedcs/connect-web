@@ -15,6 +15,7 @@ import {
   Inbox,
   Mail,
   CreditCard,
+  PhoneCall,
   ChevronRight,
   ChevronDown,
   Sparkles,
@@ -56,6 +57,8 @@ export function CpSidebar() {
     { icon: GitBranch,       label: 'Workflows',             href: `/cp/${slug}/workflows` },
     { icon: Inbox,           label: 'Unified Inbox',         href: `/cp/${slug}/inbox` },
     { icon: Mail,            label: 'Campaigns',             href: `/cp/${slug}/campaigns` },
+    { icon: Sparkles,        label: 'AI Employees',          href: `/cp/${slug}/ai` },
+    { icon: PhoneCall,       label: 'Voice AI',              href: `/cp/${slug}/ai/voice` },
     { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
   ]
 

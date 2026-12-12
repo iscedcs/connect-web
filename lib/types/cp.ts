@@ -928,3 +928,202 @@ export interface CpPaginatedMeta {
   limit: number
   totalPages: number
 }
+
+// ─── Phase 4: AI Employees & Hybrid BYOK (§10.20) ──────────────
+
+export type CpAiKeyMode = 'PLATFORM' | 'BYOK'
+export type CpAiProvider =
+  | 'GEMINI'
+  | 'OPENAI'
+  | 'ANTHROPIC'
+  | 'CUSTOM_OPENAI'
+  | 'SAGEMAKER'
+
+export type CpAiContentType =
+  | 'EMAIL_CAMPAIGN'
+  | 'SMS_REPLY'
+  | 'WHATSAPP_REPLY'
+  | 'PROPOSAL_COPY'
+  | 'SERVICE_DESCRIPTION'
+
+export type CpAiTone = 'PROFESSIONAL' | 'FRIENDLY' | 'PERSUASIVE' | 'CONCISE'
+
+export type CpAiConversationMode =
+  | 'AUTO'
+  | 'SUGGEST_ONLY'
+  | 'PAUSED'
+  | 'HANDED_OFF'
+
+export type CpAiMessagingChannel = 'IN_APP' | 'SMS' | 'WHATSAPP'
+
+export interface CpAiAgentConfig {
+  id: string | null
+  workspaceId: string
+  isEnabled: boolean
+  keyMode: CpAiKeyMode
+  provider: CpAiProvider
+  customBaseUrl: string | null
+  awsRegion: string | null
+  sagemakerEndpoint: string | null
+  hasCustomApiKey: boolean
+  hasAwsSecret: boolean
+  name: string
+  systemPrompt: string
+  model: string
+  temperature: number
+  maxTokensPerReply: number
+  enabledChannels: CpAiMessagingChannel[]
+  allowBookingTool: boolean
+  defaultCalendarId: string | null
+  handoffKeywords: string[]
+  confidenceThreshold: number
+  fallbackMessage: string | null
+  createdAt?: string | null
+  updatedAt?: string | null
+}
+
+export interface CpAiTestConnectionResult {
+  ok: boolean
+  keyMode: CpAiKeyMode
+  provider: CpAiProvider
+  model: string
+  latencyMs: number
+  preview?: string
+  error?: string
+}
+
+export interface CpAiKnowledgeItem {
+  id: string
+  workspaceId: string
+  title: string
+  content: string
+  category?: string | null
+  sourceFileId?: string | null
+  isActive: boolean
+  createdAt: string
+  updatedAt?: string
+}
+
+export interface CpAiGenerationLog {
+  id: string
+  workspaceId: string
+  kind: string
+  contentType?: CpAiContentType | null
+  conversationId?: string | null
+  model: string
+  promptTokens: number
+  completionTokens: number
+  totalTokens: number
+  toolCallsUsed?: Array<{ tool: string; args?: unknown; ok?: boolean }> | null
+  handedOff?: boolean
+  createdAt: string
+}
+
+export interface CpAiGenerateContentResponse {
+  logId: string
+  contentType: CpAiContentType
+  model: string
+  content: string
+  usage: {
+    promptTokens: number
+    completionTokens: number
+    totalTokens: number
+  }
+}
+
+export interface CpAiSuggestReplyResponse {
+  logId: string
+  conversationId: string
+  draftReply: string
+  handedOff: boolean
+  toolCallsUsed: Array<{ tool: string; args?: unknown; ok?: boolean }>
+  model: string
+  usage: {
+    promptTokens: number
+    completionTokens: number
+    totalTokens: number
+  }
+}
+
+// ─── Phase 4: Voice AI & Call Tracking (§10.21) ────────────────
+
+export type CpVoiceProvider = 'TWILIO'
+export type CpVoiceCallDirection = 'INBOUND' | 'OUTBOUND'
+export type CpVoiceCallStatus =
+  | 'RINGING'
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'MISSED'
+  | 'NO_ANSWER'
+  | 'BUSY'
+  | 'FAILED'
+  | 'VOICEMAIL'
+
+export type CpVoiceSentiment = 'POSITIVE' | 'NEUTRAL' | 'NEGATIVE'
+
+export interface CpVoiceAgentConfig {
+  id: string | null
+  workspaceId: string
+  isEnabled: boolean
+  provider: CpVoiceProvider
+  phoneNumber: string | null
+  accountSid: string | null
+  hasAuthToken: boolean
+  voiceName: string
+  language: string
+  greetingMessage: string
+  systemPrompt: string | null
+  recordCalls: boolean
+  transcribeCalls: boolean
+  allowBookingTool: boolean
+  defaultCalendarId: string | null
+  transferPhoneNumber: string | null
+  handoffKeywords: string[]
+  missedCallTextBackEnabled: boolean
+  missedCallTextBackChannel: 'SMS' | 'WHATSAPP'
+  missedCallTextBackMessage: string | null
+  createdAt?: string | null
+  updatedAt?: string | null
+}
+
+export interface CpVoiceTurn {
+  role: 'caller' | 'assistant' | 'system'
+  text: string
+  timestamp: string
+  toolCalls?: Array<Record<string, unknown>>
+}
+
+export interface CpVoiceCall {
+  id: string
+  workspaceId: string
+  externalCallSid: string
+  direction: CpVoiceCallDirection
+  status: CpVoiceCallStatus
+  fromNumber: string
+  toNumber: string
+  durationSeconds?: number | null
+  recordingUrl?: string | null
+  recordingStorageKey?: string | null
+  recordingDurationSeconds?: number | null
+  transcript?: string | null
+  turns?: CpVoiceTurn[] | null
+  aiSummary?: string | null
+  sentiment?: CpVoiceSentiment | null
+  handedOff?: boolean
+  handoffReason?: string | null
+  missedCallTextBackSentAt?: string | null
+  startedAt: string
+  endedAt?: string | null
+  lead?: {
+    id: string
+    name: string
+    phone?: string | null
+    email?: string | null
+  } | null
+  client?: {
+    id: string
+    name: string
+    phone?: string | null
+    email?: string | null
+  } | null
+}
