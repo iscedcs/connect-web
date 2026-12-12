@@ -73,7 +73,15 @@ export function useCompliance(enabled = true): UseComplianceResult {
     setLoading(true)
 
     cpApi
-      .get(URLS.compliance.incomplete_requirements)
+      .get(URLS.compliance.status)
+      .catch((err) => {
+        const httpStatus = (err as { response?: { status?: number }; status?: number })
+          ?.response?.status ?? (err as { status?: number })?.status
+        if (httpStatus === 404) {
+          return cpApi.get(URLS.compliance.incomplete_requirements)
+        }
+        throw err
+      })
       .then((res) => {
         if (!active) return
         setStatus(normalizeRequirements(res.data))
