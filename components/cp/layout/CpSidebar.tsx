@@ -9,6 +9,8 @@ import {
   Receipt,
   Calendar,
   UserCheck,
+  Inbox,
+  Mail,
   CreditCard,
   ChevronRight,
   ChevronDown,
@@ -45,6 +47,8 @@ export function CpSidebar() {
     { icon: Receipt,         label: 'Invoices & Billing',    href: `/cp/${slug}/invoices` },
     { icon: Calendar,        label: 'Appointments',          href: `/cp/${slug}/appointments` },
     { icon: UserCheck,       label: 'Leads & CRM',           href: `/cp/${slug}/leads` },
+    { icon: Inbox,           label: 'Unified Inbox',         href: `/cp/${slug}/inbox` },
+    { icon: Mail,            label: 'Campaigns',             href: `/cp/${slug}/campaigns` },
     { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
   ]
 

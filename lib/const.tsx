@@ -549,6 +549,31 @@ export const URLS = {
     admin_org_plan_override:
       "/api/admin/cp/organizations/{orgId}/subscription/override",
   },
+  messaging: {
+    channels: "/api/cp/messaging/channels",
+    channel_one: "/api/cp/messaging/channels/{channelId}",
+    inbox: "/api/cp/messaging/inbox",
+    messages: "/api/cp/messaging/inbox/{conversationId}/messages",
+    send: "/api/cp/messaging/send",
+  },
+  campaigns: {
+    list: "/api/cp/campaigns",
+    create: "/api/cp/campaigns",
+    one: "/api/cp/campaigns/{campaignId}",
+    preview_audience: "/api/cp/campaigns/{campaignId}/preview-audience",
+    send: "/api/cp/campaigns/{campaignId}/send",
+    cancel: "/api/cp/campaigns/{campaignId}/cancel",
+    analytics: "/api/cp/campaigns/{campaignId}/analytics",
+    templates: "/api/cp/campaigns/templates",
+    template_one: "/api/cp/campaigns/templates/{templateId}",
+    unsubscribes: "/api/cp/campaigns/unsubscribes",
+    public_unsubscribe: "/api/cp/campaigns/public/unsubscribe/{token}",
+  },
+  metering: {
+    summary: "/api/cp/metering/summary",
+    ledger: "/api/cp/metering/ledger",
+    grant_credits: "/api/cp/metering/credits/grant",
+  },
 };
 
 export const DEVICE_TYPE = {
