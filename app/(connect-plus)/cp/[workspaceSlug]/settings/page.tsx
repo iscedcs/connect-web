@@ -4,6 +4,8 @@ import Link from 'next/link'
 import {
   Building,
   Shield,
+  ShieldCheck,
+  KeyRound,
   Bell,
   ArrowRight,
   LogOut,
@@ -57,6 +59,20 @@ export default function WorkspaceSettingsPage() {
       icon: CreditCard,
       href: `/cp/${workspaceSlug}/cards`,
       accent: 'teal',
+    },
+    {
+      title: 'Compliance & KYC Verification',
+      description: 'Review KYC status, feature access gates, and submit required compliance details',
+      icon: ShieldCheck,
+      href: `/cp/${workspaceSlug}/settings/compliance`,
+      accent: 'emerald',
+    },
+    {
+      title: 'Password & Account Security',
+      description: 'Update your account password or permanently delete your business account',
+      icon: KeyRound,
+      href: `/cp/${workspaceSlug}/settings/security`,
+      accent: 'amber',
     },
     {
       title: 'Automated Notifications',

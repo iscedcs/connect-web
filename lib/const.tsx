@@ -435,9 +435,14 @@ export const URLS = {
   chat: {
     my_chat: "/api/cp/conversations",
     direct_chat: "/api/cp/conversations/direct",
+    presign_attachment: "/api/cp/conversations/{convId}/attachments/presign",
     send_message: "/api/cp/conversations/{convId}/messages",
     get_message: "/api/cp/conversations/{convId}/messages",
     mark_as_read: "/api/cp/conversations/{convId}/messages/read",
+  },
+  account: {
+    change_password: "/api/cp/account/change-password",
+    delete_account: "/api/cp/account",
   },
   company_profile: {
     get: "/api/cp/company-profile",
@@ -532,12 +537,12 @@ export const URLS = {
     save_artisan: "/api/cp/talent/saved/{artisanId}",
     remove_artisan: "/api/cp/talent/saved/{artisanId}",
   },
-  // Compliance / post-signup KYC (ENG-410, ENG-416).
-  // NOTE: the backend module does not exist yet — these paths are the
-  // frontend's assumption and must be reconciled with ENG-416 when it lands.
+  // Compliance / post-signup KYC (reconciled with connect-nest CpComplianceController).
   compliance: {
+    status: "/api/cp/compliance/status",
     incomplete_requirements: "/api/cp/compliance/incomplete-requirements",
-    submit: "/api/cp/compliance/requirements",
+    submit: "/api/cp/compliance/submit",
+    requirements: "/api/cp/compliance/requirements",
   },
   lyncon_plus_subscription: {
     organisation_plan: "/api/cp/organizations/me/subscription",
