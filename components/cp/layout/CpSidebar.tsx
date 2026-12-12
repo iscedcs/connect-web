@@ -16,6 +16,8 @@ import {
   Mail,
   CreditCard,
   PhoneCall,
+  Star,
+  ClipboardList,
   ChevronRight,
   ChevronDown,
   Sparkles,
@@ -59,6 +61,8 @@ export function CpSidebar() {
     { icon: Mail,            label: 'Campaigns',             href: `/cp/${slug}/campaigns` },
     { icon: Sparkles,        label: 'AI Employees',          href: `/cp/${slug}/ai` },
     { icon: PhoneCall,       label: 'Voice AI',              href: `/cp/${slug}/ai/voice` },
+    { icon: Star,            label: 'Reputation',            href: `/cp/${slug}/reputation` },
+    { icon: ClipboardList,   label: 'Surveys & Quizzes',     href: `/cp/${slug}/surveys` },
     { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
   ]
 

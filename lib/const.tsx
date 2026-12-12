@@ -670,6 +670,26 @@ export const URLS = {
     call_one: "/api/cp/ai/voice/calls/{callId}",
     call_summarize: "/api/cp/ai/voice/calls/{callId}/summarize",
   },
+  reputation: {
+    overview: "/api/cp/reputation/overview",
+    sources: "/api/cp/reputation/sources",
+    source_one: "/api/cp/reputation/sources/{sourceId}",
+    source_sync: "/api/cp/reputation/sources/{sourceId}/sync",
+    reviews: "/api/cp/reputation/reviews",
+    reviews_ingest: "/api/cp/reputation/reviews/ingest",
+    review_suggest_reply: "/api/cp/reputation/reviews/{reviewId}/suggest-reply",
+    review_reply: "/api/cp/reputation/reviews/{reviewId}/reply",
+    requests: "/api/cp/reputation/requests",
+  },
+  surveys: {
+    list: "/api/cp/surveys",
+    create: "/api/cp/surveys",
+    one: "/api/cp/surveys/{formId}",
+    submissions: "/api/cp/surveys/{formId}/submissions",
+    public_one: "/api/cp/public/surveys/{formId}",
+    public_evaluate: "/api/cp/public/surveys/{formId}/evaluate",
+    public_submit: "/api/cp/public/surveys/{formId}/submit",
+  },
 };
 
 export const DEVICE_TYPE = {

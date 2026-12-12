@@ -15,6 +15,8 @@ export type Status =
   | 'SUGGEST_ONLY' | 'HANDED_OFF' | 'PLATFORM' | 'BYOK'
   | 'RINGING' | 'IN_PROGRESS' | 'MISSED' | 'NO_ANSWER' | 'BUSY' | 'VOICEMAIL'
   | 'POSITIVE' | 'NEUTRAL' | 'NEGATIVE'
+  | 'REPLIED' | 'IGNORED' | 'FLAGGED' | 'GOOGLE' | 'FACEBOOK' | 'MANUAL'
+  | 'QUIZ' | 'SURVEY' | 'DISQUALIFIED' | 'EMAIL' | 'SMS' | 'WHATSAPP'
   | (string & {})
 
 const statusConfig: Record<
@@ -38,7 +40,6 @@ const statusConfig: Record<
   OPENED:       { label: 'Opened',       bg: 'bg-emerald-500/15',               text: 'text-emerald-400' },
   CLICKED:      { label: 'Clicked',      bg: 'bg-cyan-500/15',                  text: 'text-cyan-400' },
   BOUNCED:      { label: 'Bounced',      bg: 'bg-orange-500/15',                text: 'text-orange-400' },
-  FAILED:       { label: 'Failed',       bg: 'bg-red-500/15',                   text: 'text-red-400' },
   UNSUBSCRIBED: { label: 'Unsubscribed', bg: 'bg-neutral-500/15',               text: 'text-neutral-300' },
   COMPLAINED:   { label: 'Complained',   bg: 'bg-red-500/15',                   text: 'text-red-400' },
   ERROR:        { label: 'Error',        bg: 'bg-red-500/15',                   text: 'text-red-400' },
@@ -87,6 +88,19 @@ const statusConfig: Record<
   POSITIVE:     { label: 'Positive',     bg: 'bg-[var(--cp-primary,#10B981)]/15', text: 'text-[var(--cp-primary,#10B981)]' },
   NEUTRAL:      { label: 'Neutral',      bg: 'bg-neutral-500/15',               text: 'text-neutral-300' },
   NEGATIVE:     { label: 'Negative',     bg: 'bg-red-500/15',                   text: 'text-red-400' },
+  REPLIED:      { label: 'Replied',      bg: 'bg-[var(--cp-primary,#10B981)]/15', text: 'text-[var(--cp-primary,#10B981)]' },
+  IGNORED:      { label: 'Ignored',      bg: 'bg-neutral-500/15',               text: 'text-neutral-400' },
+  FLAGGED:      { label: 'Flagged',      bg: 'bg-red-500/15',                   text: 'text-red-400' },
+  GOOGLE:       { label: 'Google',       bg: 'bg-blue-500/15',                  text: 'text-blue-400' },
+  FACEBOOK:     { label: 'Facebook',     bg: 'bg-indigo-500/15',                text: 'text-indigo-400' },
+  MANUAL:       { label: 'Manual',       bg: 'bg-neutral-500/15',               text: 'text-neutral-300' },
+  QUIZ:         { label: 'Quiz',         bg: 'bg-purple-500/15',                text: 'text-purple-400' },
+  SURVEY:       { label: 'Survey',       bg: 'bg-cyan-500/15',                  text: 'text-cyan-400' },
+  FAILED:       { label: 'Failed',       bg: 'bg-red-500/15',                   text: 'text-red-400' },
+  DISQUALIFIED: { label: 'Disqualified', bg: 'bg-red-500/15',                   text: 'text-red-400' },
+  EMAIL:        { label: 'Email',        bg: 'bg-blue-500/15',                  text: 'text-blue-400' },
+  SMS:          { label: 'SMS',          bg: 'bg-cyan-500/15',                  text: 'text-cyan-400' },
+  WHATSAPP:     { label: 'WhatsApp',     bg: 'bg-emerald-500/15',               text: 'text-emerald-400' },
 }
 
 interface Props {
