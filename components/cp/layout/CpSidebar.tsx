@@ -10,6 +10,7 @@ import {
   Calendar,
   UserCheck,
   CreditCard,
+  PhoneCall,
   ChevronRight,
   ChevronDown,
   Sparkles,
@@ -45,6 +46,8 @@ export function CpSidebar() {
     { icon: Receipt,         label: 'Invoices & Billing',    href: `/cp/${slug}/invoices` },
     { icon: Calendar,        label: 'Appointments',          href: `/cp/${slug}/appointments` },
     { icon: UserCheck,       label: 'Leads & CRM',           href: `/cp/${slug}/leads` },
+    { icon: Sparkles,        label: 'AI Employees',          href: `/cp/${slug}/ai` },
+    { icon: PhoneCall,       label: 'Voice AI',              href: `/cp/${slug}/ai/voice` },
     { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
   ]
 

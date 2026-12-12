@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, useRef } from 'react'
+import { toast } from 'sonner'
 import {
   MessageSquare,
   Send,
@@ -17,6 +18,7 @@ import { URLS } from '@/lib/const'
 import { getCpSocket, disconnectCpSocket } from '@/lib/cp-socket'
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store'
 import { CpPageHeader } from '@/components/cp/shared/CpPageHeader'
+import { ConversationAiToolbar } from '@/components/cp/ai/ConversationAiToolbar'
 import type { CpConversation, CpMessage } from '@/lib/types/cp'
 
 export default function ChatPage() {
@@ -112,8 +114,18 @@ export default function ChatPage() {
       }
     })
 
+    socket.on(
+      'cp:conversation-handoff',
+      (payload: { conversationId?: string; reason?: string }) => {
+        toast.warning(
+          `AI handed off conversation: ${payload?.reason ?? 'Human attention needed'}`,
+        )
+      },
+    )
+
     return () => {
       socket.off('cp:message')
+      socket.off('cp:conversation-handoff')
       disconnectCpSocket()
     }
   }, [activeConv])
@@ -233,6 +245,14 @@ export default function ChatPage() {
                   </div>
                 </div>
               </div>
+
+              {!activeConv.id.startsWith('conv-') && (
+                <ConversationAiToolbar
+                  key={activeConv.id}
+                  conversationId={activeConv.id}
+                  onApplyDraft={(draft) => setMessageText(draft)}
+                />
+              )}
 
               {/* Thread Message Scroll View */}
               <div className="flex-1 p-4 overflow-y-auto space-y-4">
