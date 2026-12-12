@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { Code, Eye } from 'lucide-react'
+import { Code, Eye, Sparkles } from 'lucide-react'
 import { cpApi } from '@/lib/cp-api'
 import { URLS } from '@/lib/const'
 import { Dialog } from '@/components/cp/shared/Dialog'
+import { ContentAiModal } from '@/components/cp/ai/ContentAiModal'
 import type { CpEmailTemplate } from '@/lib/types/cp'
 import { CAMPAIGN_MERGE_TAGS } from './campaign-constants'
 
@@ -28,6 +29,7 @@ export function TemplateFormModal({
   const [htmlBody, setHtmlBody] = useState('')
   const [textBody, setTextBody] = useState('')
   const [previewMode, setPreviewMode] = useState(false)
+  const [contentAiOpen, setContentAiOpen] = useState(false)
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
@@ -52,6 +54,21 @@ export function TemplateFormModal({
 
   function insertToken(token: string) {
     setHtmlBody((prev) => `${prev}${prev.endsWith(' ') || !prev ? '' : ' '}${token}`)
+  }
+
+  function handleApplyAiCopy(text: string) {
+    const hasHtml = /<(p|div|h[1-6]|br|ul|ol|table)\b/i.test(text)
+    const formatted = hasHtml
+      ? text
+      : text
+          .split(/\n{2,}/)
+          .map((p) => `<p>${p.trim().replace(/\n/g, '<br />')}</p>`)
+          .join('\n')
+    setHtmlBody(formatted)
+    if (!textBody.trim()) {
+      setTextBody(text)
+    }
+    toast.success('AI copy applied to template body')
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -151,6 +168,13 @@ export function TemplateFormModal({
             <div className="flex items-center gap-1">
               <button
                 type="button"
+                onClick={() => setContentAiOpen(true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#10B981]/15 hover:bg-[#10B981]/25 text-[#10B981] text-[11px] font-semibold mr-1"
+              >
+                <Sparkles size={12} /> Write with AI
+              </button>
+              <button
+                type="button"
                 onClick={() => setPreviewMode(false)}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium ${
                   !previewMode
@@ -244,6 +268,13 @@ export function TemplateFormModal({
           </button>
         </div>
       </form>
+
+      <ContentAiModal
+        open={contentAiOpen}
+        onOpenChange={setContentAiOpen}
+        defaultContentType="EMAIL_CAMPAIGN"
+        onApply={handleApplyAiCopy}
+      />
     </Dialog>
   )
 }

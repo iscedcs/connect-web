@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useParams } from 'next/navigation'
 import { toast } from 'sonner'
 import { AlertTriangle, Check, Copy, Sparkles } from 'lucide-react'
 import { cpApi } from '@/lib/cp-api'
@@ -31,6 +32,8 @@ export function ContentAiStudio({
   onApply,
   onOpenSettings,
 }: StudioProps) {
+  const params = useParams<{ workspaceSlug?: string; slug?: string }>()
+  const workspaceSlug = params?.workspaceSlug || params?.slug || ''
   const [contentType, setContentType] =
     useState<CpAiContentType>(defaultContentType)
   const [tone, setTone] = useState<CpAiTone>('PROFESSIONAL')
@@ -101,6 +104,14 @@ export function ContentAiStudio({
           <div className="flex-1 space-y-1.5">
             <p className="text-xs text-amber-200">{aiError.message}</p>
             <div className="flex flex-wrap gap-2">
+              {aiError.kind === 'QUOTA' && workspaceSlug && (
+                <Link
+                  href={`/cp/${workspaceSlug}/campaigns?tab=metering`}
+                  className="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-200 text-[11px] font-semibold"
+                >
+                  Top up Credits
+                </Link>
+              )}
               {aiError.kind === 'PLUGIN_DISABLED' && (
                 <Link
                   href="/cp/org/subscription"

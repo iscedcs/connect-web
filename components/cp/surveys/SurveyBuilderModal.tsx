@@ -74,7 +74,7 @@ export function SurveyBuilderModal({
     if (!open) return
     setTab('general')
     cpApi
-      .get('/api/cp/pipelines')
+      .get(URLS.pipelines.all)
       .then((res) =>
         setPipelines(extractArray<PipelineItem>(res.data, ['data', 'pipelines'])),
       )

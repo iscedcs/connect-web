@@ -118,7 +118,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
     try {
       const [cfgRes, calRes, subRes] = await Promise.all([
         cpApi.get<CpAiAgentConfig>(URLS.ai.config),
-        cpApi.get('/api/cp/calendars').catch(() => null),
+        cpApi.get(URLS.calendars.all).catch(() => null),
         isCreator
           ? cpApi
               .get(URLS.organization_subscriptions.active)

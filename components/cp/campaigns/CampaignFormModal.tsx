@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { Code, Eye, Filter } from 'lucide-react'
+import { Code, Eye, Filter, Sparkles } from 'lucide-react'
 import { cpApi } from '@/lib/cp-api'
 import { URLS } from '@/lib/const'
 import { Dialog } from '@/components/cp/shared/Dialog'
+import { ContentAiModal } from '@/components/cp/ai/ContentAiModal'
 import { extractArray } from '@/components/cp/messaging/messaging-constants'
 import type {
   CpCampaignAudienceFilter,
@@ -60,6 +61,7 @@ export function CampaignFormModal({
   const [pipelineId, setPipelineId] = useState('')
   const [stageId, setStageId] = useState('')
   const [previewMode, setPreviewMode] = useState(false)
+  const [contentAiOpen, setContentAiOpen] = useState(false)
   const [saving, setSaving] = useState(false)
 
   const [tags, setTags] = useState<TagItem[]>([])
@@ -69,10 +71,9 @@ export function CampaignFormModal({
     if (!open) return
     setPreviewMode(false)
 
-    // Load optional tags & pipelines cleanly without assuming Phase 1 URL keys
     Promise.all([
-      cpApi.get('/api/cp/tags').catch(() => null),
-      cpApi.get('/api/cp/pipelines').catch(() => null),
+      cpApi.get(URLS.tags.all).catch(() => null),
+      cpApi.get(URLS.pipelines.all).catch(() => null),
     ]).then(([tagRes, pipeRes]) => {
       if (tagRes) setTags(extractArray<TagItem>(tagRes.data, ['data', 'tags']))
       if (pipeRes) {
@@ -141,6 +142,21 @@ export function CampaignFormModal({
 
   function insertToken(token: string) {
     setHtmlBody((prev) => `${prev}${prev.endsWith(' ') || !prev ? '' : ' '}${token}`)
+  }
+
+  function handleApplyAiCopy(text: string) {
+    const hasHtml = /<(p|div|h[1-6]|br|ul|ol|table)\b/i.test(text)
+    const formatted = hasHtml
+      ? text
+      : text
+          .split(/\n{2,}/)
+          .map((p) => `<p>${p.trim().replace(/\n/g, '<br />')}</p>`)
+          .join('\n')
+    setHtmlBody(formatted)
+    if (!textBody.trim()) {
+      setTextBody(text)
+    }
+    toast.success('AI copy applied to campaign body')
   }
 
   const activePipeline = pipelines.find((p) => p.id === pipelineId)
@@ -284,6 +300,13 @@ export function CampaignFormModal({
               HTML Content *
             </label>
             <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setContentAiOpen(true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#10B981]/15 hover:bg-[#10B981]/25 text-[#10B981] text-[11px] font-semibold mr-1"
+              >
+                <Sparkles size={12} /> Write with AI
+              </button>
               <button
                 type="button"
                 onClick={() => setPreviewMode(false)}
@@ -477,6 +500,13 @@ export function CampaignFormModal({
           </button>
         </div>
       </form>
+
+      <ContentAiModal
+        open={contentAiOpen}
+        onOpenChange={setContentAiOpen}
+        defaultContentType="EMAIL_CAMPAIGN"
+        onApply={handleApplyAiCopy}
+      />
     </Dialog>
   )
 }

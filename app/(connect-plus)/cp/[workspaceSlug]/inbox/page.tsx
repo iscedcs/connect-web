@@ -20,6 +20,7 @@ import {
   Send,
   Settings,
   ShieldAlert,
+  Sparkles,
   User,
 } from 'lucide-react'
 import { cpApi } from '@/lib/cp-api'
@@ -33,6 +34,8 @@ import { CpEmptyState } from '@/components/cp/shared/CpEmptyState'
 import { CpStatusBadge } from '@/components/cp/shared/CpStatusBadge'
 import { ChannelSettingsModal } from '@/components/cp/messaging/ChannelSettingsModal'
 import { NewMessageModal } from '@/components/cp/messaging/NewMessageModal'
+import { ConversationAiToolbar } from '@/components/cp/ai/ConversationAiToolbar'
+import { ContentAiModal } from '@/components/cp/ai/ContentAiModal'
 import {
   extractArray,
   isQuotaExceededError,
@@ -76,6 +79,7 @@ export default function UnifiedInboxPage() {
 
   const [channelModalOpen, setChannelModalOpen] = useState(false)
   const [newMsgModalOpen, setNewMsgModalOpen] = useState(false)
+  const [contentAiOpen, setContentAiOpen] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const activeConvIdRef = useRef<string | null>(null)
 
@@ -195,9 +199,23 @@ export default function UnifiedInboxPage() {
       loadInbox()
     }
 
+    const handleHandoff = (payload?: {
+      conversationId?: string
+      reason?: string
+    }) => {
+      toast.warning(
+        payload?.reason
+          ? `AI handoff requested: ${payload.reason}`
+          : 'AI employee handed off a conversation to a human agent',
+      )
+      loadInbox(activeConvIdRef.current ?? undefined)
+    }
+
     socket.on('cp:message-received', handleIncoming)
+    socket.on('cp:conversation-handoff', handleHandoff)
     return () => {
       socket.off('cp:message-received', handleIncoming)
+      socket.off('cp:conversation-handoff', handleHandoff)
     }
   }, [workspaceId, isClient, loadInbox])
 
@@ -654,6 +672,21 @@ export default function UnifiedInboxPage() {
                 <div ref={messagesEndRef} />
               </div>
 
+              {/* AI Employee Conversation Toolbar */}
+              <div className="px-3 pt-2.5">
+                <ConversationAiToolbar
+                  key={activeConv.id}
+                  conversationId={activeConv.id}
+                  initialMode={activeConv.aiMode ?? 'SUGGEST_ONLY'}
+                  onApplyDraft={(draft) => setComposerText(draft)}
+                  onModeChanged={(mode) =>
+                    setActiveConv((prev) =>
+                      prev ? { ...prev, aiMode: mode } : prev,
+                    )
+                  }
+                />
+              </div>
+
               {/* Composer */}
               <div className="p-3 border-t border-[var(--cp-border,#222)] bg-[var(--cp-surface,#141414)] space-y-2">
                 {quotaError && (
@@ -726,6 +759,15 @@ export default function UnifiedInboxPage() {
                     className="flex-1 px-3 py-2 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] resize-none"
                   />
                   <button
+                    type="button"
+                    onClick={() => setContentAiOpen(true)}
+                    title="Generate reply with Content AI"
+                    className="h-10 px-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-[#10B981] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                  >
+                    <Sparkles size={14} />
+                    <span className="hidden sm:inline">Write with AI</span>
+                  </button>
+                  <button
                     type="submit"
                     disabled={sending || !composerText.trim()}
                     className="h-10 px-4 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 shrink-0"
@@ -755,6 +797,20 @@ export default function UnifiedInboxPage() {
         channels={channels}
         onOpenChannelSettings={() => setChannelModalOpen(true)}
         onSent={(conversationId) => loadInbox(conversationId)}
+      />
+
+      <ContentAiModal
+        open={contentAiOpen}
+        onOpenChange={setContentAiOpen}
+        defaultContentType={
+          activeConv?.channel === 'SMS'
+            ? 'SMS_REPLY'
+            : activeConv?.channel === 'WHATSAPP'
+              ? 'WHATSAPP_REPLY'
+              : 'SMS_REPLY'
+        }
+        contextConversationId={activeConv?.id}
+        onApply={(text) => setComposerText(text)}
       />
     </div>
   )

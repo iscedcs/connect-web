@@ -1,11 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Sparkles, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { cpApi } from '@/lib/cp-api'
 import { URLS } from '@/lib/const'
 import { Dialog } from '@/components/cp/shared/Dialog'
+import { ContentAiModal } from '@/components/cp/ai/ContentAiModal'
 import type {
   CpClient,
   CpLead,
@@ -47,6 +48,7 @@ export function ProposalFormModal({
   ])
   const [taxAmount, setTaxAmount] = useState('0')
   const [discountAmount, setDiscountAmount] = useState('0')
+  const [contentAiOpen, setContentAiOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
@@ -329,16 +331,26 @@ export function ProposalFormModal({
             <label className="text-xs font-bold uppercase tracking-wider text-[var(--cp-text-3,#888)]">
               Document Sections
             </label>
-            <button
-              type="button"
-              onClick={() =>
-                setSections((prev) => [...prev, { heading: '', body: '' }])
-              }
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--cp-primary,#10B981)] hover:underline"
-            >
-              <Plus size={13} />
-              <span>Add Section</span>
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setContentAiOpen(true)}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#10B981] hover:underline"
+              >
+                <Sparkles size={13} />
+                <span>Write with AI</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setSections((prev) => [...prev, { heading: '', body: '' }])
+                }
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--cp-primary,#10B981)] hover:underline"
+              >
+                <Plus size={13} />
+                <span>Add Section</span>
+              </button>
+            </div>
           </div>
 
           {sections.map((sec, idx) => (
@@ -552,6 +564,29 @@ export function ProposalFormModal({
           </button>
         </div>
       </form>
+
+      <ContentAiModal
+        open={contentAiOpen}
+        onOpenChange={setContentAiOpen}
+        defaultContentType="PROPOSAL_COPY"
+        onApply={(text) => {
+          setSections((prev) => {
+            const last = prev[prev.length - 1]
+            if (last && !last.heading.trim() && !last.body.trim()) {
+              return prev.map((s, idx) =>
+                idx === prev.length - 1
+                  ? { heading: title.trim() || 'Proposal Scope', body: text }
+                  : s,
+              )
+            }
+            return [
+              ...prev,
+              { heading: title.trim() || 'Proposal Scope', body: text },
+            ]
+          })
+          toast.success('AI copy inserted into proposal sections')
+        }}
+      />
     </Dialog>
   )
 }

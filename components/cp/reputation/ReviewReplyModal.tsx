@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useParams } from 'next/navigation'
 import { toast } from 'sonner'
 import { AlertTriangle, Send, Sparkles, Star } from 'lucide-react'
 import { cpApi } from '@/lib/cp-api'
@@ -27,6 +28,8 @@ export function ReviewReplyModal({
   review,
   onReplied,
 }: Props) {
+  const params = useParams<{ workspaceSlug?: string; slug?: string }>()
+  const workspaceSlug = params?.workspaceSlug || params?.slug || ''
   const [tone, setTone] = useState('WARM')
   const [instruction, setInstruction] = useState('')
   const [replyText, setReplyText] = useState('')
@@ -143,6 +146,14 @@ export function ReviewReplyModal({
               <AlertTriangle size={15} className="text-amber-400 shrink-0 mt-0.5" />
               <div className="space-y-1 text-xs text-amber-200">
                 <p>{aiError.message}</p>
+                {aiError.kind === 'QUOTA' && workspaceSlug && (
+                  <Link
+                    href={`/cp/${workspaceSlug}/campaigns?tab=metering`}
+                    className="inline-block underline font-semibold mr-3"
+                  >
+                    Top up Credits
+                  </Link>
+                )}
                 {aiError.kind === 'PLUGIN_DISABLED' && (
                   <Link
                     href="/cp/org/subscription"

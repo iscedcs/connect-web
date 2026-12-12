@@ -98,7 +98,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
     try {
       const [cfgRes, calRes] = await Promise.all([
         cpApi.get<CpVoiceAgentConfig>(URLS.voice_ai.config),
-        cpApi.get('/api/cp/calendars').catch(() => null),
+        cpApi.get(URLS.calendars.all).catch(() => null),
       ])
       applyConfig(cfgRes.data)
       if (calRes) {
