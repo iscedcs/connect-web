@@ -17,6 +17,7 @@ export type Status =
   | 'POSITIVE' | 'NEUTRAL' | 'NEGATIVE'
   | 'REPLIED' | 'IGNORED' | 'FLAGGED' | 'GOOGLE' | 'FACEBOOK' | 'MANUAL'
   | 'QUIZ' | 'SURVEY' | 'DISQUALIFIED' | 'EMAIL' | 'SMS' | 'WHATSAPP'
+  | 'PUBLISHED' | 'VERIFIED'
   | (string & {})
 
 const statusConfig: Record<
@@ -101,6 +102,8 @@ const statusConfig: Record<
   EMAIL:        { label: 'Email',        bg: 'bg-blue-500/15',                  text: 'text-blue-400' },
   SMS:          { label: 'SMS',          bg: 'bg-cyan-500/15',                  text: 'text-cyan-400' },
   WHATSAPP:     { label: 'WhatsApp',     bg: 'bg-emerald-500/15',               text: 'text-emerald-400' },
+  PUBLISHED:    { label: 'Published',    bg: 'bg-[var(--cp-primary,#10B981)]/15', text: 'text-[var(--cp-primary,#10B981)]' },
+  VERIFIED:     { label: 'Verified',     bg: 'bg-[var(--cp-primary,#10B981)]/15', text: 'text-[var(--cp-primary,#10B981)]' },
 }
 
 interface Props {

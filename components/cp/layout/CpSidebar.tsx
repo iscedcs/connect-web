@@ -18,6 +18,9 @@ import {
   PhoneCall,
   Star,
   ClipboardList,
+  Globe,
+  Layers,
+  Palette,
   ChevronRight,
   ChevronDown,
   Sparkles,
@@ -46,24 +49,47 @@ export function CpSidebar() {
     getCurrentUser().then(setUser)
   }, [])
 
-  // Core Workspace Navigation
-  const workspaceItems = [
-    { icon: LayoutDashboard, label: 'Overview',              href: `/cp/${slug}/dashboard` },
-    { icon: Users,           label: 'Team Directory',        href: `/cp/${slug}/team` },
-    { icon: Receipt,         label: 'Invoices & Billing',    href: `/cp/${slug}/invoices` },
-    { icon: Calendar,        label: 'Appointments',          href: `/cp/${slug}/appointments` },
-    { icon: CalendarClock,   label: 'Calendars',             href: `/cp/${slug}/calendars` },
-    { icon: UserCheck,       label: 'Leads & CRM',           href: `/cp/${slug}/leads` },
-    { icon: Users,           label: 'Clients',               href: `/cp/${slug}/clients` },
-    { icon: FileSignature,   label: 'Proposals',             href: `/cp/${slug}/proposals` },
-    { icon: GitBranch,       label: 'Workflows',             href: `/cp/${slug}/workflows` },
-    { icon: Inbox,           label: 'Unified Inbox',         href: `/cp/${slug}/inbox` },
-    { icon: Mail,            label: 'Campaigns',             href: `/cp/${slug}/campaigns` },
-    { icon: Sparkles,        label: 'AI Employees',          href: `/cp/${slug}/ai` },
-    { icon: PhoneCall,       label: 'Voice AI',              href: `/cp/${slug}/ai/voice` },
-    { icon: Star,            label: 'Reputation',            href: `/cp/${slug}/reputation` },
-    { icon: ClipboardList,   label: 'Surveys & Quizzes',     href: `/cp/${slug}/surveys` },
-    { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
+  // Grouped Workspace Navigation
+  const workspaceGroups = [
+    {
+      title: 'Core CRM',
+      items: [
+        { icon: LayoutDashboard, label: 'Overview',           href: `/cp/${slug}/dashboard` },
+        { icon: UserCheck,       label: 'Leads & CRM',        href: `/cp/${slug}/leads` },
+        { icon: Users,           label: 'Clients',            href: `/cp/${slug}/clients` },
+        { icon: Inbox,           label: 'Unified Inbox',      href: `/cp/${slug}/inbox` },
+        { icon: Calendar,        label: 'Appointments',       href: `/cp/${slug}/appointments` },
+        { icon: CalendarClock,   label: 'Calendars',          href: `/cp/${slug}/calendars` },
+        { icon: FileSignature,   label: 'Proposals',          href: `/cp/${slug}/proposals` },
+        { icon: Receipt,         label: 'Invoices & Billing', href: `/cp/${slug}/invoices` },
+      ],
+    },
+    {
+      title: 'Automation & Marketing',
+      items: [
+        { icon: GitBranch,       label: 'Workflows',          href: `/cp/${slug}/workflows` },
+        { icon: Mail,            label: 'Campaigns',          href: `/cp/${slug}/campaigns` },
+        { icon: Star,            label: 'Reputation',         href: `/cp/${slug}/reputation` },
+        { icon: ClipboardList,   label: 'Surveys & Quizzes',  href: `/cp/${slug}/surveys` },
+      ],
+    },
+    {
+      title: 'AI Suite',
+      items: [
+        { icon: Sparkles,        label: 'AI Employees',       href: `/cp/${slug}/ai` },
+        { icon: PhoneCall,       label: 'Voice AI',           href: `/cp/${slug}/ai/voice` },
+      ],
+    },
+    {
+      title: 'Growth & Agency',
+      items: [
+        { icon: Globe,           label: 'Funnels & Domains',  href: `/cp/${slug}/funnels` },
+        { icon: Layers,          label: 'Snapshots',          href: `/cp/${slug}/snapshots` },
+        { icon: Palette,         label: 'White-Label',        href: `/cp/${slug}/white-label` },
+        { icon: Users,           label: 'Team Directory',     href: `/cp/${slug}/team` },
+        { icon: CreditCard,      label: 'LYNCON Cards',       href: `/cp/${slug}/cards` },
+      ],
+    },
   ]
 
   // Account & Support Settings Navigation
@@ -108,36 +134,38 @@ export function CpSidebar() {
 
       {/* Main Sidebar Navigation Menu */}
       <div className="flex-1 px-4 py-5 space-y-6 overflow-y-auto">
-        {/* Workspace Main Navigation */}
-        <div>
-          <p className="px-2 pb-2.5 text-[11px] font-bold uppercase tracking-wider text-neutral-400">
-            Workspace
-          </p>
-          <nav className="space-y-1">
-            {workspaceItems.map((item) => {
-              const Icon = item.icon
-              const active = isActive(item.href)
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={cn(
-                    'flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-all group',
-                    active
-                      ? 'bg-[#1F1F1F] text-white border border-[#2A2A2A] shadow-sm'
-                      : 'text-neutral-300 hover:bg-[#1A1A1A] hover:text-white',
-                  )}
-                >
-                  <div className="flex items-center gap-3 truncate">
-                    <Icon size={16} className={cn('shrink-0 transition-colors', active ? 'text-[#10B981]' : 'text-neutral-400 group-hover:text-white')} />
-                    <span className="truncate">{item.label}</span>
-                  </div>
-                  <ChevronRight size={14} className={cn('shrink-0 transition-colors', active ? 'text-white' : 'text-neutral-500 group-hover:text-neutral-300')} />
-                </Link>
-              )
-            })}
-          </nav>
-        </div>
+        {/* Grouped Workspace Navigation */}
+        {workspaceGroups.map((group) => (
+          <div key={group.title}>
+            <p className="px-2 pb-2 text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+              {group.title}
+            </p>
+            <nav className="space-y-1">
+              {group.items.map((item) => {
+                const Icon = item.icon
+                const active = isActive(item.href)
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className={cn(
+                      'flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-xs font-medium transition-all group',
+                      active
+                        ? 'bg-[#1F1F1F] text-white border border-[#2A2A2A] shadow-sm'
+                        : 'text-neutral-300 hover:bg-[#1A1A1A] hover:text-white',
+                    )}
+                  >
+                    <div className="flex items-center gap-3 truncate">
+                      <Icon size={16} className={cn('shrink-0 transition-colors', active ? 'text-[#10B981]' : 'text-neutral-400 group-hover:text-white')} />
+                      <span className="truncate">{item.label}</span>
+                    </div>
+                    <ChevronRight size={14} className={cn('shrink-0 transition-colors', active ? 'text-white' : 'text-neutral-500 group-hover:text-neutral-300')} />
+                  </Link>
+                )
+              })}
+            </nav>
+          </div>
+        ))}
 
         {/* Account Settings Menu */}
         <div>

@@ -20,6 +20,9 @@ import {
   PhoneCall,
   Star,
   ClipboardList,
+  Globe,
+  Layers,
+  Palette,
   Receipt,
   Settings,
   Building,
@@ -53,26 +56,49 @@ export default function MobileMorePage() {
 
   const navGroups = [
     {
-      title: 'Workspace Navigation',
+      title: 'Core CRM',
       items: [
         { icon: LayoutDashboard, label: 'Dashboard', href: `/cp/${workspaceSlug}/dashboard` },
-        { icon: Users, label: 'Leads', href: `/cp/${workspaceSlug}/leads` },
+        { icon: Users, label: 'Leads & CRM', href: `/cp/${workspaceSlug}/leads` },
         { icon: UserCheck, label: 'Clients', href: `/cp/${workspaceSlug}/clients` },
+        { icon: Inbox, label: 'Unified Inbox', href: `/cp/${workspaceSlug}/inbox` },
         { icon: Calendar, label: 'Appointments', href: `/cp/${workspaceSlug}/appointments` },
         { icon: CalendarClock, label: 'Calendars & Availability', href: `/cp/${workspaceSlug}/calendars` },
         { icon: FileSignature, label: 'Proposals', href: `/cp/${workspaceSlug}/proposals` },
+        { icon: Receipt, label: 'Invoices & Billing', href: `/cp/${workspaceSlug}/invoices` },
+      ],
+    },
+    {
+      title: 'Automation & Marketing',
+      items: [
         { icon: GitBranch, label: 'Workflows', href: `/cp/${workspaceSlug}/workflows` },
+        { icon: Mail, label: 'Campaigns & Metering', href: `/cp/${workspaceSlug}/campaigns` },
+        { icon: Star, label: 'Reputation', href: `/cp/${workspaceSlug}/reputation` },
+        { icon: ClipboardList, label: 'Surveys & Quizzes', href: `/cp/${workspaceSlug}/surveys` },
+      ],
+    },
+    {
+      title: 'AI Suite',
+      items: [
+        { icon: Sparkles, label: 'AI Employees', href: `/cp/${workspaceSlug}/ai` },
+        { icon: PhoneCall, label: 'Voice AI', href: `/cp/${workspaceSlug}/ai/voice` },
+      ],
+    },
+    {
+      title: 'Growth & Agency',
+      items: [
+        { icon: Globe, label: 'Funnels & Domains', href: `/cp/${workspaceSlug}/funnels` },
+        { icon: Layers, label: 'Snapshots', href: `/cp/${workspaceSlug}/snapshots` },
+        { icon: Palette, label: 'White-Label SaaS', href: `/cp/${workspaceSlug}/white-label` },
+      ],
+    },
+    {
+      title: 'Team & Operations',
+      items: [
         { icon: Briefcase, label: 'Team / Staff', href: `/cp/${workspaceSlug}/team` },
         { icon: Clock, label: 'Attendance', href: `/cp/${workspaceSlug}/attendance` },
         { icon: CreditCard, label: 'LYNCON Cards', href: `/cp/${workspaceSlug}/cards` },
         { icon: MessageSquare, label: 'Chat', href: `/cp/${workspaceSlug}/chat` },
-        { icon: Inbox, label: 'Unified Inbox', href: `/cp/${workspaceSlug}/inbox` },
-        { icon: Mail, label: 'Campaigns & Metering', href: `/cp/${workspaceSlug}/campaigns` },
-        { icon: Sparkles, label: 'AI Employees', href: `/cp/${workspaceSlug}/ai` },
-        { icon: PhoneCall, label: 'Voice AI', href: `/cp/${workspaceSlug}/ai/voice` },
-        { icon: Star, label: 'Reputation', href: `/cp/${workspaceSlug}/reputation` },
-        { icon: ClipboardList, label: 'Surveys & Quizzes', href: `/cp/${workspaceSlug}/surveys` },
-        { icon: Receipt, label: 'Invoices', href: `/cp/${workspaceSlug}/invoices` },
       ],
     },
     {

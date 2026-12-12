@@ -690,6 +690,33 @@ export const URLS = {
     public_evaluate: "/api/cp/public/surveys/{formId}/evaluate",
     public_submit: "/api/cp/public/surveys/{formId}/submit",
   },
+  snapshots: {
+    list: "/api/cp/snapshots",
+    create: "/api/cp/snapshots",
+    one: "/api/cp/snapshots/{snapshotId}",
+    import_one: "/api/cp/snapshots/{snapshotId}/import",
+    import_json: "/api/cp/snapshots/import-json",
+  },
+  funnels: {
+    list: "/api/cp/funnels",
+    create: "/api/cp/funnels",
+    one: "/api/cp/funnels/{funnelId}",
+    pages: "/api/cp/funnels/{funnelId}/pages",
+    page_one: "/api/cp/funnels/{funnelId}/pages/{pageId}",
+    domains: "/api/cp/funnels/domains",
+    domain_one: "/api/cp/funnels/domains/{domainId}",
+    domain_verify: "/api/cp/funnels/domains/{domainId}/verify",
+    public_resolve: "/api/cp/public/sites/resolve",
+    public_by_slug: "/api/cp/public/sites/{workspaceSlug}/{funnelSlug}",
+  },
+  white_label: {
+    config: "/api/cp/white-label/config",
+    verify_mailer: "/api/cp/white-label/config/verify-mailer",
+    plans: "/api/cp/white-label/plans",
+    plan_one: "/api/cp/white-label/plans/{planId}",
+    sub_accounts: "/api/cp/white-label/sub-accounts",
+    public_branding: "/api/cp/public/branding/resolve",
+  },
 };
 
 export const DEVICE_TYPE = {
