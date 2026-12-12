@@ -708,3 +708,223 @@ export interface CpWorkflowTestResult {
   }>
   execution?: CpWorkflowExecution | null
 }
+
+// ─── Phase 3: Omnichannel Messaging (§10.18) ───────────────────
+
+export type CpMessagingChannel = 'IN_APP' | 'SMS' | 'WHATSAPP'
+export type CpChannelProvider = 'TERMII' | 'META_WHATSAPP'
+export type CpChannelAccountStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR'
+export type CpMessageDirection = 'INBOUND' | 'OUTBOUND'
+export type CpMessageDeliveryStatus =
+  | 'QUEUED'
+  | 'SENT'
+  | 'DELIVERED'
+  | 'READ'
+  | 'FAILED'
+
+export interface CpChannelAccount {
+  id: string
+  workspaceId: string
+  provider: CpChannelProvider
+  channel: 'SMS' | 'WHATSAPP'
+  displayName: string
+  phoneNumber?: string | null
+  senderId?: string | null
+  externalAccountId?: string | null
+  verifyToken?: string | null
+  isDefault: boolean
+  status: CpChannelAccountStatus
+  hasCredentials?: boolean
+  hasWebhookSecret?: boolean
+  webhookUrl?: string | null
+  createdAt: string
+  updatedAt?: string
+}
+
+export interface CpInboxMessage {
+  id: string
+  conversationId: string
+  senderId: string
+  senderRole?: string
+  direction: CpMessageDirection
+  deliveryStatus: CpMessageDeliveryStatus
+  content: string
+  externalMessageId?: string | null
+  failureReason?: string | null
+  deliveredAt?: string | null
+  createdAt: string
+}
+
+export interface CpInboxConversation {
+  id: string
+  workspaceId: string
+  channel: CpMessagingChannel
+  name?: string | null
+  externalContactAddress?: string | null
+  channelAccountId?: string | null
+  leadId?: string | null
+  clientId?: string | null
+  lastMessageAt?: string | null
+  createdAt: string
+  client?: {
+    id: string
+    name: string
+    phone?: string | null
+    email?: string | null
+  } | null
+  lead?: {
+    id: string
+    name: string
+    phone?: string | null
+    email?: string | null
+  } | null
+  channelAccount?: {
+    id: string
+    provider: CpChannelProvider
+    channel: 'SMS' | 'WHATSAPP'
+    displayName: string
+  } | null
+  messages?: Array<{
+    id: string
+    content: string
+    direction: CpMessageDirection
+    deliveryStatus: CpMessageDeliveryStatus
+    createdAt: string
+  }>
+}
+
+// ─── Phase 3: Email Campaigns & Metering (§10.19) ──────────────
+
+export type CpEmailCampaignStatus =
+  | 'DRAFT'
+  | 'SCHEDULED'
+  | 'SENDING'
+  | 'SENT'
+  | 'CANCELLED'
+  | 'FAILED'
+
+export type CpEmailEventType =
+  | 'SENT'
+  | 'DELIVERED'
+  | 'OPENED'
+  | 'CLICKED'
+  | 'BOUNCED'
+  | 'COMPLAINED'
+  | 'UNSUBSCRIBED'
+  | 'FAILED'
+
+export interface CpEmailTemplate {
+  id: string
+  workspaceId: string
+  name: string
+  subject: string
+  htmlBody: string
+  textBody?: string | null
+  category?: string | null
+  createdAt: string
+  updatedAt?: string
+}
+
+export interface CpCampaignAudienceFilter {
+  entityType?: 'ALL' | 'LEADS' | 'CLIENTS'
+  tagIds?: string[]
+  pipelineId?: string
+  stageId?: string
+}
+
+export interface CpEmailCampaign {
+  id: string
+  workspaceId: string
+  templateId?: string | null
+  name: string
+  subject: string
+  htmlBody: string
+  textBody?: string | null
+  fromName?: string | null
+  replyTo?: string | null
+  audienceFilter?: CpCampaignAudienceFilter | null
+  status: CpEmailCampaignStatus
+  scheduledAt?: string | null
+  completedAt?: string | null
+  cancelledAt?: string | null
+  totalRecipients: number
+  sentCount: number
+  failedCount: number
+  createdAt: string
+  updatedAt?: string
+  template?: { id: string; name: string } | null
+}
+
+export interface CpCampaignAudiencePreview {
+  campaignId: string
+  eligibleCount: number
+  suppressedCount: number
+  sample: Array<{
+    email: string
+    name?: string | null
+    source?: string
+  }>
+}
+
+export interface CpCampaignAnalytics {
+  campaignId: string
+  status: CpEmailCampaignStatus
+  totalRecipients: number
+  sentCount: number
+  failedCount: number
+  events: Record<CpEmailEventType, number>
+  rates: {
+    openRate: number
+    clickRate: number
+    bounceRate: number
+  }
+}
+
+export interface CpEmailUnsubscribe {
+  id: string
+  workspaceId: string
+  email: string
+  reason?: string | null
+  sourceCampaignId?: string | null
+  unsubscribedAt: string
+}
+
+export type CpUsageChannel = 'EMAIL' | 'SMS' | 'WHATSAPP' | 'AI_TOKENS'
+export type CpUsageEntryType = 'USAGE_DEBIT' | 'CREDIT_GRANT' | 'CREDIT_TOPUP'
+
+export interface CpMeteringChannelStat {
+  monthlyAllowance: number
+  usedThisMonth: number
+  remainingAllowance: number
+  unitCost: number
+}
+
+export interface CpMeteringSummary {
+  workspaceId: string
+  plan: string
+  periodStart: string
+  creditBalance: string
+  channels: Record<CpUsageChannel, CpMeteringChannelStat>
+}
+
+export interface CpUsageLedgerEntry {
+  id: string
+  workspaceId: string
+  channel: CpUsageChannel
+  entryType: CpUsageEntryType
+  units: number
+  unitCost: string | number
+  totalCost: string | number
+  balanceAfter?: string | number | null
+  description?: string | null
+  referenceType?: string | null
+  referenceId?: string | null
+  createdAt: string
+}
+
+export interface CpPaginatedMeta {
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}

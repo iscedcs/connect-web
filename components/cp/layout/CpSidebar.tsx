@@ -12,6 +12,8 @@ import {
   FileSignature,
   UserCheck,
   GitBranch,
+  Inbox,
+  Mail,
   CreditCard,
   ChevronRight,
   ChevronDown,
@@ -52,6 +54,8 @@ export function CpSidebar() {
     { icon: Users,           label: 'Clients',               href: `/cp/${slug}/clients` },
     { icon: FileSignature,   label: 'Proposals',             href: `/cp/${slug}/proposals` },
     { icon: GitBranch,       label: 'Workflows',             href: `/cp/${slug}/workflows` },
+    { icon: Inbox,           label: 'Unified Inbox',         href: `/cp/${slug}/inbox` },
+    { icon: Mail,            label: 'Campaigns',             href: `/cp/${slug}/campaigns` },
     { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
   ]
 
