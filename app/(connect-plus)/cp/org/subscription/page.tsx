@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, Check, Zap, Shield, Sparkles } from 'lucide-react'
+import { toast } from 'sonner'
+import { ArrowLeft, Bot, Check, Zap, Shield, Sparkles } from 'lucide-react'
 import { cpApi } from '@/lib/cp-api'
 import { URLS } from '@/lib/const'
 import { CpPageHeader } from '@/components/cp/shared/CpPageHeader'
@@ -12,9 +13,10 @@ interface SubscriptionData {
   plan: string
   status: string
   renewsAt?: string
-  workspacesLimit: number
-  staffLimit: number
-  features: string[]
+  workspacesLimit?: number
+  staffLimit?: number
+  features?: string[]
+  aiPluginEnabled?: boolean
 }
 
 const PLANS = [
@@ -67,12 +69,20 @@ export default function OrgSubscriptionPage() {
   const [loading, setLoading] = useState(true)
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null)
   const [upgrading, setUpgrading] = useState(false)
+  const [togglingAi, setTogglingAi] = useState(false)
 
   function fetchSub() {
     setLoading(true)
     cpApi
-      .get<{ subscription: SubscriptionData }>(URLS.organization_subscriptions.active)
-      .then((res) => setSub(res.data.subscription))
+      .get<SubscriptionData | { subscription: SubscriptionData }>(
+        URLS.organization_subscriptions.active,
+      )
+      .then((res) => {
+        const raw = res.data as SubscriptionData & {
+          subscription?: SubscriptionData
+        }
+        setSub(raw?.subscription ?? raw)
+      })
       .catch(() => {
         setSub({
           plan: 'STARTER',
@@ -80,6 +90,7 @@ export default function OrgSubscriptionPage() {
           workspacesLimit: 1,
           staffLimit: 5,
           features: ['Basic Workspace', '5 Staff Members'],
+          aiPluginEnabled: true,
         })
       })
       .finally(() => setLoading(false))
@@ -89,6 +100,38 @@ export default function OrgSubscriptionPage() {
     fetchSub()
   }, [])
 
+  async function handleToggleAiPlugin() {
+    if (!sub) return
+    const nextEnabled = !(sub.aiPluginEnabled !== false)
+    setTogglingAi(true)
+    try {
+      const res = await cpApi.patch<SubscriptionData>(
+        URLS.organization_subscriptions.ai_plugin,
+        { enabled: nextEnabled },
+      )
+      setSub((prev) =>
+        prev
+          ? {
+              ...prev,
+              ...(res.data || {}),
+              aiPluginEnabled: res.data?.aiPluginEnabled ?? nextEnabled,
+            }
+          : prev,
+      )
+      toast.success(
+        nextEnabled
+          ? 'Platform AI plugin enabled for organization workspaces'
+          : 'Platform AI plugin disabled org-wide (BYOK workspaces continue working)',
+      )
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error ? err.message : 'Failed to toggle AI plugin',
+      )
+    } finally {
+      setTogglingAi(false)
+    }
+  }
+
   async function handleUpgrade() {
     if (!selectedPlan) return
     setUpgrading(true)
@@ -96,11 +139,13 @@ export default function OrgSubscriptionPage() {
       await cpApi.post(URLS.organization_subscriptions.upgrade, {
         plan: selectedPlan,
       })
-      alert('Subscription plan updated successfully!')
+      toast.success('Subscription plan updated successfully!')
       setSelectedPlan(null)
       fetchSub()
-    } catch (err: any) {
-      alert(err.message || 'Upgrade request failed')
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error ? err.message : 'Upgrade request failed',
+      )
     } finally {
       setUpgrading(false)
     }
@@ -151,6 +196,53 @@ export default function OrgSubscriptionPage() {
             <p className="text-base font-bold text-[var(--cp-text-1,#FFF)]">{sub?.staffLimit || 5}</p>
           </div>
         </div>
+      </div>
+
+      {/* AI Employees Platform Plugin Toggle (§10.11) */}
+      <div className="p-5 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] flex items-center justify-center shrink-0">
+            <Bot size={20} />
+          </div>
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-bold text-[var(--cp-text-1,#FFF)]">
+                AI Employees Platform Plugin
+              </h3>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  sub?.aiPluginEnabled !== false
+                    ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                    : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+                }`}
+              >
+                {sub?.aiPluginEnabled !== false ? 'Platform AI Enabled' : 'Platform AI Disabled'}
+              </span>
+            </div>
+            <p className="text-xs text-[var(--cp-text-2,#999)] max-w-2xl leading-relaxed">
+              {sub?.aiPluginEnabled !== false
+                ? 'Platform-managed Gemini AI is enabled across your workspaces and billed against your monthly AI_TOKENS allowance. Workspaces can also configure optional BYOK keys anytime.'
+                : 'Platform-managed AI is paused across all workspaces. Workspaces with their own Bring Your Own Key (BYOK) provider configuration continue operating independently.'}
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          disabled={loading || togglingAi}
+          onClick={handleToggleAiPlugin}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold shrink-0 transition-colors disabled:opacity-50 ${
+            sub?.aiPluginEnabled !== false
+              ? 'bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30'
+              : 'bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white'
+          }`}
+        >
+          {togglingAi
+            ? 'Updating...'
+            : sub?.aiPluginEnabled !== false
+              ? 'Disable Platform AI'
+              : 'Enable Platform AI'}
+        </button>
       </div>
 
       {/* Plans Tier Grid */}
