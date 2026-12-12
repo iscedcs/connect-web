@@ -10,6 +10,9 @@ import {
   Calendar,
   UserCheck,
   CreditCard,
+  Globe,
+  Layers,
+  Palette,
   ChevronRight,
   ChevronDown,
   Sparkles,
@@ -45,6 +48,9 @@ export function CpSidebar() {
     { icon: Receipt,         label: 'Invoices & Billing',    href: `/cp/${slug}/invoices` },
     { icon: Calendar,        label: 'Appointments',          href: `/cp/${slug}/appointments` },
     { icon: UserCheck,       label: 'Leads & CRM',           href: `/cp/${slug}/leads` },
+    { icon: Globe,           label: 'Funnels & Domains',     href: `/cp/${slug}/funnels` },
+    { icon: Layers,          label: 'Snapshots',             href: `/cp/${slug}/snapshots` },
+    { icon: Palette,         label: 'White-Label',           href: `/cp/${slug}/white-label` },
     { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
   ]
 
