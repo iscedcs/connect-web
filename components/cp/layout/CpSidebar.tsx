@@ -11,6 +11,7 @@ import {
   CalendarClock,
   FileSignature,
   UserCheck,
+  GitBranch,
   CreditCard,
   ChevronRight,
   ChevronDown,
@@ -50,6 +51,7 @@ export function CpSidebar() {
     { icon: UserCheck,       label: 'Leads & CRM',           href: `/cp/${slug}/leads` },
     { icon: Users,           label: 'Clients',               href: `/cp/${slug}/clients` },
     { icon: FileSignature,   label: 'Proposals',             href: `/cp/${slug}/proposals` },
+    { icon: GitBranch,       label: 'Workflows',             href: `/cp/${slug}/workflows` },
     { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
   ]
 

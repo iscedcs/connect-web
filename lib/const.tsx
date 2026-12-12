@@ -616,6 +616,18 @@ export const URLS = {
     admin_org_plan_override:
       "/api/admin/cp/organizations/{orgId}/subscription/override",
   },
+  workflows: {
+    all: "/api/cp/workflows",
+    create: "/api/cp/workflows",
+    one: "/api/cp/workflows/{workflowId}",
+    update: "/api/cp/workflows/{workflowId}",
+    status: "/api/cp/workflows/{workflowId}/status",
+    test: "/api/cp/workflows/{workflowId}/test",
+    delete: "/api/cp/workflows/{workflowId}",
+    executions: "/api/cp/workflows/{workflowId}/executions",
+    execution_one: "/api/cp/workflows/executions/{executionId}",
+    execution_cancel: "/api/cp/workflows/executions/{executionId}/cancel",
+  },
 };
 
 export const DEVICE_TYPE = {

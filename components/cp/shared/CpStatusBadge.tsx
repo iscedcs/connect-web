@@ -1,10 +1,11 @@
 import { cn } from '@/lib/utils'
 
 export type Status =
-  | 'ACTIVE' | 'INACTIVE'
+  | 'ACTIVE' | 'INACTIVE' | 'PAUSED' | 'ARCHIVED'
   | 'DRAFT' | 'SENT' | 'VIEWED' | 'SIGNED' | 'DECLINED' | 'EXPIRED'
   | 'PAID' | 'UNPAID' | 'OVERDUE' | 'CANCELLED'
-  | 'PENDING' | 'CONFIRMED' | 'SCHEDULED' | 'RESCHEDULED' | 'COMPLETED' | 'FAILED'
+  | 'PENDING' | 'CONFIRMED' | 'SCHEDULED' | 'RESCHEDULED' | 'COMPLETED'
+  | 'RUNNING' | 'WAITING' | 'FAILED' | 'SUCCESS' | 'SKIPPED'
   | 'SUSPENDED' | 'NEW' | 'CONTACTED' | 'VALIDATED' | 'REJECTED'
   | 'ON_TIME' | 'LATE' | 'ABSENT' | 'AUTO' | 'CHECKED_IN' | 'CHECKED_OUT'
   | 'UNASSIGNED' | 'LOST' | 'DISCONNECTED' | 'ERROR'
@@ -47,6 +48,12 @@ const statusConfig: Record<
   RESCHEDULED: { label: 'Rescheduled', bg: 'bg-amber-500/15',            text: 'text-amber-400' },
   DISCONNECTED:{ label: 'Disconnected',bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
   ERROR:       { label: 'Error',       bg: 'bg-red-500/15',              text: 'text-red-400' },
+  PAUSED:      { label: 'Paused',      bg: 'bg-amber-500/15',            text: 'text-amber-400' },
+  ARCHIVED:    { label: 'Archived',    bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
+  RUNNING:     { label: 'Running',     bg: 'bg-blue-500/15',             text: 'text-blue-400' },
+  WAITING:     { label: 'Waiting',     bg: 'bg-purple-500/15',           text: 'text-purple-400' },
+  SUCCESS:     { label: 'Success',     bg: 'bg-[var(--cp-primary,#10B981)]/15', text: 'text-[var(--cp-primary,#10B981)]' },
+  SKIPPED:     { label: 'Skipped',     bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
 }
 
 interface Props {

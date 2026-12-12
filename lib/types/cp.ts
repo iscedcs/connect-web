@@ -562,3 +562,149 @@ export interface CpPublicProposal {
     contactEmail: string | null
   }
 }
+
+export type CpWorkflowStatus = 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ARCHIVED'
+
+export type CpWorkflowTriggerType =
+  | 'LEAD_CREATED'
+  | 'LEAD_STAGE_CHANGED'
+  | 'TAG_ADDED'
+  | 'TAG_REMOVED'
+  | 'APPOINTMENT_BOOKED'
+  | 'APPOINTMENT_RESCHEDULED'
+  | 'APPOINTMENT_CANCELLED'
+  | 'PROPOSAL_SENT'
+  | 'PROPOSAL_SIGNED'
+  | 'PROPOSAL_DECLINED'
+  | 'CARD_TAPPED'
+  | 'FORM_SUBMITTED'
+  | 'INVOICE_OVERDUE'
+  | 'MESSAGE_RECEIVED'
+  | 'CALL_MISSED'
+  | 'CALL_COMPLETED'
+  | 'REVIEW_RECEIVED'
+
+export type CpWorkflowStepType =
+  | 'ACTION'
+  | 'DELAY'
+  | 'CONDITION_IF_ELSE'
+  | 'WEBHOOK'
+
+export type CpWorkflowActionType =
+  | 'SEND_EMAIL'
+  | 'SEND_NOTIFICATION'
+  | 'ASSIGN_STAFF'
+  | 'MOVE_PIPELINE_STAGE'
+  | 'ADD_TAG'
+  | 'REMOVE_TAG'
+  | 'SEND_SMS'
+  | 'SEND_WHATSAPP'
+  | 'REQUEST_REVIEW'
+
+export type CpWorkflowConditionOperator =
+  | 'EQUALS'
+  | 'NOT_EQUALS'
+  | 'CONTAINS'
+  | 'IN'
+  | 'EXISTS'
+  | 'GT'
+  | 'LT'
+  | 'HAS_TAG'
+  | 'IN_STAGE'
+  | 'IN_PIPELINE'
+
+export type CpWorkflowExecutionStatus =
+  | 'RUNNING'
+  | 'WAITING'
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'CANCELLED'
+
+export interface CpWorkflowStep {
+  id?: string
+  clientKey: string
+  name: string
+  type: CpWorkflowStepType
+  actionType?: CpWorkflowActionType | null
+  config: Record<string, unknown>
+  nextStepKey?: string | null
+  trueStepKey?: string | null
+  falseStepKey?: string | null
+  positionX?: number
+  positionY?: number
+}
+
+export interface CpWorkflow {
+  id: string
+  workspaceId: string
+  name: string
+  description?: string | null
+  status: CpWorkflowStatus
+  triggerType: CpWorkflowTriggerType
+  triggerConfig?: Record<string, unknown>
+  entryStepKey?: string | null
+  allowReEntry: boolean
+  version: number
+  steps?: CpWorkflowStep[]
+  _count?: {
+    steps: number
+    executions: number
+  }
+  createdAt: string
+  updatedAt: string
+}
+
+export interface CpWorkflowStepLog {
+  id: string
+  executionId: string
+  stepKey: string
+  stepName: string
+  stepType: CpWorkflowStepType
+  status: 'SUCCESS' | 'FAILED' | 'WAITING' | 'SKIPPED'
+  branchTaken?: 'TRUE' | 'FALSE' | null
+  outputSummary?: Record<string, unknown> | null
+  errorMessage?: string | null
+  executedAt: string
+}
+
+export interface CpWorkflowExecution {
+  id: string
+  workspaceId: string
+  workflowId: string
+  workflowVersion: number
+  triggerType: CpWorkflowTriggerType
+  triggerPayload?: Record<string, unknown>
+  entityType?: string | null
+  entityId?: string | null
+  status: CpWorkflowExecutionStatus
+  currentStepKey?: string | null
+  resumeAt?: string | null
+  stepsExecuted: number
+  errorMessage?: string | null
+  completedAt?: string | null
+  cancelledAt?: string | null
+  createdAt: string
+  workflow?: {
+    id: string
+    name: string
+    triggerType: CpWorkflowTriggerType
+  }
+  logs?: CpWorkflowStepLog[]
+}
+
+export interface CpWorkflowTestResult {
+  dryRun: boolean
+  workflowId?: string
+  stepsEvaluated?: number
+  trace?: Array<{
+    stepKey: string
+    stepName: string
+    type: CpWorkflowStepType
+    actionType?: CpWorkflowActionType | null
+    branchTaken?: 'TRUE' | 'FALSE'
+    operator?: string
+    simulatedDelayMs?: number
+    simulated?: boolean
+  }>
+  execution?: CpWorkflowExecution | null
+}
