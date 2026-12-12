@@ -288,3 +288,212 @@ export interface AuditLog {
   description?: string
   workspaceId?: string
 }
+
+export interface CpPaginatedMeta {
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
+
+// ─── Phase 6: Workspace Snapshots (§10.24) ──────────────────────
+
+export interface CpSnapshotPayload {
+  schemaVersion: number
+  exportedAt: string
+  pipelines: Array<Record<string, unknown>>
+  tags: Array<Record<string, unknown>>
+  emailTemplates: Array<Record<string, unknown>>
+  surveys: Array<Record<string, unknown>>
+  workflows: Array<Record<string, unknown>>
+  funnels: Array<Record<string, unknown>>
+}
+
+export interface CpWorkspaceSnapshot {
+  id: string
+  organizationId: string
+  sourceWorkspaceId?: string | null
+  name: string
+  description?: string | null
+  schemaVersion?: number
+  payload?: CpSnapshotPayload | null
+  createdAt: string
+  updatedAt?: string
+}
+
+export interface CpSnapshotImportResult {
+  snapshotId?: string
+  targetWorkspaceId: string
+  imported: Record<string, number>
+}
+
+// ─── Phase 6: Funnels & Custom Domains (§10.25) ────────────────
+
+export type CpFunnelStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED'
+export type CpDomainStatus = 'PENDING' | 'VERIFIED' | 'FAILED'
+
+export type CpFunnelBlockType =
+  | 'HERO'
+  | 'FEATURES'
+  | 'TEXT'
+  | 'CTA'
+  | 'TESTIMONIAL'
+  | 'IMAGE'
+  | 'BOOKING_CTA'
+
+export interface CpFunnelBlock {
+  id: string
+  type: CpFunnelBlockType | (string & {})
+  props: Record<string, unknown>
+}
+
+export interface CpFunnelPage {
+  id: string
+  funnelId: string
+  title: string
+  slug: string
+  path: string
+  stepOrder: number
+  isPublished: boolean
+  blocks?: CpFunnelBlock[] | null
+  seoMeta?: Record<string, unknown> | null
+  createdAt?: string
+  updatedAt?: string
+}
+
+export interface CpWorkspaceDomain {
+  id: string
+  workspaceId: string
+  funnelId?: string | null
+  hostname: string
+  cnameTarget: string
+  verificationToken: string
+  status: CpDomainStatus
+  verifiedAt?: string | null
+  lastCheckedAt?: string | null
+  lastError?: string | null
+  matchedVia?: string | null
+  dnsInstructions?: {
+    cname?: { name: string; target: string }
+    txt?: { name: string; value: string }
+  }
+  createdAt: string
+}
+
+export interface CpFunnel {
+  id: string
+  workspaceId: string
+  name: string
+  slug: string
+  description?: string | null
+  status: CpFunnelStatus
+  seoTitle?: string | null
+  seoDescription?: string | null
+  faviconUrl?: string | null
+  themeConfig?: {
+    primaryColor?: string
+    backgroundColor?: string
+    accentColor?: string
+    [key: string]: unknown
+  } | null
+  pages?: CpFunnelPage[]
+  domains?: CpWorkspaceDomain[]
+  createdAt: string
+  updatedAt?: string
+}
+
+export interface CpPublicSitePayload {
+  hostname?: string
+  workspace: {
+    id: string
+    name: string
+    slug: string
+  }
+  branding?: CpPublicBranding | null
+  funnel: {
+    id: string
+    name: string
+    slug: string
+    seoTitle?: string | null
+    seoDescription?: string | null
+    faviconUrl?: string | null
+    themeConfig?: Record<string, unknown> | null
+  }
+  page: CpFunnelPage | null
+  pages: Array<{
+    id: string
+    title: string
+    slug: string
+    path: string
+    stepOrder: number
+  }>
+}
+
+// ─── Phase 6: White-Label SaaS & Reselling (§10.25) ────────────
+
+export interface CpWhiteLabelDnsInstructions {
+  appCnameRecord?: {
+    name: string
+    type: string
+    target: string
+  } | null
+  mailerRecords?: {
+    spf?: { name: string; type: string; value: string }
+    dkim?: { name: string; type: string; note: string }
+  } | null
+}
+
+export interface CpWhiteLabelConfig {
+  id: string | null
+  organizationId: string
+  isEnabled: boolean
+  brandName?: string | null
+  logoUrl?: string | null
+  faviconUrl?: string | null
+  primaryColor?: string | null
+  accentColor?: string | null
+  customAppDomain?: string | null
+  supportEmail?: string | null
+  customMailerDomain?: string | null
+  dkimSelector?: string | null
+  dkimVerified?: boolean
+  spfVerified?: boolean
+  resellerEnabled?: boolean
+  dnsInstructions?: CpWhiteLabelDnsInstructions
+}
+
+export interface CpAgencyPlan {
+  id: string
+  organizationId: string
+  name: string
+  slug: string
+  description?: string | null
+  priceMonthly: number
+  currency: string
+  storeProductId?: string | null
+  snapshotId?: string | null
+  limits?: Record<string, unknown> | null
+  isActive: boolean
+  createdAt: string
+  updatedAt?: string
+}
+
+export interface CpProvisionSubAccountResult {
+  workspace: {
+    id: string
+    name: string
+    slug: string
+  }
+  snapshotApplied?: string | null
+  imported?: Record<string, number> | null
+}
+
+export interface CpPublicBranding {
+  isEnabled?: boolean
+  brandName?: string | null
+  logoUrl?: string | null
+  faviconUrl?: string | null
+  primaryColor?: string | null
+  accentColor?: string | null
+  supportEmail?: string | null
+}

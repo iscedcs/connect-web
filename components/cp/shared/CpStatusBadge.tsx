@@ -7,6 +7,7 @@ export type Status =
   | 'SUSPENDED' | 'NEW' | 'CONTACTED' | 'VALIDATED' | 'REJECTED'
   | 'ON_TIME' | 'LATE' | 'ABSENT' | 'AUTO' | 'CHECKED_IN' | 'CHECKED_OUT'
   | 'UNASSIGNED' | 'LOST'
+  | 'PUBLISHED' | 'ARCHIVED' | 'VERIFIED' | 'FAILED'
   | (string & {})
 
 const statusConfig: Record<
@@ -38,6 +39,10 @@ const statusConfig: Record<
   AUTO:       { label: 'Auto',        bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
   UNASSIGNED: { label: 'Unassigned',  bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
   LOST:       { label: 'Lost',        bg: 'bg-red-500/15',              text: 'text-red-400' },
+  PUBLISHED:  { label: 'Published',   bg: 'bg-[var(--cp-primary,#10B981)]/15', text: 'text-[var(--cp-primary,#10B981)]' },
+  ARCHIVED:   { label: 'Archived',    bg: 'bg-neutral-500/15',          text: 'text-neutral-400' },
+  VERIFIED:   { label: 'Verified',    bg: 'bg-[var(--cp-primary,#10B981)]/15', text: 'text-[var(--cp-primary,#10B981)]' },
+  FAILED:     { label: 'Failed',      bg: 'bg-red-500/15',              text: 'text-red-400' },
 }
 
 interface Props {
