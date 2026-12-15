@@ -14,11 +14,7 @@ import {
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-	InputOTP,
-	InputOTPGroup,
-	InputOTPSlot,
-} from '@/components/ui/input-otp';
+import { FiscusPinInput } from '@/components/fiscus-pin-input';
 import { csrfFetch } from '@/lib/csrf-client';
 
 // ─── Types ──────────────────────────────────────────────────────────
@@ -424,27 +420,23 @@ export default function SendMoneyClient() {
 						{/* PIN input */}
 						<div className='text-center space-y-3'>
 							<p className='text-sm text-white/70'>
-								Enter your 4-digit wallet PIN
+								Confirm your Fiscus PIN
 							</p>
-							<div className='flex justify-center'>
-								<InputOTP
-									maxLength={4}
+							<div className='flex flex-col items-center gap-3'>
+								<FiscusPinInput
 									value={pin}
 									onChange={setPin}
-									onComplete={(value) =>
-										handleTransfer(value)
-									}
+									onComplete={(value) => handleTransfer(value)}
+									className='[&_span]:border-white/70 [&_span.bg-primary]:bg-white'
+								/>
+								<a
+									href='https://wallet.isce.app/forgot-pin'
+									target='_blank'
+									rel='noopener noreferrer'
+									className='text-xs text-white/60 hover:text-white hover:underline'
 								>
-									<InputOTPGroup>
-										{[0, 1, 2, 3].map((i) => (
-											<InputOTPSlot
-												key={i}
-												index={i}
-												className='w-14 h-14 text-xl bg-neutral-900 border-neutral-700 text-white'
-											/>
-										))}
-									</InputOTPGroup>
-								</InputOTP>
+									Forgot PIN?
+								</a>
 							</div>
 						</div>
 
