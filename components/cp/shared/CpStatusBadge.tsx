@@ -1,9 +1,10 @@
 import { cn } from '@/lib/utils'
 
 export type Status =
-  | 'ACTIVE' | 'INACTIVE'
+  | 'ACTIVE' | 'INACTIVE' | 'PAUSED' | 'ARCHIVED'
   | 'DRAFT' | 'SENT' | 'PAID' | 'UNPAID' | 'OVERDUE' | 'CANCELLED'
   | 'PENDING' | 'CONFIRMED' | 'SCHEDULED' | 'COMPLETED'
+  | 'RUNNING' | 'WAITING' | 'FAILED' | 'SUCCESS' | 'SKIPPED'
   | 'SUSPENDED' | 'NEW' | 'CONTACTED' | 'VALIDATED' | 'REJECTED'
   | 'ON_TIME' | 'LATE' | 'ABSENT' | 'AUTO' | 'CHECKED_IN' | 'CHECKED_OUT'
   | 'UNASSIGNED' | 'LOST'
@@ -38,6 +39,13 @@ const statusConfig: Record<
   AUTO:       { label: 'Auto',        bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
   UNASSIGNED: { label: 'Unassigned',  bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
   LOST:       { label: 'Lost',        bg: 'bg-red-500/15',              text: 'text-red-400' },
+  PAUSED:     { label: 'Paused',      bg: 'bg-amber-500/15',            text: 'text-amber-400' },
+  ARCHIVED:   { label: 'Archived',    bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
+  RUNNING:    { label: 'Running',     bg: 'bg-blue-500/15',             text: 'text-blue-400' },
+  WAITING:    { label: 'Waiting',     bg: 'bg-purple-500/15',           text: 'text-purple-400' },
+  FAILED:     { label: 'Failed',      bg: 'bg-red-500/15',              text: 'text-red-400' },
+  SUCCESS:    { label: 'Success',     bg: 'bg-[var(--cp-primary,#10B981)]/15', text: 'text-[var(--cp-primary,#10B981)]' },
+  SKIPPED:    { label: 'Skipped',     bg: 'bg-[var(--cp-text-3,#555)]/15',  text: 'text-[var(--cp-text-3,#555)]' },
 }
 
 interface Props {

@@ -9,6 +9,7 @@ import {
   Receipt,
   Calendar,
   UserCheck,
+  GitBranch,
   CreditCard,
   ChevronRight,
   ChevronDown,
@@ -45,6 +46,7 @@ export function CpSidebar() {
     { icon: Receipt,         label: 'Invoices & Billing',    href: `/cp/${slug}/invoices` },
     { icon: Calendar,        label: 'Appointments',          href: `/cp/${slug}/appointments` },
     { icon: UserCheck,       label: 'Leads & CRM',           href: `/cp/${slug}/leads` },
+    { icon: GitBranch,       label: 'Workflows',             href: `/cp/${slug}/workflows` },
     { icon: CreditCard,      label: 'LYNCON Cards',         href: `/cp/${slug}/cards` },
   ]
 
