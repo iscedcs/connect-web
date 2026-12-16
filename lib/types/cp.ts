@@ -172,18 +172,39 @@ export interface CpConnectCard {
   deviceId?: string
 }
 
+export interface CpChatAttachment {
+  url: string
+  storageKey: string
+  name: string
+  type: string
+  size: number
+}
+
+export interface CpPresignAttachmentResponse {
+  uploadUrl: string
+  storageKey: string
+  publicUrl: string
+  expiresAt: string
+}
+
+export interface CpConversationLastMessage {
+  content?: string
+  createdAt?: string
+  senderRole?: string
+}
+
 export interface CpConversation {
   id: string
   workspaceId?: string
   type?: 'WORKSPACE_GROUP' | 'DIRECT' | 'CLIENT_STAFF'
   isGroup?: boolean
-  name: string
-  lastMessage?: string
-  lastMessageAt?: string
+  name?: string | null
+  lastMessage?: string | CpConversationLastMessage | null
+  lastMessageAt?: string | null
   unreadCount?: number
   participants?: CpConversationParticipant[]
   isPinned?: boolean
-  updatedAt: string
+  updatedAt?: string
 }
 
 export interface CpConversationParticipant {
@@ -197,11 +218,14 @@ export interface CpMessage {
   id: string
   conversationId: string
   senderId?: string
-  senderName: string
+  senderName?: string
+  senderRole?: 'STAFF' | 'CLIENT' | string
   senderAvatar?: string
   type?: 'TEXT' | 'IMAGE' | 'AUDIO' | 'FILE' | 'SYSTEM'
   content: string
+  attachments?: CpChatAttachment[] | null
   fileUrl?: string
+  isSystem?: boolean
   createdAt: string
   readBy?: string[]
 }
