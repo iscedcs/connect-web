@@ -291,6 +291,7 @@ export const URLS = {
   },
   user: {
     one: "/user/one/{id}",
+    user_tag: "/user/tag-change-status",
   },
   auth: {
     quick_register: "/auth/signupUser",
