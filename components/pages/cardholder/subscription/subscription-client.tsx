@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { FiscusPinInput } from "@/components/fiscus-pin-input";
 import {
   Check,
   Minus,
@@ -945,32 +946,25 @@ export default function SubscriptionClient({
                   {approval?.planKey === plan.key ? (
                     <div className="space-y-2.5 rounded-lg border border-white/10 bg-white/4 p-3">
                       <p className="text-xs leading-relaxed text-white/70">
-                        Enter your wallet PIN to pay{" "}
+                        Confirm your Fiscus PIN to pay{" "}
                         {formatPrice(approval.amountKobo)} from your wallet.
                       </p>
-                      <input
-                        type="password"
-                        inputMode="numeric"
-                        autoComplete="off"
-                        maxLength={4}
+                      <FiscusPinInput
                         value={pin}
-                        onChange={(e) => {
-                          setPin(e.target.value.replace(/\D/g, "").slice(0, 4));
+                        onChange={(v) => {
+                          setPin(v);
                           setPinError(null);
                         }}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") void confirmWalletPayment();
-                        }}
-                        aria-label="Wallet PIN"
-                        placeholder="••••"
-                        autoFocus
-                        className="w-full rounded-lg border border-white/15 bg-black/40 px-3 py-2.5 text-center text-lg tracking-[0.5em] outline-none focus:border-white/40"
+                        error={pinError ?? undefined}
+                        className="[&_span]:border-white/70 [&_span.bg-primary]:bg-white"
                       />
-                      {pinError && (
-                        <p role="alert" className="text-[11px] text-red-300">
-                          {pinError}
-                        </p>
-                      )}
+                      <a
+                        href="https://wallet.isce.app/forgot-pin"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-center text-[11px] text-white/50 hover:text-white hover:underline">
+                        Forgot PIN?
+                      </a>
                       <div className="flex gap-2">
                         <button
                           onClick={() => void confirmWalletPayment()}

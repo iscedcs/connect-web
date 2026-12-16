@@ -2,7 +2,15 @@
 
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { AlertTriangle, Check, Loader2, ShieldCheck } from 'lucide-react'
+import { toast } from 'sonner'
+import {
+  AlertTriangle,
+  Check,
+  CheckCircle2,
+  CircleDashed,
+  Loader2,
+  ShieldCheck,
+} from 'lucide-react'
 import { cpApi } from '@/lib/cp-api'
 import { URLS } from '@/lib/const'
 import { CpPageHeader } from '@/components/cp/shared/CpPageHeader'
@@ -12,6 +20,7 @@ import {
 } from '@/hooks/cp/useCompliance'
 import {
   IDENTIFICATION_TYPES,
+  normalizeRequirements,
   type ComplianceRequirement,
 } from '@/lib/types/cp-compliance'
 
@@ -55,22 +64,33 @@ export default function CompliancePage() {
     e.preventDefault()
     if (!allFilled || saving) return
 
+    const payload: Record<string, string> = {}
+    for (const req of missing) {
+      const trimmed = (values[req.key] ?? '').trim()
+      if (trimmed) payload[req.key] = trimmed
+    }
+
     setSaving(true)
     setError('')
     try {
-      await cpApi.post(URLS.compliance.submit, values)
+      const res = await cpApi.post(URLS.compliance.submit, payload)
+      const updated = normalizeRequirements(res.data)
       // A fresh submission should also un-hide the banner if it is still
       // outstanding for another reason.
       clearBannerDismissal()
-      setDone(true)
+      toast.success('Compliance details saved')
       refresh()
-      setTimeout(() => router.push(`/cp/${slug}/dashboard`), 1200)
+      if (updated.isCompliant || updated.complete || updated.missing.length === 0) {
+        setDone(true)
+        setTimeout(() => router.push(`/cp/${slug}/dashboard`), 1200)
+      }
     } catch (err) {
-      setError(
+      const msg =
         err instanceof Error
           ? err.message
-          : 'Could not save your compliance details. Please try again.',
-      )
+          : 'Could not save your compliance details. Please try again.'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setSaving(false)
     }
@@ -80,8 +100,8 @@ export default function CompliancePage() {
     <div className="mx-auto max-w-2xl space-y-6 p-4 lg:p-8">
       <CpPageHeader
         title="Compliance details"
-        subtitle="Required information we still need for your business account"
-        backHref={`/cp/${slug}/dashboard`}
+        subtitle="Required KYC information and feature access verification for your business account"
+        backHref={`/cp/${slug}/settings`}
       />
 
       {loading && (
@@ -108,7 +128,74 @@ export default function CompliancePage() {
         </div>
       )}
 
-      {!loading && !unavailable && status?.complete && (
+      {!loading && !unavailable && status && (
+        <div className="rounded-2xl border border-[#222222] bg-[#141414] p-4 sm:p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+              Feature Access
+            </h3>
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                status.isCompliant || status.complete
+                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                  : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+              }`}
+            >
+              {status.status}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {[
+              { label: 'Payouts & Settlements', allowed: status.featureGating.payoutsAllowed },
+              { label: 'Verified Business Badge', allowed: status.featureGating.verifiedBadge },
+              { label: 'Event Publishing', allowed: status.featureGating.eventPublishingAllowed },
+            ].map((gate) => (
+              <div
+                key={gate.label}
+                className="rounded-xl border border-[#222] bg-[#1A1A1A] px-3 py-2.5 flex items-center justify-between gap-2"
+              >
+                <span className="text-xs text-neutral-200 truncate">{gate.label}</span>
+                <span
+                  className={`text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+                    gate.allowed
+                      ? 'bg-emerald-500/15 text-emerald-300'
+                      : 'bg-amber-500/15 text-amber-300'
+                  }`}
+                >
+                  {gate.allowed ? 'Unlocked' : 'Locked'}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {status.requirements.length > 0 && (
+            <div className="pt-2 border-t border-[#222] space-y-2">
+              <p className="text-[11px] font-semibold text-neutral-400">
+                Verification Checklist
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {status.requirements.map((req) => (
+                  <div
+                    key={req.key}
+                    className="flex items-center gap-2 text-xs text-neutral-300"
+                  >
+                    {req.isCompleted ? (
+                      <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
+                    ) : (
+                      <CircleDashed size={14} className="text-amber-400 shrink-0" />
+                    )}
+                    <span className={req.isCompleted ? 'text-neutral-400' : 'text-white font-medium'}>
+                      {req.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {!loading && !unavailable && (status?.isCompliant || status?.complete) && (
         <div className="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
           <ShieldCheck size={18} className="mt-0.5 shrink-0 text-emerald-400" />
           <div>
@@ -122,7 +209,7 @@ export default function CompliancePage() {
         </div>
       )}
 
-      {!loading && !unavailable && !status?.complete && missing.length > 0 && (
+      {!loading && !unavailable && !status?.isCompliant && !status?.complete && missing.length > 0 && (
         <form
           onSubmit={handleSubmit}
           className="space-y-5 rounded-2xl border border-[#222222] bg-[#141414] p-5 sm:p-6"

@@ -41,9 +41,13 @@ export function ComplianceBanner() {
   // Nothing to say while loading, when the backend module is not deployed,
   // when the user is compliant, or when they have dismissed it this session.
   if (loading || unavailable || dismissed) return null
-  if (!status || status.complete || status.missing.length === 0) return null
+  if (!status || status.isCompliant || status.complete || status.missing.length === 0) return null
 
   const items = status.missing
+  const gatedLabels: string[] = []
+  if (!status.featureGating.payoutsAllowed) gatedLabels.push('Payouts')
+  if (!status.featureGating.verifiedBadge) gatedLabels.push('Verified Badge')
+  if (!status.featureGating.eventPublishingAllowed) gatedLabels.push('Event Publishing')
 
   return (
     <div
@@ -77,6 +81,12 @@ export function ComplianceBanner() {
               </li>
             ))}
           </ul>
+
+          {gatedLabels.length > 0 && (
+            <p className="mt-2 text-[11px] text-amber-200/70">
+              Unlocks: <span className="font-semibold text-amber-200">{gatedLabels.join(' · ')}</span>
+            </p>
+          )}
 
           <Link
             href={`/cp/${slug}/settings/compliance`}

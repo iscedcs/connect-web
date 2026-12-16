@@ -1,20 +1,17 @@
 /**
- * Compliance / post-signup KYC types (ENG-410).
+ * Compliance / post-signup KYC types (ENG-410, ENG-416).
  *
- * The backend module (ENG-416) does not exist yet — no `compliance` module
- * is present on any connect-nest branch as of writing. Everything here is
- * the frontend's assumed contract, built so the UI can ship in parallel.
- * When ENG-416 lands, reconcile this file and `URLS.compliance` with the
- * real response; the parsing in `normalizeRequirements` is deliberately
- * tolerant so a near-miss in field naming degrades rather than crashes.
+ * Reconciled with connect-nest `CpComplianceStatus` & `SubmitCpComplianceDto`.
  */
 
-/** The three fields ENG-410 moves out of business signup. */
+/** Canonical fields supported by connect-nest SubmitCpComplianceDto / isce-auth. */
 export type ComplianceRequirementKey =
 	| 'identificationType'
 	| 'idNumber'
 	| 'address'
-	| 'dob';
+	| 'dob'
+	| 'businessAddress'
+	| 'position';
 
 export interface ComplianceRequirement {
 	key: ComplianceRequirementKey | string;
@@ -23,12 +20,27 @@ export interface ComplianceRequirement {
 	/** Optional helper text shown under the field on the form. */
 	description?: string;
 	required?: boolean;
+	isCompleted?: boolean;
+}
+
+export interface ComplianceFeatureGating {
+	coreAppAllowed: boolean;
+	payoutsAllowed: boolean;
+	verifiedBadge: boolean;
+	eventPublishingAllowed: boolean;
 }
 
 export interface ComplianceStatus {
+	userId?: string;
+	userType?: string;
 	/** True when nothing is outstanding. */
 	complete: boolean;
+	isCompliant: boolean;
+	status: 'COMPLIANT' | 'INCOMPLETE';
 	missing: ComplianceRequirement[];
+	missingItems: string[];
+	requirements: ComplianceRequirement[];
+	featureGating: ComplianceFeatureGating;
 }
 
 const LABELS: Record<string, string> = {
@@ -36,6 +48,8 @@ const LABELS: Record<string, string> = {
 	idNumber: 'Identification number',
 	address: 'Personal address',
 	dob: 'Date of birth',
+	businessAddress: 'Business address',
+	position: 'Position / Role',
 };
 
 const DESCRIPTIONS: Record<string, string> = {
@@ -43,6 +57,8 @@ const DESCRIPTIONS: Record<string, string> = {
 	idNumber: 'The number on the ID you selected',
 	address: 'Your registered personal address',
 	dob: 'Used to verify your identity',
+	businessAddress: 'Official registered address of your business',
+	position: 'Your role or job title in the business (e.g. Founder, Director)',
 };
 
 function humanize(key: string): string {
@@ -54,30 +70,9 @@ function humanize(key: string): string {
 		.trim();
 }
 
-/**
- * Accepts the shapes the endpoint could plausibly return and produces one
- * canonical `ComplianceStatus`:
- *
- *   { missing: ["dob", "address"] }
- *   { missing: [{ key: "dob", label: "Date of birth" }] }
- *   { data: { incomplete: [...], complete: false } }
- *
- * Returning `complete: true` on an unrecognised shape would hide the banner
- * and silently drop the compliance gate, so anything unparseable is treated
- * as "nothing known to be missing" only when the payload actually said so.
- */
-export function normalizeRequirements(payload: unknown): ComplianceStatus {
-	const root = (payload ?? {}) as Record<string, unknown>;
-	const body = (root.data ?? root) as Record<string, unknown>;
-
-	const rawList =
-		(body.missing as unknown[]) ??
-		(body.incomplete as unknown[]) ??
-		(body.incompleteRequirements as unknown[]) ??
-		(body.requirements as unknown[]) ??
-		[];
-
-	const missing: ComplianceRequirement[] = (Array.isArray(rawList) ? rawList : [])
+function mapRequirementList(rawList: unknown): ComplianceRequirement[] {
+	if (!Array.isArray(rawList)) return [];
+	return rawList
 		.map((item) => {
 			if (typeof item === 'string') {
 				return {
@@ -99,22 +94,89 @@ export function normalizeRequirements(payload: unknown): ComplianceStatus {
 							? obj.description
 							: DESCRIPTIONS[key],
 					required: obj.required !== false,
+					isCompleted:
+						typeof obj.isCompleted === 'boolean'
+							? obj.isCompleted
+							: undefined,
 				};
 			}
 			return null;
 		})
 		.filter(Boolean) as ComplianceRequirement[];
+}
+
+/**
+ * Normalizes connect-nest's canonical `CpComplianceStatus` and legacy/wrapped
+ * compliance payloads into one canonical `ComplianceStatus`.
+ */
+export function normalizeRequirements(payload: unknown): ComplianceStatus {
+	const root = (payload ?? {}) as Record<string, unknown>;
+	const body =
+		root.data && typeof root.data === 'object'
+			? (root.data as Record<string, unknown>)
+			: root;
+
+	const requirements = mapRequirementList(body.requirements);
+
+	const rawMissing =
+		body.missing ??
+		body.incomplete ??
+		body.incompleteRequirements ??
+		(requirements.length > 0
+			? requirements.filter((r) => r.isCompleted === false)
+			: body.missingItems) ??
+		[];
+
+	const missing = mapRequirementList(rawMissing);
+	const missingItems = Array.isArray(body.missingItems)
+		? body.missingItems.map((k) => String(k))
+		: missing.map((m) => m.key);
 
 	const explicitComplete =
-		typeof body.complete === 'boolean'
-			? body.complete
-			: typeof body.isComplete === 'boolean'
-				? (body.isComplete as boolean)
-				: undefined;
+		typeof body.isCompliant === 'boolean'
+			? body.isCompliant
+			: typeof body.complete === 'boolean'
+				? body.complete
+				: typeof body.isComplete === 'boolean'
+					? (body.isComplete as boolean)
+					: body.status === 'COMPLIANT'
+						? true
+						: body.status === 'INCOMPLETE'
+							? false
+							: undefined;
+
+	const isCompliant = explicitComplete ?? missing.length === 0;
+	const complete =
+		typeof body.complete === 'boolean' ? body.complete : isCompliant;
+
+	const rawGating = (body.featureGating ?? {}) as Record<string, unknown>;
+	const featureGating: ComplianceFeatureGating = {
+		coreAppAllowed:
+			typeof rawGating.coreAppAllowed === 'boolean'
+				? rawGating.coreAppAllowed
+				: true,
+		payoutsAllowed: Boolean(rawGating.payoutsAllowed ?? isCompliant),
+		verifiedBadge: Boolean(rawGating.verifiedBadge ?? isCompliant),
+		eventPublishingAllowed: Boolean(
+			rawGating.eventPublishingAllowed ?? isCompliant,
+		),
+	};
 
 	return {
-		complete: explicitComplete ?? missing.length === 0,
+		...(typeof body.userId === 'string' ? { userId: body.userId } : {}),
+		...(typeof body.userType === 'string'
+			? { userType: body.userType }
+			: {}),
+		complete,
+		isCompliant,
+		status:
+			body.status === 'COMPLIANT' || isCompliant
+				? 'COMPLIANT'
+				: 'INCOMPLETE',
 		missing,
+		missingItems,
+		requirements,
+		featureGating,
 	};
 }
 
