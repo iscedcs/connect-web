@@ -125,8 +125,8 @@ export function WorkflowBuilderModal({
     if (!open) return
     Promise.all([
       cpApi.get<any>(URLS.staffs.staff).catch(() => ({ data: [] })),
-      cpApi.get<any>('/api/cp/pipelines').catch(() => ({ data: [] })),
-      cpApi.get<any>('/api/cp/tags').catch(() => ({ data: [] })),
+      cpApi.get<any>(URLS.pipelines.all).catch(() => ({ data: [] })),
+      cpApi.get<any>(URLS.tags.all).catch(() => ({ data: [] })),
     ]).then(([staffRes, pipeRes, tagRes]) => {
       const sList: CpStaffMember[] = Array.isArray(staffRes.data)
         ? staffRes.data

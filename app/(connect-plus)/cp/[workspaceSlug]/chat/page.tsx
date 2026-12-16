@@ -24,6 +24,7 @@ import { useCpRole } from '@/hooks/cp/useCpRole'
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store'
 import { CpEmptyState } from '@/components/cp/shared/CpEmptyState'
 import { CpPageHeader } from '@/components/cp/shared/CpPageHeader'
+import { ConversationAiToolbar } from '@/components/cp/ai/ConversationAiToolbar'
 import { NewDirectChatModal } from '@/components/cp/chat/NewDirectChatModal'
 import {
   CHAT_ATTACHMENT_ACCEPT,
@@ -202,12 +203,23 @@ export default function ChatPage() {
       loadConversations(activeConvIdRef.current ?? undefined)
     }
 
+    const handleHandoff = (payload: {
+      conversationId?: string
+      reason?: string
+    }) => {
+      toast.warning(
+        `AI handed off conversation: ${payload?.reason ?? 'Human attention needed'}`,
+      )
+    }
+
     socket.on('cp:message', handleIncoming)
     socket.on('cp:message-received', handleIncoming)
+    socket.on('cp:conversation-handoff', handleHandoff)
 
     return () => {
       socket.off('cp:message', handleIncoming)
       socket.off('cp:message-received', handleIncoming)
+      socket.off('cp:conversation-handoff', handleHandoff)
     }
   }, [workspaceId, loadConversations])
 
@@ -488,6 +500,14 @@ export default function ChatPage() {
                   </div>
                 </div>
               </div>
+
+              {!activeConv.id.startsWith('conv-') && (
+                <ConversationAiToolbar
+                  key={activeConv.id}
+                  conversationId={activeConv.id}
+                  onApplyDraft={(draft) => setMessageText(draft)}
+                />
+              )}
 
               {/* Thread Message Scroll View */}
               <div className="flex-1 p-4 overflow-y-auto space-y-4">

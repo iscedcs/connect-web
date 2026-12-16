@@ -2,10 +2,12 @@ import { CpBottomNav } from './CpBottomNav'
 import { CpSidebar }   from './CpSidebar'
 import { CpTopbar }    from './CpTopbar'
 import { ComplianceBanner } from '@/components/cp/compliance/ComplianceBanner'
+import { WhiteLabelBrandingBoot } from '@/components/cp/white-label/WhiteLabelBrandingBoot'
 
 export function CpShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen" style={{ background: 'var(--cp-bg)' }}>
+      <WhiteLabelBrandingBoot />
       {/* Desktop sidebar */}
       <CpSidebar />
 
