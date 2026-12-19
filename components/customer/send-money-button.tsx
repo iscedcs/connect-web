@@ -91,7 +91,7 @@ export default function SendMoneyButton({
       )}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="bg-[#0d0d0d] border border-white/10 text-white max-w-sm rounded-2xl p-0 overflow-hidden gap-0">
+        <DialogContent className="bg-[#0d0d0d] border border-white/10 text-white max-w-sm rounded-3xl p-0 overflow-hidden gap-0">
           <DialogHeader className="px-5 pt-5 pb-0">
             <DialogTitle className="text-base font-semibold">
               Send money

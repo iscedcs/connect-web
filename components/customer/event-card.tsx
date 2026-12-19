@@ -32,17 +32,17 @@ export function EventCard({ event }: any) {
 				<div>
 					<p className='font-normal capitalize'>{event.title}</p>
 
-					<p className='text-[8px] text-white/60 '>
+					<p className='text-[11px] text-[var(--c-fa,rgba(255,255,255,0.6))] '>
 						{weekday}, {event.time ?? 'Time TBA'}·
 						{event.location ?? 'Location TBA'}
 					</p>
 				</div>
 			</div>
 
-			<div className='flex flex-col items-center justify-center bg-black border border-[#8A8A8A] rounded-xl w-[50px] py-[3px] relative'>
+			<div className='flex flex-col items-center justify-center bg-[var(--c-bg,#000)] border border-[var(--c-bd,#8A8A8A)] rounded-xl w-[50px] py-[3px] relative'>
 				{/* TOP HALF */}
 				<div className='w-full flex flex-col items-center pb-[1px]'>
-					<span className='text-2.5 text-[#D0D0D0] tracking-wider leading-none'>
+					<span className='text-2.5 text-[var(--c-mu,#D0D0D0)] tracking-wider leading-none'>
 						{month}
 					</span>
 				</div>
@@ -52,7 +52,7 @@ export function EventCard({ event }: any) {
 
 				{/* BOTTOM HALF */}
 				<div className='w-full flex flex-col items-center pt-3'>
-					<span className='text-[15px] font-semibold text-white leading-none'>
+					<span className='text-[15px] font-semibold text-[var(--c-tx,#fff)] leading-none'>
 						{day}
 					</span>
 				</div>
