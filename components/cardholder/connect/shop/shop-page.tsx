@@ -155,6 +155,33 @@ export default function ShopPage({
 		setDirty(true);
 	}
 
+	/** The backend only lists a store's products once the store is saved, so connect saves it at once. */
+	async function connectStore(id: string) {
+		try {
+			const res = await fetch(base, {
+				method: 'PUT',
+				headers,
+				body: JSON.stringify({ storeId: id, enabled: true, productIds: [] }),
+			});
+			if (!res.ok) {
+				const json = await res.json().catch(() => ({}));
+				toast.error(
+					res.status === 503
+						? 'LYDYA is not answering right now. Try again in a moment.'
+						: json?.message || 'Could not connect that store',
+				);
+				return;
+			}
+			setStoreId(id);
+			setSavedStoreId(id);
+			setEnabled(true);
+			setSelected([]);
+			setDirty(false);
+		} catch {
+			toast.error('Could not connect that store. Check your connection and try again.');
+		}
+	}
+
 	async function save() {
 		if (!storeId) return;
 		setSaving(true);
@@ -241,11 +268,7 @@ export default function ShopPage({
 					{stores.map((s) => (
 						<li key={s.id}>
 							<button
-								onClick={() => {
-									setStoreId(s.id);
-									setSelected([]);
-									setDirty(true);
-								}}
+								onClick={() => connectStore(s.id)}
 								className='flex w-full items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.06] p-3.5 text-left'
 							>
 								{s.logoUrl ? (
