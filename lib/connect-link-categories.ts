@@ -9,6 +9,7 @@ import {
   Music2Icon,
   FolderOpenIcon,
   AtSignIcon,
+  ShoppingBagIcon,
 } from "lucide-react";
 
 export type LinkCategory =
@@ -21,6 +22,7 @@ export type LinkCategory =
   | "spotify"
   | "files"
   | "form"
+  | "shop"
   | "crypto";
 
 export const LINK_CATEGORIES: {
@@ -84,6 +86,13 @@ export const LINK_CATEGORIES: {
     title: "Form",
     href: "/connect/links/forms",
     icon: FileTextIcon,
+  },
+  {
+    key: "shop",
+    title: "Shop",
+    href: "/connect/links/shop",
+    icon: ShoppingBagIcon,
+    hint: "LYDYA products",
   },
   // {
   //   key: "crypto",
