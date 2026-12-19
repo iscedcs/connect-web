@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import {
   ArrowLeft,
+  Bell,
   MapPin,
   Video,
   User,
@@ -13,10 +14,14 @@ import {
   CheckCircle2,
   XCircle,
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { cpApi } from '@/lib/cp-api'
 import { URLS } from '@/lib/const'
 import { useCpWorkspaceStore } from '@/stores/cp-workspace.store'
+import { useCpRole } from '@/hooks/cp/useCpRole'
 import { CpPageHeader } from '@/components/cp/shared/CpPageHeader'
+import { CpStatusBadge } from '@/components/cp/shared/CpStatusBadge'
+import type { CpAppointmentReminder } from '@/lib/types/cp'
 
 interface AppointmentDetail {
   id: string
@@ -32,15 +37,43 @@ interface AppointmentDetail {
   attendees?: string[]
 }
 
+function formatReminderOffset(offsetMinutes: number): string {
+  if (offsetMinutes >= 1440 && offsetMinutes % 1440 === 0) {
+    const days = offsetMinutes / 1440
+    return `${days} day${days === 1 ? '' : 's'} before`
+  }
+  if (offsetMinutes >= 60 && offsetMinutes % 60 === 0) {
+    const hrs = offsetMinutes / 60
+    return `${hrs} hour${hrs === 1 ? '' : 's'} before`
+  }
+  return `${offsetMinutes} minute${offsetMinutes === 1 ? '' : 's'} before`
+}
+
 export default function AppointmentDetailPage() {
   const params = useParams()
   const apptId = params?.appointmentId as string
   const { workspaceSlug } = useCpWorkspaceStore()
+  const { isClient } = useCpRole()
 
   const [appt, setAppt] = useState<AppointmentDetail | null>(null)
+  const [reminders, setReminders] = useState<CpAppointmentReminder[]>([])
   const [loading, setLoading] = useState(true)
   const [attending, setAttending] = useState<boolean | null>(true)
   const [processing, setProcessing] = useState(false)
+
+  function fetchReminders() {
+    if (!apptId || isClient) return
+    const remUrl = URLS.appointment.reminders.replace('{id}', apptId)
+    cpApi
+      .get<any>(remUrl)
+      .then((res) => {
+        const list: CpAppointmentReminder[] = Array.isArray(res.data)
+          ? res.data
+          : res.data?.reminders || res.data?.data || []
+        setReminders(list)
+      })
+      .catch(() => setReminders([]))
+  }
 
   function fetchAppt() {
     if (!apptId) return
@@ -48,38 +81,31 @@ export default function AppointmentDetailPage() {
     const url = URLS.appointment.one.replace('{id}', apptId)
     cpApi
       .get<{ appointment: AppointmentDetail }>(url)
-      .then((res) => setAppt(res.data.appointment))
+      .then((res) => {
+        const loaded = (res.data as any)?.appointment ?? (res.data as any)
+        setAppt(loaded)
+        fetchReminders()
+      })
       .catch(() => {
-        // Fallback sample appointment
-        setAppt({
-          id: apptId,
-          title: 'Initial Business Strategy Consultation',
-          clientName: 'David Miller',
-          clientEmail: 'd.miller@client.com',
-          scheduledAt: new Date(Date.now() + 86400000).toISOString(),
-          durationMinutes: 45,
-          type: 'REMOTE',
-          meetingUrl: 'https://meet.google.com/abc-defg-hij',
-          status: 'SCHEDULED',
-          attendees: ['David Miller (Client)', 'Sarah Jenkins (Host)'],
-        })
+        setAppt(null)
       })
       .finally(() => setLoading(false))
   }
 
   useEffect(() => {
     fetchAppt()
-  }, [apptId])
+  }, [apptId, isClient])
 
   async function handleStatusUpdate(newStatus: 'COMPLETED' | 'CANCELLED') {
     setProcessing(true)
     try {
       const url = URLS.appointment.update_appointment_status.replace('{id}', apptId)
       await cpApi.patch(url, { status: newStatus })
-      alert(`Appointment marked as ${newStatus.toLowerCase()}!`)
+      toast.success(`Appointment marked as ${newStatus.toLowerCase()}`)
       fetchAppt()
+      fetchReminders()
     } catch (err: any) {
-      alert(err.message || 'Failed to update status')
+      toast.error(err.message || 'Failed to update status')
     } finally {
       setProcessing(false)
     }
@@ -206,6 +232,54 @@ export default function AppointmentDetailPage() {
           </button>
         </div>
       </div>
+
+      {/* Automated Reminders */}
+      {!isClient && (
+        <div className="p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-4">
+          <div className="flex items-center justify-between">
+            <h4 className="text-sm font-bold text-white flex items-center gap-2">
+              <Bell size={16} className="text-[var(--cp-primary,#10B981)]" />
+              Automated Reminders
+            </h4>
+            <span className="text-[11px] text-[var(--cp-text-3,#777)]">
+              {reminders.length} scheduled
+            </span>
+          </div>
+
+          {reminders.length === 0 ? (
+            <p className="text-xs text-[var(--cp-text-3,#777)]">
+              No automated reminders recorded for this appointment.
+            </p>
+          ) : (
+            <div className="divide-y divide-[var(--cp-border,#222)]">
+              {reminders.map((rem) => (
+                <div
+                  key={rem.id}
+                  className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                >
+                  <div>
+                    <p className="text-xs font-semibold text-white">
+                      {formatReminderOffset(rem.offsetMinutes)}
+                    </p>
+                    <p className="text-[11px] text-[var(--cp-text-3,#777)]">
+                      Scheduled: {new Date(rem.scheduledFor).toLocaleString()}
+                      {rem.sentAt && ` · Sent: ${new Date(rem.sentAt).toLocaleString()}`}
+                      {rem.cancelledAt &&
+                        ` · Cancelled: ${new Date(rem.cancelledAt).toLocaleString()}`}
+                    </p>
+                    {rem.errorMessage && (
+                      <p className="text-[11px] text-red-400 mt-0.5">
+                        {rem.errorMessage}
+                      </p>
+                    )}
+                  </div>
+                  <CpStatusBadge status={rem.status} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }

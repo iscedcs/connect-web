@@ -17,6 +17,8 @@ interface SendMoneyButtonProps {
   recipientPhoto?: string;
   recipientPosition?: string;
   wallet: PublicWalletProfile;
+  /** Custom trigger; gets a function that opens the dialog. */
+  renderTrigger?: (open: () => void) => React.ReactNode;
 }
 
 function getInitials(name: string) {
@@ -70,21 +72,26 @@ export default function SendMoneyButton({
   recipientPhoto,
   recipientPosition,
   wallet,
+  renderTrigger,
 }: SendMoneyButtonProps) {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <button
-        onClick={() => setOpen(true)}
-        className="px-5 py-2 bg-white text-black rounded-full text-xs font-medium flex items-center gap-1.5 hover:bg-white/90 transition cursor-pointer"
-      >
-        <SendHorizonal className="w-3.5 h-3.5" />
-        Send money
-      </button>
+      {renderTrigger ? (
+        renderTrigger(() => setOpen(true))
+      ) : (
+        <button
+          onClick={() => setOpen(true)}
+          className="px-5 py-2 bg-white text-black rounded-full text-xs font-medium flex items-center gap-1.5 hover:bg-white/90 transition cursor-pointer"
+        >
+          <SendHorizonal className="w-3.5 h-3.5" />
+          Send money
+        </button>
+      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="bg-[#0d0d0d] border border-white/10 text-white max-w-sm rounded-2xl p-0 overflow-hidden gap-0">
+        <DialogContent className="bg-[#0d0d0d] border border-white/10 text-white max-w-sm rounded-3xl p-0 overflow-hidden gap-0">
           <DialogHeader className="px-5 pt-5 pb-0">
             <DialogTitle className="text-base font-semibold">
               Send money

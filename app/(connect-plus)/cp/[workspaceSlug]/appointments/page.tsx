@@ -93,7 +93,14 @@ export default function AppointmentsPage() {
           subtitle="Manage client consultation slots, onsite visits, and virtual meetings"
         />
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href={`/cp/${workspaceSlug}/calendars`}
+            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white hover:bg-white/10 transition-colors"
+          >
+            <CalendarIcon size={15} />
+            <span>Calendars &amp; Availability</span>
+          </Link>
           <Link
             href={`/public/${workspaceSlug}/book`}
             target="_blank"

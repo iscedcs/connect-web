@@ -50,13 +50,21 @@ cpApi.interceptors.response.use(
       redirectToSignIn()
     }
 
-    const message =
+    const rawMsg =
       err?.response?.data?.message ||
       err?.response?.data?.error ||
       err?.message ||
       'Request failed'
 
-    return Promise.reject(new Error(message))
+    const message = Array.isArray(rawMsg) ? rawMsg.join(', ') : String(rawMsg)
+    const error = new Error(message) as Error & {
+      status?: number
+      data?: unknown
+    }
+    error.status = err?.response?.status
+    error.data = err?.response?.data
+
+    return Promise.reject(error)
   },
 )
 

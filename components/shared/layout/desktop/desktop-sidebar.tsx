@@ -19,6 +19,7 @@ import {
   Contact2,
   Gift,
   Crown,
+  ShoppingBag,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -77,6 +78,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: "Files", href: "/connect/links/files", icon: FileText },
       { label: "Forms", href: "/connect/links/forms", icon: ClipboardList },
       { label: "Spotify", href: "/connect/links/spotify", icon: Music },
+      { label: "Shop", href: "/connect/links/shop", icon: ShoppingBag },
       {
         label: "Appointments",
         href: "/connect/links/appointments",

@@ -41,6 +41,8 @@ type Props = {
 	socials?: ShareLink[];
 	/** When true, uses /p/{slug} URL pattern instead of /customer/{deviceId} */
 	slugMode?: boolean;
+	/** Custom trigger element (replaces the round share button). */
+	trigger?: React.ReactNode;
 };
 
 function toSafeText(value?: string) {
@@ -92,6 +94,7 @@ export default function ShareQrDialog({
 	links,
 	socials,
 	slugMode,
+	trigger,
 }: Props) {
 	const [open, setOpen] = useState(false);
 	const [offlineQr, setOfflineQr] = useState<string | null>(null);
@@ -257,14 +260,16 @@ export default function ShareQrDialog({
 			onOpenChange={setOpen}
 		>
 			<DialogTrigger asChild>
+				{trigger ?? (
 				<Button
-					variant='ghost'
-					size='icon'
-					className='h-9 w-9 rounded-full border border-white/10 bg-white/5 text-white/80 hover:text-white hover:bg-white/10'
-					aria-label='Share profile QR codes'
-				>
-					<Share2 className='h-4 w-4' />
-				</Button>
+						variant='ghost'
+						size='icon'
+						className='h-9 w-9 rounded-full border border-white/10 bg-white/5 text-white/80 hover:text-white hover:bg-white/10'
+						aria-label='Share profile QR codes'
+					>
+						<Share2 className='h-4 w-4' />
+					</Button>
+		)}
 			</DialogTrigger>
 			<DialogContent className='border-white/10 bg-neutral-950/95 text-white sm:max-w-lg'>
 				<DialogHeader>
