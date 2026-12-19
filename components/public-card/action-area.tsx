@@ -206,6 +206,7 @@ export default function ActionArea(props: Props) {
   const mainRef = useRef<HTMLButtonElement>(null);
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const fileName = `${ownerName || "contact"}.vcf`;
+  const saveRef = useRef<() => void>(() => {});
   const spot = variant === "spotlight";
 
   useEffect(() => {
@@ -238,6 +239,14 @@ export default function ActionArea(props: Props) {
       setDownloaded(false);
     }
   }
+
+  saveRef.current = saveContact;
+  // the wide-screen side panel has its own Save contact button; it asks this one to run
+  useEffect(() => {
+    const run = () => saveRef.current();
+    window.addEventListener("lyncon:save-contact", run);
+    return () => window.removeEventListener("lyncon:save-contact", run);
+  }, []);
 
   const tile = spot
     ? "flex h-[84px] flex-col items-center justify-center gap-2 rounded-[20px] border border-[var(--c-bd)] bg-[var(--c-surf)] text-[12.5px] font-semibold text-[var(--c-tx)]"
@@ -341,7 +350,7 @@ export default function ActionArea(props: Props) {
 
       {/* After the big button scrolls away, Save contact stays in reach */}
       {stickyOn && (
-        <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] px-4 pb-5 pt-3 [background:linear-gradient(180deg,transparent,var(--c-bg)_40%)]">
+        <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] lg:hidden px-4 pb-5 pt-3 [background:linear-gradient(180deg,transparent,var(--c-bg)_40%)]">
           <button
             onClick={saveContact}
             className="flex h-14 w-full items-center justify-center gap-2.5 rounded-2xl bg-[var(--c-ac)] text-base font-bold text-[var(--c-on)] shadow-lg"

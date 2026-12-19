@@ -12,6 +12,7 @@ import { classicDisplay, spotlightDisplay } from "./fonts";
 import { ClassicHero, SpotlightHero } from "./hero";
 import ActionArea from "./action-area";
 import CardTabs from "./tabs";
+import DesktopPanel from "./desktop-panel";
 
 /**
  * The one public card page. A card tap (/customer/[code]) and a QR or shared
@@ -60,7 +61,8 @@ export default async function PublicCard({
       className={`${font.variable} min-h-screen bg-[var(--c-bg)] text-[var(--c-tx)] antialiased`}
     >
       {isScan && (mode === "slug" ? <ScanRecorder slug={id} /> : <ScanRecorder deviceId={id} />)}
-      <div className="mx-auto w-full max-w-[480px] pb-6 md:my-0 md:min-h-screen md:border-x md:border-[var(--c-bd)]">
+      <div className="mx-auto flex w-full max-w-[480px] justify-center gap-8 lg:max-w-[820px] lg:py-10">
+      <div className="w-full max-w-[480px] pb-6 md:min-h-screen md:border-x md:border-[var(--c-bd)] lg:min-h-0 lg:overflow-hidden lg:rounded-[32px] lg:border">
         {style === "spotlight" ? (
           <SpotlightHero profile={profile} isArtisan={Boolean(artisan)} />
         ) : (
@@ -99,6 +101,8 @@ export default async function PublicCard({
           id={id}
           basePath={basePath}
         />
+      </div>
+      <DesktopPanel themeVars={vars} path={`${basePath}/${id}`} />
       </div>
 
       {signedIn && <FloatingDashboardButton />}
