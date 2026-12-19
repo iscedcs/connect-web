@@ -152,6 +152,11 @@ export default function SocialModal({
               placeholder="Professional Profile"
               className="mt-1 bg-neutral-800 text-white border-white/10"
             />
+            <p className="text-[11px] text-white/50 mt-1">
+              Have two accounts on one platform? Add each one and label them,
+              for example Personal and Business. Visitors pick from a short
+              list.
+            </p>
           </div>
 
           <div className="flex items-center justify-between pt-2">

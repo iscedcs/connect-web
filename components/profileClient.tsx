@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { useState } from 'react';
 import { URLS } from '@/lib/const';
 import { useRouter } from 'next/navigation';
+import CardStylePicker from '@/components/cardholder/card-style-picker';
 
 export default function ProfileClient({
 	connectProfile,
@@ -180,6 +181,15 @@ export default function ProfileClient({
 					}
 				}}
 			/>
+
+			{mode === 'update' && profile?.id && (
+				<CardStylePicker
+					profileId={profileId}
+					accessToken={accessToken}
+					current={profile?.cardStyle}
+					slug={profile?.slug}
+				/>
+			)}
 
 			<div className='px-4 pb-3'>
 				<button
