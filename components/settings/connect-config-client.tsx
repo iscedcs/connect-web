@@ -21,6 +21,7 @@ import type {
 	ConnectConfig,
 	ConnectConfigTheme,
 } from '@/lib/services/connect-config';
+import type { PlanLimits } from '@/lib/types/subscription';
 
 const MODULE_TYPES = [
 	{
@@ -79,12 +80,14 @@ interface ConnectConfigClientProps {
 	profileId: string;
 	accessToken: string;
 	initialConfig: ConnectConfig | null;
+	limits: PlanLimits | null;
 }
 
 export default function ConnectConfigClient({
 	profileId,
 	accessToken,
 	initialConfig,
+	limits,
 }: ConnectConfigClientProps) {
 	const [saving, setSaving] = useState(false);
 	const [modules, setModules] = useState<ModuleConfig[]>(() => {
@@ -189,6 +192,14 @@ export default function ConnectConfigClient({
 		}
 	};
 
+	const themeLevel = limits?.themeCustomization ?? 'none';
+	const themeLocked = themeLevel === 'none';
+	const presets: Array<{ name: string; theme: ConnectConfigTheme }> = [
+		{ name: 'Sky', theme: { mode: 'dark', primary: '#0EA5E9', accent: '#38BDF8' } },
+		{ name: 'Amber', theme: { mode: 'dark', primary: '#F59E0B', accent: '#FCD34D' } },
+		{ name: 'Violet', theme: { mode: 'dark', primary: '#8B5CF6', accent: '#C4B5FD' } },
+	];
+
 	return (
 		<div className='space-y-8'>
 			{/* Module Order & Visibility */}
@@ -266,60 +277,65 @@ export default function ConnectConfigClient({
 				</div>
 
 				<div className='rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-4'>
-					<div className='flex items-center justify-between'>
-						<Label className='text-sm'>Dark Mode</Label>
-						<Switch
-							checked={theme.mode === 'dark'}
-							onCheckedChange={(checked) =>
-								setTheme((t) => ({
-									...t,
-									mode: checked ? 'dark' : 'light',
-								}))
-							}
-						/>
-					</div>
-
-					<div className='flex items-center justify-between'>
-						<Label className='text-sm'>Primary Color</Label>
-						<div className='flex items-center gap-2'>
-							<input
-								title='Primary Color'
-								type='color'
-								value={theme.primary}
-								onChange={(e) =>
-									setTheme((t) => ({
-										...t,
-										primary: e.target.value,
-									}))
-								}
-								className='h-8 w-8 rounded-lg border border-white/20 cursor-pointer bg-transparent'
-							/>
-							<span className='text-xs text-white/50 font-mono'>
-								{theme.primary}
-							</span>
+					{themeLocked && (
+						<div className='rounded-lg border border-amber-400/20 bg-amber-500/10 p-3 text-sm text-amber-200'>
+							<p className='font-medium'>Theme customization is available on paid plans.</p>
+							<a href='/settings/subscription' className='mt-2 inline-block text-xs font-semibold text-amber-300 underline underline-offset-4'>Upgrade to unlock presets</a>
 						</div>
-					</div>
+					)}
 
-					<div className='flex items-center justify-between'>
-						<Label className='text-sm'>Accent Color</Label>
-						<div className='flex items-center gap-2'>
-							<input
-								title='Accent Color'
-								type='color'
-								value={theme.accent}
-								onChange={(e) =>
-									setTheme((t) => ({
-										...t,
-										accent: e.target.value,
-									}))
-								}
-								className='h-8 w-8 rounded-lg border border-white/20 cursor-pointer bg-transparent'
-							/>
-							<span className='text-xs text-white/50 font-mono'>
-								{theme.accent}
-							</span>
+					{!themeLocked && (
+						<div>
+							<h3 className='text-sm font-medium text-white/80 mb-2'>Preset Themes</h3>
+							<div className='grid grid-cols-3 gap-2'>
+								{presets.map(({ name, theme: presetTheme }) => {
+									const active = theme.primary === presetTheme.primary;
+									return (
+										<button
+											key={name}
+											onClick={() => setTheme(presetTheme)}
+											className={`rounded-lg border px-3 py-2 text-sm font-medium transition-all ${active ? 'border-sky-400 bg-sky-500/10 text-white' : 'border-white/10 text-white/70 hover:bg-white/10'}`}
+										>
+											{name}
+										</button>
+									);
+								})}
+							</div>
 						</div>
-					</div>
+					)}
+
+					{themeLevel === 'full' && (
+						<>
+							<div className='flex items-center justify-between'>
+								<Label className='text-sm'>Dark Mode</Label>
+								<Switch
+									checked={theme.mode === 'dark'}
+									onCheckedChange={(checked) => setTheme((t) => ({ ...t, mode: checked ? 'dark' : 'light' }))
+									}
+								/>
+							</div>
+							<div className='flex items-center justify-between'>
+								<Label className='text-sm'>Primary Color</Label>
+								<input
+									title='Primary Color'
+									type='color'
+									value={theme.primary}
+									onChange={(e) => setTheme((t) => ({ ...t, primary: e.target.value }))}
+									className='h-8 w-8 rounded-lg border border-white/20 cursor-pointer bg-transparent'
+								/>
+							</div>
+							<div className='flex items-center justify-between'>
+								<Label className='text-sm'>Accent Color</Label>
+								<input
+									title='Accent Color'
+									type='color'
+									value={theme.accent}
+									onChange={(e) => setTheme((t) => ({ ...t, accent: e.target.value }))}
+									className='h-8 w-8 rounded-lg border border-white/20 cursor-pointer bg-transparent'
+								/>
+							</div>
+						</>
+					)}
 				</div>
 			</section>
 

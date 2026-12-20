@@ -72,6 +72,7 @@ export async function generateMetadata({
   }
 
   const { profile } = profileData;
+  const publiclySearchable = profile.publiclySearchable !== false;
   const title = `${profile.name} | LYNCON`;
   const description =
     profile.bio ||
@@ -86,7 +87,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    robots: { index: true, follow: true },
+    robots: { index: publiclySearchable, follow: publiclySearchable },
     openGraph: {
       title,
       description,
@@ -276,6 +277,11 @@ export default async function SlugProfilePage({
             <h1 className="text-3xl md:text-4xl font-extrabold leading-tight">
               {profile.name}
             </h1>
+            {profile.verifiedBadge === true && (
+              <span className="inline-flex items-center rounded-full border border-sky-400/30 bg-sky-500/10 px-2 py-0.5 text-xs font-semibold text-sky-300">
+                Verified
+              </span>
+            )}
             <p className="text-sm text-white/80 -mt-0.5">{profile.position}</p>
           </div>
         </div>

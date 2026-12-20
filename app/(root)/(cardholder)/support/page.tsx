@@ -2,6 +2,7 @@ import { getAuthInfo } from '@/actions/auth';
 import SupportClient from '@/components/pages/cardholder/support/support-client';
 import { generateMetadata } from '@/lib/metadata';
 import SubpageHeader from '@/components/shared/subpage-header';
+import { getMyLimits } from '@/lib/services/subscription';
 
 export const metadata = generateMetadata({
 	title: 'Support',
@@ -16,6 +17,8 @@ export default async function SupportPage() {
 		return <div className='text-white p-6'>Redirecting to login...</div>;
 	}
 
+	const limits = await getMyLimits(authInfo.accessToken);
+
 	return (
 		<main className='min-h-screen bg-black text-white'>
 			<SubpageHeader
@@ -23,7 +26,10 @@ export default async function SupportPage() {
 				backHref='/settings'
 			/>
 			<div className='p-6 space-y-4'>
-				<SupportClient accessToken={authInfo.accessToken} />
+				<SupportClient
+					accessToken={authInfo.accessToken}
+					prioritySupport={limits?.prioritySupport === true}
+				/>
 			</div>
 		</main>
 	);

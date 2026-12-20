@@ -14,16 +14,20 @@ export default function ContactsClient({
   data,
   profileId,
   accessToken,
+  contactExport,
 }: {
   data: any;
   profileId: string;
   accessToken: string;
+  contactExport: boolean;
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [contacts, setContacts] = useState(data.contacts);
   const [query, setQuery] = useState("");
   const [stats, setStats] = useState<any>(null);
   const [tab, setTab] = useState<"all" | "recent">("all");
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   /**  📊 Load stats once */
   useEffect(() => {
@@ -60,6 +64,44 @@ export default function ContactsClient({
     setContacts(recent);
   }
 
+  async function handleExport() {
+    if (!contactExport) return;
+
+    setExporting(true);
+    setExportError(null);
+    try {
+      const res = await fetch(
+        `/api/profiles/${encodeURIComponent(profileId)}/contact/export`,
+        {
+          credentials: "include",
+          cache: "no-store",
+        }
+      );
+
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        throw new Error(body?.message || "Could not export contacts");
+      }
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "contacts.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      setExportError(
+        error instanceof Error ? error.message : "Could not export contacts"
+      );
+      console.error(error);
+    } finally {
+      setExporting(false);
+    }
+  }
+
   return (
     <>
       {stats && (
@@ -84,7 +126,8 @@ export default function ContactsClient({
             setTab("all");
             setContacts(data.contacts);
           }}
-          className={tab === "all" ? "font-bold" : "opacity-50"}>
+          className={tab === "all" ? "font-bold" : "opacity-50"}
+        >
           All
         </button>
 
@@ -93,7 +136,8 @@ export default function ContactsClient({
             setTab("recent");
             loadRecent();
           }}
-          className={tab === "recent" ? "font-bold" : "opacity-50"}>
+          className={tab === "recent" ? "font-bold" : "opacity-50"}
+        >
           Recent
         </button>
       </div>
@@ -122,6 +166,32 @@ export default function ContactsClient({
           onDeleted={() => setActiveId(null)}
         />
       )}
+
+      <div className="mb-3">
+        {contactExport ? (
+          <button
+            type="button"
+            onClick={handleExport}
+            disabled={exporting}
+            className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white hover:bg-white/10 disabled:opacity-50"
+          >
+            {exporting ? "Preparing export…" : "Export contacts"}
+          </button>
+        ) : (
+          <div className="rounded-xl border border-amber-400/20 bg-amber-500/10 p-3 text-sm text-amber-200">
+            <p className="font-medium">Contact export requires Pro Lite or higher.</p>
+            <a
+              href="/settings/subscription"
+              className="mt-1 inline-block text-xs font-semibold text-amber-300 underline underline-offset-4"
+            >
+              Upgrade plan
+            </a>
+          </div>
+        )}
+        {exportError && (
+          <p className="mt-2 text-xs text-red-400">{exportError}</p>
+        )}
+      </div>
     </>
   );
 }

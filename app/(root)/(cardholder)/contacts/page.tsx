@@ -4,6 +4,7 @@ import { fetchReceivedContacts } from '@/lib/services/contact';
 import { getConnectProfile } from '@/lib/services/profile';
 import { generateMetadata } from '@/lib/metadata';
 import SubpageHeader from '@/components/shared/subpage-header';
+import { getMyLimits } from '@/lib/services/subscription';
 
 export const metadata = generateMetadata({
 	title: 'Contacts',
@@ -37,6 +38,8 @@ export default async function ReceivedContactsPage() {
 		limit: 10,
 	});
 
+	const limits = await getMyLimits(accessToken);
+
 	return (
 		<main className='min-h-screen bg-black text-white'>
 			<SubpageHeader
@@ -44,14 +47,12 @@ export default async function ReceivedContactsPage() {
 				backHref='/dashboard'
 			/>
 			<div className='p-6 space-y-4'>
-				{data.contacts.length === 0 ?
-					<p className='text-white/50'>No contacts received yet</p>
-				:	<ContactsClient
-						data={data}
-						profileId={profile.id}
-						accessToken={accessToken}
-					/>
-				}
+				<ContactsClient
+					data={data}
+					profileId={profile.id}
+					accessToken={accessToken}
+					contactExport={limits?.contactExport === true}
+				/>
 			</div>
 		</main>
 	);
