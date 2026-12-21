@@ -5,6 +5,53 @@ import { buildAuthLoginUrl } from "./lib/auth-urls";
 import { verifyToken } from "./lib/verify-jwt";
 import { setCsrfCookie, validateCsrf } from "./lib/csrf";
 import { authLogger } from "./lib/auth-logger";
+import {
+  cardConnectUrl,
+  cardIdFromPath,
+  isceAppRedirectTarget,
+  parseHostList,
+} from "./lib/legacy-card-links";
+
+/**
+ * Hosts that used to serve LYNCON (isce.app). Once NEXT_PUBLIC_URL points
+ * somewhere else (https://lyncon.isce.app), requests on these hosts are
+ * forwarded there. Override with LYNCON_LEGACY_HOSTS.
+ */
+const LEGACY_HOSTS = parseHostList(
+  process.env.LYNCON_LEGACY_HOSTS || "isce.app,www.isce.app",
+);
+
+function legacyHostRedirect(req: NextRequest): NextResponse | null {
+  const canonical = process.env.NEXT_PUBLIC_URL;
+  if (!canonical) return null;
+
+  let canonicalUrl: URL;
+  try {
+    canonicalUrl = new URL(canonical);
+  } catch {
+    return null;
+  }
+
+  const host = (
+    req.headers.get("x-forwarded-host") ||
+    req.headers.get("host") ||
+    req.nextUrl.host
+  )
+    .split(",")[0]
+    .trim()
+    .toLowerCase()
+    .replace(/:\d+$/, "");
+
+  if (host === canonicalUrl.hostname.toLowerCase()) return null;
+  if (!LEGACY_HOSTS.includes(host)) return null;
+
+  const target = isceAppRedirectTarget(req.nextUrl, canonicalUrl.origin);
+  if (!target) return null;
+
+  authLogger.log("PROXY", `Legacy host ${host}${req.nextUrl.pathname} -> ${target.host}`);
+  // 308 keeps the method and tells browsers and search engines it moved for good.
+  return NextResponse.redirect(target, 308);
+}
 
 function isProtectedPath(pathname: string) {
   return protectedRoutes.some((route) =>
@@ -16,6 +63,16 @@ function isProtectedPath(pathname: string) {
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  // -- isce.app -> lyncon.isce.app: printed cards point at isce.app forever --
+  const legacyRedirect = legacyHostRedirect(req);
+  if (legacyRedirect) return legacyRedirect;
+
+  // -- Path-style card links: /connect/<id> and /<id> open the card --
+  const pathCardId = cardIdFromPath(pathname);
+  if (pathCardId) {
+    return NextResponse.redirect(cardConnectUrl(req.nextUrl, pathCardId));
+  }
 
   // -- CSRF validation for state-changing API requests --
   const csrfError = validateCsrf(req);
