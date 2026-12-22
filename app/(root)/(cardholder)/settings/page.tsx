@@ -6,6 +6,7 @@ import { generateMetadata } from '@/lib/metadata';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import SubpageHeader from '@/components/shared/subpage-header';
+import { aiConnectorUrl } from '@/lib/ai/config';
 import {
   User,
   Bell,
@@ -20,6 +21,7 @@ import {
   AtSign,
   UserX,
   Crown,
+  Sparkles,
 } from "lucide-react";
 
 export const metadata = generateMetadata({
@@ -135,6 +137,19 @@ const SETTINGS_SECTIONS = [
 	},
 ];
 
+/** Shown only where AI assistants are switched on (AI_CONNECTOR_URL is set). */
+const AI_SECTION = {
+	heading: 'AI assistants',
+	items: [
+		{
+			href: '/settings/ai-assistants',
+			label: 'AI assistants',
+			description: 'Let Claude or ChatGPT help with your cards, and see what they did',
+			Icon: Sparkles,
+		},
+	],
+};
+
 export default async function SettingsPage() {
 	const authInfo = await getAuthInfo();
 	const isAuthed = !('error' in authInfo) && !authInfo.isExpired;
@@ -145,6 +160,9 @@ export default async function SettingsPage() {
 		getMySubscription(authInfo.accessToken),
 	]);
 	const hasProfile = Boolean(connectProfile?.id);
+	const sections = aiConnectorUrl()
+		? [...SETTINGS_SECTIONS.slice(0, -1), AI_SECTION, SETTINGS_SECTIONS[SETTINGS_SECTIONS.length - 1]]
+		: SETTINGS_SECTIONS;
 	// The Subscription row names the plan the user is on, so it's visible
 	// without opening the plan page.
 	const planLine = subscription ? planSummary(subscription) : null;
@@ -173,7 +191,7 @@ export default async function SettingsPage() {
 					</Link>
 				)}
 
-				{SETTINGS_SECTIONS.map((section) => (
+				{sections.map((section) => (
 					<section key={section.heading}>
 						<h2 className='text-xs font-semibold uppercase tracking-wider text-white/40 mb-2 px-1'>
 							{section.heading}
