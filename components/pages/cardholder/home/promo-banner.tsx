@@ -59,7 +59,7 @@ const allSlides: ContextualSlide[] = [
   {
     id: 3,
     icon: <CalendarDays className="w-8 h-8 text-green-500" />,
-    href: "https://www.gada.isce.tech",
+    href: "https://gada.isce.app",
     title: "Virtual & Offline bookings",
     subtitle: "Host, Attend & Bookmark events",
     showWhen: (ctx) => !ctx.hasEvents,
