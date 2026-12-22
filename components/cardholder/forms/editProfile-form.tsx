@@ -29,6 +29,15 @@ type Props = {
 
 const BIO_MAX = 160;
 
+/** Shown before the slug, e.g. "lyncon.isce.app/p/". Follows NEXT_PUBLIC_URL. */
+const profileLinkBase = (() => {
+	try {
+		return `${new URL(process.env.NEXT_PUBLIC_URL || 'https://lyncon.isce.app').host}/p/`;
+	} catch {
+		return 'lyncon.isce.app/p/';
+	}
+})();
+
 export default function EditProfileForm({
 	defaultValues,
 	accessToken,
@@ -149,7 +158,7 @@ export default function EditProfileForm({
 										<div className='flex items-center gap-2 pb-3 border-b border-white/10'>
 											<LinkIcon className='h-4 w-4 text-white/40 shrink-0' />
 											<span className='text-white/40 text-sm shrink-0'>
-												connect.isce.app/p/
+												{profileLinkBase}
 											</span>
 											<Input
 												{...field}
@@ -180,7 +189,9 @@ export default function EditProfileForm({
 									{hasSlug && !slugError && (
 										<p className='text-xs text-white/40 mt-1'>
 											Your shareable link:
-											connect.isce.app/p/{slugValue}
+											{' '}
+											{profileLinkBase}
+											{slugValue}
 										</p>
 									)}
 									<FormMessage />
