@@ -26,18 +26,40 @@ They belong to Events (Gada), not LYNCON. Today they show a 404.
 
 ## Settings for the move
 
-On the LYNCON deployment:
+Production is the Vercel project `connect-web`, deployed from the `release`
+branch. Merge this into `main`, then promote `main` to `release` as usual.
 
-- `NEXT_PUBLIC_URL=https://lyncon.isce.app`. This builds share links, QR
-  codes, saved contacts (vCard) and the sign-in return address, and it
+On the Vercel project `connect-web` (Production):
+
+- Domains: add `lyncon.isce.app`. Keep `isce.app` and `www.isce.app` on
+  this project until the new landing page is ready.
+- `NEXT_PUBLIC_URL=https://lyncon.isce.app`, then redeploy, because
+  `NEXT_PUBLIC_*` values are fixed at build time. This builds share links,
+  QR codes, saved contacts (vCard) and the sign-in return address, and it
   switches on the isce.app forwarding below.
 - `LYNCON_LEGACY_HOSTS` (optional): the hosts that forward to
   `NEXT_PUBLIC_URL`. Default `isce.app,www.isce.app`.
-- Add `https://lyncon.isce.app/auth/callback` to the ISCE sign-in service's
-  allowed return addresses.
 
-People signed in on isce.app will need to sign in once more on
-lyncon.isce.app, because cookies belong to one host.
+On the ISCE sign-in web app (auth.isce.app, repo isce-auth-mobile), which only
+returns people to exact origins it knows:
+
+- Add `https://lyncon.isce.app` to `NEXT_PUBLIC_ALLOWED_APP_ORIGINS`, then redeploy.
+- If `SSO_CLIENT_IDS` has an entry for `https://isce.app`, add the same one
+  for `https://lyncon.isce.app` (for example `https://lyncon.isce.app=connect-web`).
+- Later, in code: `lib/products.ts` still sends LYNCON to
+  `https://isce.app/dashboard`, and `components/sign-in-new/products.ts`
+  needs `lyncon.isce.app` so the sign-in page shows the LYNCON logo.
+
+DNS for isce.app:
+
+- Add a record for `lyncon` that Vercel shows when you add the domain
+  (usually CNAME `lyncon` → `cname.vercel-dns.com`).
+
+Notes:
+
+- People signed in on isce.app sign in once more on lyncon.isce.app,
+  because cookies belong to one host. Push notifications are tied to the
+  address too, so people turn them on again.
 
 ## Rules for isce.app after the move
 
