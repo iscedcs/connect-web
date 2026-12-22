@@ -21,7 +21,7 @@ interface EventCardProps {
 }
 
 const EVENTS_WEB_URL =
-  process.env.NEXT_PUBLIC_EVENTS_WEB_URL || "https://gada.isce.tech";
+  process.env.NEXT_PUBLIC_EVENTS_WEB_URL || "https://gada.isce.app";
 
 function formatEventDate(dateStr: string | null): string {
   if (!dateStr) return "";
