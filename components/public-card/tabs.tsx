@@ -284,7 +284,7 @@ export default function CardTabs({ variant, themeVars, connectItems, events, sho
 
           <p className="text-center text-xs text-[var(--c-fa)]">
             Made with <b className="text-[var(--c-mu)]">LYNCON</b> ·{" "}
-            <a href="https://isce.app" className="underline">Get your own card</a>
+            <a href="/" className="underline">Get your own card</a>
           </p>
         </section>
       )}
