@@ -1,6 +1,14 @@
 import { NextResponse } from 'next/server';
 
 export async function GET(req: Request) {
+	// Next.js prefetches visible <Link>s, and this handler ends the session, so a
+	// prefetch must never reach it: it signed people out the moment a page with a
+	// Log Out link loaded. Answer prefetches with nothing and clear nothing.
+	const purpose = `${req.headers.get('purpose') ?? ''} ${req.headers.get('sec-purpose') ?? ''}`;
+	if (req.headers.has('next-router-prefetch') || /prefetch/i.test(purpose)) {
+		return new NextResponse(null, { status: 204 });
+	}
+
 	const here = new URL(req.url);
 	const appBase =
 		process.env.NEXT_PUBLIC_URL || `${here.protocol}//${here.host}`;

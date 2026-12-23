@@ -201,6 +201,7 @@ export function CpSidebar() {
             {/* Red Sign out from this device */}
             <Link
               href="/auth/logout"
+              prefetch={false}
               className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-red-400 hover:bg-red-500/10 transition-colors group pt-3"
             >
               <div className="flex items-center gap-3 truncate">
