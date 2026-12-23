@@ -86,6 +86,7 @@ export async function proxy(req: NextRequest) {
     pathname.startsWith("/sitemap.xml") ||
     pathname.startsWith("/auth/callback") ||
     pathname.startsWith("/auth/logout") ||
+    pathname.startsWith("/auth/session-ended") ||
     pathname.startsWith("/auth/login") ||
     pathname.startsWith("/api/auth") ||
     pathname.startsWith("/cp/public/") || // Connect Plus public pages — no auth required
@@ -257,6 +258,10 @@ export async function proxy(req: NextRequest) {
     authLogger.warn("PROXY", `Access token invalid/expired`);
   }
 
+  // True when isce-auth itself refused the refresh token (the session ended,
+  // e.g. signed out from another ISCE app), as opposed to being unreachable.
+  let sessionEnded = false;
+
   // Access token missing or invalid — try refreshing
   if (refreshToken) {
     authLogger.log("PROXY", `Attempting token refresh`);
@@ -304,6 +309,7 @@ export async function proxy(req: NextRequest) {
         authLogger.error("PROXY", `Token refresh failed`, {
           status: refreshRes.status,
         });
+        sessionEnded = refreshRes.status >= 400 && refreshRes.status < 500;
       }
     } catch (error) {
       authLogger.error(
@@ -311,6 +317,19 @@ export async function proxy(req: NextRequest) {
         `Token refresh error: ${error instanceof Error ? error.message : "unknown"}`,
       );
     }
+  }
+
+  // Single sign-on: tell the person their ISCE session ended instead of
+  // dropping them on a sign-in page with no explanation. Off unless
+  // SESSION_ENDED_PAGE=on (docs/specs/isce-single-sign-on.md, screen E).
+  if (sessionEnded && process.env.SESSION_ENDED_PAGE === "on") {
+    authLogger.warn("PROXY", `Session ended — showing the session-ended page`);
+    const ended = new URL("/auth/session-ended", process.env.NEXT_PUBLIC_URL || req.nextUrl.origin);
+    ended.searchParams.set("redirect", getCleanRedirectUrl());
+    const response = NextResponse.redirect(ended);
+    response.cookies.set("accessToken", "", { path: "/", maxAge: 0 });
+    response.cookies.set("refreshToken", "", { path: "/", maxAge: 0 });
+    return response;
   }
 
   authLogger.warn("PROXY", `All auth attempts failed — redirecting to login`);
