@@ -1,0 +1,27 @@
+/* LYNCON homepage: motion only. Layout and colour live in Tailwind classes. */
+@keyframes ring {
+	from {
+		transform: scale(0.6);
+		opacity: 0.9;
+	}
+	to {
+		transform: scale(1.9);
+		opacity: 0;
+	}
+}
+
+.ripple {
+	animation: ring 2.4s ease-out infinite;
+}
+
+.rippleLate {
+	animation: ring 2.4s ease-out 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ripple,
+	.rippleLate {
+		animation: none;
+		opacity: 0.3;
+	}
+}
