@@ -1,15 +1,6 @@
-import { Navbar } from '@/components/landing/navbar';
-import { Hero } from '@/components/landing/hero';
-import { MarqueeBanner } from '@/components/landing/marquee-banner';
-import { Features } from '@/components/landing/features';
-import { HowItWorks } from '@/components/landing/how-it-works';
-import { ProfilePreview } from '@/components/landing/profile-preview';
-import { ModulesShowcase } from '@/components/landing/modules-showcase';
-import { Comparison } from '@/components/landing/comparison';
-import { UseCases } from '@/components/landing/use-cases';
-import { Testimonials } from '@/components/landing/testimonials';
-import { CtaSection } from '@/components/landing/cta-section';
-import { Footer } from '@/components/landing/footer';
+import { LynconHome } from '@/components/home/lyncon-home';
+import { getPlans } from '@/lib/services/subscription';
+import type { Plan } from '@/lib/types/subscription';
 import { Metadata, Viewport } from 'next';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
@@ -17,9 +8,9 @@ import { headers } from 'next/headers';
 import { verifyToken } from '@/lib/verify-jwt';
 
 export const metadata: Metadata = {
-	title: 'LYNCON | The Future of Networking - ISCE Digital Concept',
+	title: 'LYNCON | Digital business cards you share with a tap',
 	description:
-		'LYNCON is a modern digital networking solution. Share your entire professional identity with a single tap. NFC cards, QR codes, and rich digital profiles.',
+		'Your contact, links, shop and events behind one tap. Share by NFC card, sticker, wristband, QR code or link, and people save your number in one tap.',
 	keywords: [
 		'digital business card',
 		'NFC networking',
@@ -82,20 +73,12 @@ export default async function HomePage({
 		}
 	}
 
-	return (
-		<main className='relative overflow-x-hidden'>
-			<Navbar isLoggedIn={isLoggedIn} />
-			<Hero />
-			<MarqueeBanner />
-			<Features />
-			<HowItWorks />
-			<ProfilePreview />
-			<ModulesShowcase />
-			<Comparison />
-			<UseCases />
-			<Testimonials />
-			<CtaSection />
-			<Footer />
-		</main>
-	);
+	// Real plan prices for the Plans section. The plans list is public, but a
+	// slow API must not hold the homepage up, so give it three seconds.
+	const plans = await Promise.race<Plan[]>([
+		getPlans(),
+		new Promise<Plan[]>((resolve) => setTimeout(() => resolve([]), 3000)),
+	]);
+
+	return <LynconHome isLoggedIn={isLoggedIn} plans={plans} />;
 }
