@@ -87,6 +87,7 @@ export async function proxy(req: NextRequest) {
     pathname.startsWith("/auth/callback") ||
     pathname.startsWith("/auth/logout") ||
     pathname.startsWith("/auth/session-ended") ||
+    pathname.startsWith("/auth/sso-clear") ||
     pathname.startsWith("/auth/login") ||
     pathname.startsWith("/api/auth") ||
     pathname.startsWith("/cp/public/") || // Connect Plus public pages — no auth required
