@@ -175,6 +175,7 @@ export default function MobileMorePage() {
       <div className="pt-2">
         <Link
           href="/auth/logout"
+          prefetch={false}
           className="w-full flex items-center justify-center gap-2 p-3.5 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 font-semibold text-sm hover:bg-red-500/20 transition-colors"
         >
           <LogOut size={18} />
