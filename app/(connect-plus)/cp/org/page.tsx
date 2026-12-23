@@ -149,6 +149,7 @@ export default function OrgDashboardPage() {
           </button>
           <Link
             href="/auth/logout"
+            prefetch={false}
             className="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors border border-red-500/20"
             title="Log Out"
           >

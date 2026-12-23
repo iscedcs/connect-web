@@ -214,6 +214,7 @@ export default function DesktopNavbar({ user }: DesktopNavbarProps) {
             <DropdownMenuItem asChild>
               <Link
                 href="/auth/logout"
+                prefetch={false}
                 className="cursor-pointer text-destructive focus:text-destructive"
               >
                 Sign out

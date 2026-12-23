@@ -120,6 +120,7 @@ export default function WorkspaceSettingsPage() {
         {/* Log Out Button Card */}
         <Link
           href="/auth/logout"
+          prefetch={false}
           className="p-6 rounded-2xl bg-[#141414] border border-red-500/20 hover:border-red-500/50 transition-all flex items-center justify-between group cursor-pointer"
         >
           <div className="flex items-center gap-4">

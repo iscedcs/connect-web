@@ -165,6 +165,7 @@ export function CpTopbar() {
             <DropdownMenuItem asChild variant="destructive">
               <Link
                 href="/auth/logout"
+                prefetch={false}
                 className="flex items-center gap-2 cursor-pointer text-red-400 hover:text-red-300 hover:bg-red-500/10 text-xs py-2 font-medium"
               >
                 <LogOut size={14} />
