@@ -23,9 +23,9 @@ export function getSignInUrl(
 		: redirectAfterAuth;
 	const callback = buildCallbackUrl(redirectTarget);
 	if (referralCode) {
-		return `${authBase}/sign-in?referralCode=${encodeURIComponent(referralCode)}&redirect_uri=${encodeURIComponent(callback)}&prompt=login`;
+		return `${authBase}/sign-in?referralCode=${encodeURIComponent(referralCode)}&redirect_uri=${encodeURIComponent(callback)}`;
 	}
-	return `${authBase}/sign-in?redirect_uri=${encodeURIComponent(callback)}&prompt=login`;
+	return `${authBase}/sign-in?redirect_uri=${encodeURIComponent(callback)}`;
 }
 
 export function getSignUpUrl(

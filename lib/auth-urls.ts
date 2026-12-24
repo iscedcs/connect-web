@@ -17,7 +17,6 @@ export function buildAuthLoginUrl(redirectTo: string) {
 
 	const url = new URL(path, base);
 	url.searchParams.set('redirect_uri', callbackUrl.toString());
-	url.searchParams.set('prompt', 'login');
 	return url.toString();
 }
 
