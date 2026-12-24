@@ -7,6 +7,7 @@ import {
 	type JWTPayload,
 } from 'jose';
 import { authLogger } from './auth-logger';
+import { isSessionEnded } from './ended-sessions';
 
 const KEY_CACHE_TTL_MS = 10 * 60 * 1000;
 const JWKS_REFETCH_COOLDOWN_MS = 30 * 1000;
@@ -110,6 +111,14 @@ export function resetJwksStateForTests(): void {
 	inflightFetch = null;
 }
 
+/** A good signature is not enough once the session has been ended. */
+async function accept(
+	payload: JWTPayload,
+): Promise<{ valid: boolean; payload?: JWTPayload }> {
+	if (await isSessionEnded(payload.sid)) return { valid: false };
+	return { valid: true, payload };
+}
+
 /**
  * Verifies an access token. HS256 (legacy, shared secret) and RS256
  * (JWKS) are both accepted while the migration is in flight; each branch
@@ -146,7 +155,7 @@ export async function verifyToken(
 				new TextEncoder().encode(secret),
 				{ algorithms: ['HS256'], ...claimChecks },
 			);
-			return { valid: true, payload };
+			return accept(payload);
 		}
 
 		if (alg === 'RS256') {
@@ -163,7 +172,7 @@ export async function verifyToken(
 				algorithms: ['RS256'],
 				...claimChecks,
 			});
-			return { valid: true, payload };
+			return accept(payload);
 		}
 
 		authLogger.warn('JWT', `Unsupported JWT algorithm: ${String(alg)}`);
