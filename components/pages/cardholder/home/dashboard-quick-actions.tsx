@@ -16,7 +16,9 @@ interface DashboardQuickActionsProps {
 export default function DashboardQuickActions({
   slug,
 }: DashboardQuickActionsProps) {
-  const cardUrl = slug ? `${window?.location?.origin ?? ""}/p/${slug}` : null;
+  // The server renders this too, and has no `window` at all.
+  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  const cardUrl = slug ? `${origin}/p/${slug}` : null;
 
   async function handleShare() {
     if (!cardUrl) return;
