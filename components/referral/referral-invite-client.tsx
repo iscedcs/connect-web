@@ -14,7 +14,6 @@ import {
 	Wallet,
 	Share2,
 	CheckCircle2,
-	ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -70,13 +69,15 @@ export default function ReferralInviteClient({
 			{/* Top Navbar */}
 			<header className="relative z-20 border-b border-white/10 bg-black/50 backdrop-blur-md">
 				<div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-					<Link href="/" className="flex items-center gap-2.5">
-						<div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
-							<ExternalLink className="w-4 h-4 text-primary-foreground" />
-						</div>
-						<span className="font-bold text-base tracking-tight text-white">
-							LYNCON
-						</span>
+					<Link href="/" className="flex items-center" aria-label="LYNCON home">
+						<Image
+							src="/assets/logo/white-transparent.png"
+							alt="LYNCON"
+							width={102}
+							height={24}
+							priority
+							className="h-6 w-auto"
+						/>
 					</Link>
 
 					<a href={getSignInUrl('/dashboard', cleanUsername)}>
@@ -107,6 +108,8 @@ export default function ReferralInviteClient({
 										alt={displayName}
 										width={80}
 										height={80}
+										// Photos can be on any host; the optimizer throws for ones not in next.config.
+										unoptimized
 										className="h-full w-full object-cover"
 									/>
 								:	<span className="text-2xl font-bold text-white">
