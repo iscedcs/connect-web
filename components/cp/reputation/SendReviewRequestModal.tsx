@@ -141,7 +141,7 @@ export function SendReviewRequestModal({
                   onClick={() => setChannel(ch.value)}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-semibold border ${
                     channel === ch.value
-                      ? 'bg-[var(--cp-primary,#10B981)]/15 border-[var(--cp-primary,#10B981)] text-[#10B981]'
+                      ? 'bg-cp-primary/15 border-cp-primary text-cp-primary'
                       : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#222)] text-[var(--cp-text-2,#999)]'
                   }`}
                 >
@@ -276,7 +276,7 @@ export function SendReviewRequestModal({
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
           >
             <Send size={13} />
             {sending ? 'Sending...' : 'Send Invite'}

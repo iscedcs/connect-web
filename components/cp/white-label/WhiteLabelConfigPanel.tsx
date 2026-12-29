@@ -154,7 +154,7 @@ export function WhiteLabelConfigPanel({ workspaceId, isCreator }: Props) {
       >
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--cp-border,#222)]">
           <div className="flex items-center gap-2">
-            <Palette size={16} className="text-[#10B981]" />
+            <Palette size={16} className="text-cp-primary" />
             <h3 className="text-sm font-bold text-white">
               Agency Brand Identity &amp; Custom Domain
             </h3>
@@ -167,7 +167,7 @@ export function WhiteLabelConfigPanel({ workspaceId, isCreator }: Props) {
                 disabled={!isCreator}
                 checked={isEnabled}
                 onChange={(e) => setIsEnabled(e.target.checked)}
-                className="rounded text-[#10B981]"
+                className="rounded text-cp-primary"
               />
               Enable White-Label Branding
             </label>
@@ -177,7 +177,7 @@ export function WhiteLabelConfigPanel({ workspaceId, isCreator }: Props) {
                 disabled={!isCreator}
                 checked={resellerEnabled}
                 onChange={(e) => setResellerEnabled(e.target.checked)}
-                className="rounded text-[#10B981]"
+                className="rounded text-cp-primary"
               />
               Enable SaaS Reseller Mode
             </label>
@@ -339,7 +339,7 @@ export function WhiteLabelConfigPanel({ workspaceId, isCreator }: Props) {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
             >
               <Save size={14} /> {saving ? 'Saving...' : 'Save Branding'}
             </button>
@@ -353,7 +353,7 @@ export function WhiteLabelConfigPanel({ workspaceId, isCreator }: Props) {
         <div className="p-5 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <MailCheck size={16} className="text-[#10B981]" />
+              <MailCheck size={16} className="text-cp-primary" />
               <h4 className="text-sm font-bold text-white">
                 White-Label DNS &amp; Mailer Verification
               </h4>
@@ -364,7 +364,7 @@ export function WhiteLabelConfigPanel({ workspaceId, isCreator }: Props) {
                 type="button"
                 disabled={verifyingMailer}
                 onClick={handleVerifyMailer}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/15 hover:bg-[var(--cp-primary,#10B981)]/25 border border-[var(--cp-primary,#10B981)]/30 text-[#10B981] text-xs font-semibold disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cp-primary/15 hover:bg-cp-primary/25 border border-cp-primary/30 text-cp-primary text-xs font-semibold disabled:opacity-50"
               >
                 <RefreshCw
                   size={12}
@@ -425,7 +425,7 @@ export function WhiteLabelConfigPanel({ workspaceId, isCreator }: Props) {
                       'App CNAME',
                     )
                   }
-                  className="p-1.5 rounded bg-black/30 text-[#10B981] shrink-0"
+                  className="p-1.5 rounded bg-black/30 text-cp-primary shrink-0"
                 >
                   <Copy size={12} />
                 </button>
@@ -450,7 +450,7 @@ export function WhiteLabelConfigPanel({ workspaceId, isCreator }: Props) {
                       'SPF Value',
                     )
                   }
-                  className="p-1.5 rounded bg-black/30 text-[#10B981] shrink-0"
+                  className="p-1.5 rounded bg-black/30 text-cp-primary shrink-0"
                 >
                   <Copy size={12} />
                 </button>
@@ -478,7 +478,7 @@ export function WhiteLabelConfigPanel({ workspaceId, isCreator }: Props) {
                       'DKIM Name',
                     )
                   }
-                  className="p-1.5 rounded bg-black/30 text-[#10B981] shrink-0"
+                  className="p-1.5 rounded bg-black/30 text-cp-primary shrink-0"
                 >
                   <Copy size={12} />
                 </button>

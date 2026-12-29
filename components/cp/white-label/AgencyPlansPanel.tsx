@@ -159,7 +159,7 @@ export function AgencyPlansPanel({
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold shrink-0"
           >
             <Plus size={14} /> New Reseller Plan
           </button>
@@ -185,7 +185,7 @@ export function AgencyPlansPanel({
               <button
                 type="button"
                 onClick={openCreate}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold"
               >
                 <Plus size={14} /> Create First Plan
               </button>
@@ -210,7 +210,7 @@ export function AgencyPlansPanel({
                       status={plan.isActive ? 'ACTIVE' : 'INACTIVE'}
                     />
                   </div>
-                  <p className="text-xl font-extrabold text-[#10B981]">
+                  <p className="text-xl font-extrabold text-cp-primary">
                     {formatMinorPrice(plan.priceMonthly, plan.currency)}
                     <span className="text-[11px] font-normal text-[var(--cp-text-3,#888)]">
                       {' '}
@@ -224,7 +224,7 @@ export function AgencyPlansPanel({
                   )}
                   {linkedSnap && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] text-[10px] text-neutral-300 border border-[var(--cp-border,#222)]">
-                      <Layers size={10} className="text-[#10B981]" />
+                      <Layers size={10} className="text-cp-primary" />
                       Snapshot: {linkedSnap.name}
                     </span>
                   )}
@@ -378,7 +378,7 @@ export function AgencyPlansPanel({
               type="checkbox"
               checked={isActive}
               onChange={(e) => setIsActive(e.target.checked)}
-              className="rounded text-[#10B981]"
+              className="rounded text-cp-primary"
             />
             Active reseller plan
           </label>
@@ -394,7 +394,7 @@ export function AgencyPlansPanel({
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
             >
               {saving ? 'Saving...' : editing ? 'Update Plan' : 'Create Plan'}
             </button>

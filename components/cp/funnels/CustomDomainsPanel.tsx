@@ -163,7 +163,7 @@ export function CustomDomainsPanel({ workspaceId, funnels, canManage }: Props) {
           <button
             type="submit"
             disabled={adding}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50 shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50 shrink-0"
           >
             <Plus size={14} /> {adding ? 'Adding...' : 'Add Domain'}
           </button>
@@ -194,7 +194,7 @@ export function CustomDomainsPanel({ workspaceId, funnels, canManage }: Props) {
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Globe size={15} className="text-[#10B981]" />
+                  <Globe size={15} className="text-cp-primary" />
                   <h4 className="text-sm font-bold text-white">
                     {dom.hostname}
                   </h4>
@@ -212,7 +212,7 @@ export function CustomDomainsPanel({ workspaceId, funnels, canManage }: Props) {
                       type="button"
                       disabled={verifyingId === dom.id}
                       onClick={() => handleVerify(dom.id)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/15 hover:bg-[var(--cp-primary,#10B981)]/25 border border-[var(--cp-primary,#10B981)]/30 text-[#10B981] text-xs font-semibold disabled:opacity-50"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-cp-primary/15 hover:bg-cp-primary/25 border border-cp-primary/30 text-cp-primary text-xs font-semibold disabled:opacity-50"
                     >
                       <RefreshCw
                         size={12}
@@ -256,7 +256,7 @@ export function CustomDomainsPanel({ workspaceId, funnels, canManage }: Props) {
                   <button
                     type="button"
                     onClick={() => copyVal(dom.cnameTarget, 'CNAME target')}
-                    className="p-1.5 rounded bg-black/30 hover:bg-neutral-800 text-[#10B981] shrink-0"
+                    className="p-1.5 rounded bg-black/30 hover:bg-neutral-800 text-cp-primary shrink-0"
                   >
                     <Copy size={12} />
                   </button>
@@ -274,7 +274,7 @@ export function CustomDomainsPanel({ workspaceId, funnels, canManage }: Props) {
                   <button
                     type="button"
                     onClick={() => copyVal(dom.verificationToken, 'TXT token')}
-                    className="p-1.5 rounded bg-black/30 hover:bg-neutral-800 text-[#10B981] shrink-0"
+                    className="p-1.5 rounded bg-black/30 hover:bg-neutral-800 text-cp-primary shrink-0"
                   >
                     <Copy size={12} />
                   </button>

@@ -135,7 +135,7 @@ export default function WorkspaceSlugLayout({
     return (
       <div className="flex h-screen w-full items-center justify-center bg-[var(--cp-bg,#0D0D0D)] text-[var(--cp-text-2,#888888)]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--cp-primary,#10B981)] border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-cp-primary border-t-transparent" />
           <p className="text-sm">Loading workspace...</p>
         </div>
       </div>

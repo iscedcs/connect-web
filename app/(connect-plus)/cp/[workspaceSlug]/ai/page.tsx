@@ -73,13 +73,13 @@ function AiEmployeesPageInner() {
               href={`/cp/${slug}/ai/voice`}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] hover:bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs font-semibold text-[var(--cp-text-1,#FFF)]"
             >
-              <PhoneCall size={14} className="text-[#10B981]" />
+              <PhoneCall size={14} className="text-cp-primary" />
               Voice AI Reception
             </Link>
             <button
               type="button"
               onClick={() => setQuickContentOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-xs font-semibold text-cp-on-primary"
             >
               <Sparkles size={14} /> Quick Content AI
             </button>
@@ -106,7 +106,7 @@ function AiEmployeesPageInner() {
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
                 selected
-                  ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+                  ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
                   : 'text-[var(--cp-text-2,#999)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
               }`}
             >

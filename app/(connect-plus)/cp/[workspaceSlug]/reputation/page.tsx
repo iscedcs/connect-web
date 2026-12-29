@@ -232,7 +232,7 @@ export default function ReputationPage() {
               onClick={() => setRequestOpen(true)}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] hover:bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs font-semibold text-white"
             >
-              <Send size={13} className="text-[#10B981]" />
+              <Send size={13} className="text-cp-primary" />
               Send Invite
             </button>
             {canManageStaff && (
@@ -242,7 +242,7 @@ export default function ReputationPage() {
                   setEditingSource(null)
                   setSourceModalOpen(true)
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-xs font-semibold text-cp-on-primary"
               >
                 <Plus size={14} /> Add Source
               </button>
@@ -280,7 +280,7 @@ export default function ReputationPage() {
               <span className="text-[11px] text-[var(--cp-text-3,#888)]">
                 Reply Rate
               </span>
-              <p className="text-2xl font-bold text-[#10B981] mt-1">
+              <p className="text-2xl font-bold text-cp-primary mt-1">
                 {Math.round(overview.replyRate * 100)}%
               </p>
             </div>
@@ -338,7 +338,7 @@ export default function ReputationPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap ${
                 selected
-                  ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+                  ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
                   : 'text-[var(--cp-text-2,#999)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
               }`}
             >
@@ -414,7 +414,7 @@ export default function ReputationPage() {
                     setReviewsPage(1)
                   }}
                   placeholder="Search reviewer or text..."
-                  className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-white focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                  className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-white focus:outline-none focus:border-cp-primary"
                 />
               </div>
 
@@ -423,7 +423,7 @@ export default function ReputationPage() {
                 onClick={() => setIngestOpen(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] hover:bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs font-semibold text-white shrink-0"
               >
-                <MessageSquarePlus size={14} className="text-[#10B981]" />
+                <MessageSquarePlus size={14} className="text-cp-primary" />
                 Log Review
               </button>
             </div>
@@ -484,7 +484,7 @@ export default function ReputationPage() {
                     <button
                       type="button"
                       onClick={() => setReplyReview(rev)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/15 hover:bg-[var(--cp-primary,#10B981)]/25 border border-[var(--cp-primary,#10B981)]/30 text-[#10B981] text-xs font-semibold shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cp-primary/15 hover:bg-cp-primary/25 border border-cp-primary/30 text-cp-primary text-xs font-semibold shrink-0"
                     >
                       {rev.replyText ? 'Edit Reply' : 'Reply / AI Draft'}
                     </button>
@@ -498,7 +498,7 @@ export default function ReputationPage() {
 
                   {rev.replyText && (
                     <div className="p-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#10B981]">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-cp-primary">
                         Your Response
                       </span>
                       <p className="text-xs text-[var(--cp-text-2,#CCC)]">
@@ -555,7 +555,7 @@ export default function ReputationPage() {
                       setEditingSource(null)
                       setSourceModalOpen(true)
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold"
                   >
                     <Plus size={14} /> Connect Review Source
                   </button>

@@ -115,7 +115,7 @@ export function ReputationSourceModal({
                 onClick={() => setProvider(p.value)}
                 className={`p-2.5 rounded-xl border text-left transition-colors ${
                   provider === p.value
-                    ? 'bg-[var(--cp-primary,#10B981)]/15 border-[var(--cp-primary,#10B981)] text-white'
+                    ? 'bg-cp-primary/15 border-cp-primary text-white'
                     : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#222)] text-[var(--cp-text-2,#999)] hover:text-white'
                 }`}
               >
@@ -139,7 +139,7 @@ export function ReputationSourceModal({
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="Google Business Profile"
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-white focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-white focus:outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -152,7 +152,7 @@ export function ReputationSourceModal({
               value={externalLocationId}
               onChange={(e) => setExternalLocationId(e.target.value)}
               placeholder="accounts/12345/locations/67890"
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-white focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-white focus:outline-none focus:border-cp-primary"
             />
           </div>
         </div>
@@ -167,7 +167,7 @@ export function ReputationSourceModal({
             value={reviewUrl}
             onChange={(e) => setReviewUrl(e.target.value)}
             placeholder="https://g.page/r/your-business/review"
-            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-white focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-white focus:outline-none focus:border-cp-primary"
           />
         </div>
 
@@ -236,7 +236,7 @@ export function ReputationSourceModal({
             type="checkbox"
             checked={isActive}
             onChange={(e) => setIsActive(e.target.checked)}
-            className="rounded border-[var(--cp-border,#333)] text-[#10B981]"
+            className="rounded border-[var(--cp-border,#333)] text-cp-primary"
           />
           Active source for review invitations &amp; syncing
         </label>
@@ -252,7 +252,7 @@ export function ReputationSourceModal({
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
           >
             {saving ? 'Saving...' : source ? 'Save Changes' : 'Add Source'}
           </button>

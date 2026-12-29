@@ -198,7 +198,7 @@ export function FunnelPagesModal({
                   type="button"
                   disabled={creatingPage}
                   onClick={handleAddPage}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[var(--cp-primary,#10B981)] text-white text-[11px] font-semibold disabled:opacity-50"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded bg-cp-primary text-cp-on-primary text-[11px] font-semibold disabled:opacity-50"
                 >
                   <FilePlus size={12} /> Add
                 </button>
@@ -218,7 +218,7 @@ export function FunnelPagesModal({
                     onClick={() => selectPage(pg)}
                     className={`w-full text-left p-2.5 rounded-lg border transition-colors ${
                       selectedPageId === pg.id
-                        ? 'bg-[var(--cp-primary,#10B981)]/15 border-[var(--cp-primary,#10B981)] text-white'
+                        ? 'bg-cp-primary/15 border-cp-primary text-white'
                         : 'bg-[var(--cp-surface,#141414)] border-[var(--cp-border,#222)] text-[var(--cp-text-2,#AAA)] hover:text-white'
                     }`}
                   >
@@ -297,7 +297,7 @@ export function FunnelPagesModal({
                       disabled={!canManage}
                       checked={isPublished}
                       onChange={(e) => setIsPublished(e.target.checked)}
-                      className="rounded text-[#10B981]"
+                      className="rounded text-cp-primary"
                     />
                     Page Published
                   </label>
@@ -325,7 +325,7 @@ export function FunnelPagesModal({
                             createDefaultBlock(newBlockType),
                           ])
                         }
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] text-xs font-semibold border border-[var(--cp-primary,#10B981)]/30"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cp-primary/15 text-cp-primary text-xs font-semibold border border-cp-primary/30"
                       >
                         <Plus size={12} /> Add Block
                       </button>
@@ -346,7 +346,7 @@ export function FunnelPagesModal({
                         className="p-3 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-2"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold text-[#10B981]">
+                          <span className="text-[11px] font-bold text-cp-primary">
                             #{idx + 1} • {blk.type}
                           </span>
                           {canManage && (
@@ -585,7 +585,7 @@ export function FunnelPagesModal({
                     <button
                       type="submit"
                       disabled={saving}
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
                     >
                       <Save size={13} />
                       {saving ? 'Saving...' : 'Save Page Blocks'}

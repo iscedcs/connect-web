@@ -195,7 +195,7 @@ export function CalendarFormModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Discovery Call"
-              className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white outline-none focus:border-cp-primary"
             />
           </div>
           <div>
@@ -424,7 +424,7 @@ export function CalendarFormModal({
                   onClick={() => toggleReminder(opt.mins)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                     active
-                      ? 'bg-[var(--cp-primary,#10B981)]/15 border-[var(--cp-primary,#10B981)] text-[var(--cp-primary,#10B981)]'
+                      ? 'bg-cp-primary/15 border-cp-primary text-cp-primary'
                       : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#333)] text-[var(--cp-text-3,#777)]'
                   }`}
                 >
@@ -455,7 +455,7 @@ export function CalendarFormModal({
           <button
             type="submit"
             disabled={submitting || !name.trim()}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 disabled:opacity-50"
+            className="px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:opacity-90 disabled:opacity-50"
           >
             {submitting ? 'Saving...' : isEdit ? 'Save Calendar' : 'Create Calendar'}
           </button>

@@ -126,7 +126,7 @@ export default function AttendancePage() {
           <div
             className={`w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-2xl transition-colors ${
               checkedIn
-                ? 'bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] animate-pulse'
+                ? 'bg-cp-primary/10 text-cp-primary animate-pulse'
                 : 'bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-3,#555)]'
             }`}
           >
@@ -150,8 +150,8 @@ export default function AttendancePage() {
             disabled={processing}
             className={`flex items-center gap-2 px-6 py-3 text-xs font-bold rounded-xl transition-all shadow-md ${
               checkedIn
-                ? 'bg-red-500 text-white hover:bg-red-600'
-                : 'bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90'
+                ? 'bg-red-500 text-cp-on-primary hover:bg-red-600'
+                : 'bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90'
             }`}
           >
             {checkedIn ? <Square size={16} /> : <Play size={16} />}
@@ -200,7 +200,7 @@ export default function AttendancePage() {
                           className={`inline-block px-2.5 py-0.5 rounded text-[10px] font-bold ${
                             rec.checkOut
                               ? 'bg-[var(--cp-surface-2,#222)] text-[var(--cp-text-3,#777)]'
-                              : 'bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)]'
+                              : 'bg-cp-primary/10 text-cp-primary'
                           }`}
                         >
                           {rec.checkOut ? 'COMPLETED' : 'ON SHIFT'}
@@ -275,7 +275,7 @@ export default function AttendancePage() {
             <button
               type="submit"
               disabled={processing}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 disabled:opacity-50"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 disabled:opacity-50"
             >
               {processing ? 'Saving...' : 'Save Override'}
             </button>

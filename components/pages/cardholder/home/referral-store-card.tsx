@@ -66,9 +66,9 @@ export default function ReferralStoreCard({
 	};
 
 	return (
-		<div className='lg:col-span-2 relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/40 via-neutral-900 to-black p-6 shadow-2xl transition-all duration-300 hover:border-emerald-500/50 group'>
+		<div className='lg:col-span-2 relative overflow-hidden rounded-3xl border border-cp-primary/30 bg-gradient-to-br from-[#0C2A3D]/40 via-neutral-900 to-black p-6 shadow-2xl transition-all duration-300 hover:border-cp-primary/50 group'>
 			{/* Ambient Glowing Backdrops */}
-			<div className='absolute -top-24 -right-24 h-48 w-48 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none' />
+			<div className='absolute -top-24 -right-24 h-48 w-48 rounded-full bg-cp-primary/15 blur-3xl pointer-events-none' />
 			<div className='absolute -bottom-24 -left-24 h-48 w-48 rounded-full bg-primary/10 blur-3xl pointer-events-none' />
 
 			{/* Dismiss Button */}
@@ -104,7 +104,7 @@ export default function ReferralStoreCard({
 					>
 						<Button
 							size='lg'
-							className='rounded-full bg-emerald-500 hover:bg-emerald-600 text-black font-semibold shadow-lg shadow-emerald-500/20 gap-2 transition-transform active:scale-95'
+							className='rounded-full bg-cp-primary hover:bg-cp-primary-hover text-cp-on-primary font-semibold shadow-lg shadow-cp-primary/20 gap-2 transition-transform active:scale-95'
 						>
 							<ShoppingBag className='size-4' />
 							<span>Go to Store</span>

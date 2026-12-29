@@ -238,7 +238,7 @@ export function FunnelFormModal({
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
           >
             {saving ? 'Saving...' : funnel ? 'Update Funnel' : 'Create Funnel'}
           </button>

@@ -107,7 +107,7 @@ export default function JobDetailPage() {
                 className="p-5 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-full bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center font-bold text-sm shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-cp-primary/10 text-cp-primary flex items-center justify-center font-bold text-sm shrink-0">
                     {app.applicantName?.[0]?.toUpperCase()}
                   </div>
                   <div>
@@ -124,7 +124,7 @@ export default function JobDetailPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => alert(`Reviewing applicant ${app.applicantName}...`)}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90"
                   >
                     Shortlist Candidate
                   </button>

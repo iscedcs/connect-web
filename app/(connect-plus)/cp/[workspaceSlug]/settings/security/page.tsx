@@ -127,7 +127,7 @@ export default function AccountSecurityPage() {
   }
 
   const inputClass =
-    'w-full rounded-xl border border-[#2B2B2B] bg-[#1F1F1F] px-3.5 py-2.5 pr-10 text-xs text-white outline-none focus:border-[#10B981] disabled:opacity-50'
+    'w-full rounded-xl border border-[#2B2B2B] bg-[#1F1F1F] px-3.5 py-2.5 pr-10 text-xs text-white outline-none focus:border-cp-primary disabled:opacity-50'
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 p-4 lg:p-8">
@@ -140,7 +140,7 @@ export default function AccountSecurityPage() {
       {/* Change Password Card */}
       <section className="rounded-2xl border border-[#222222] bg-[#141414] p-5 sm:p-6 space-y-5">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#10B981]/15 text-[#10B981] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-cp-primary/15 text-cp-primary flex items-center justify-center shrink-0">
             <KeyRound size={20} />
           </div>
           <div>
@@ -279,7 +279,7 @@ export default function AccountSecurityPage() {
           <button
             type="submit"
             disabled={!canSubmitPassword}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#10B981] px-5 py-2.5 text-xs font-bold text-black hover:bg-[#0EA271] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-cp-primary px-5 py-2.5 text-xs font-bold text-cp-on-primary hover:bg-[#0EA271] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {savingPassword && <Loader2 size={14} className="animate-spin" />}
             <span>{savingPassword ? 'Updating...' : 'Update Password'}</span>

@@ -107,7 +107,7 @@ export default function InvitesPage() {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => handleResend(inv.id)}
-                          className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-primary,#10B981)] hover:bg-[var(--cp-surface-3,#252525)] border border-[var(--cp-border,#333)]"
+                          className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary hover:bg-[var(--cp-surface-3,#252525)] border border-[var(--cp-border,#333)]"
                         >
                           <RefreshCw size={12} />
                           <span>Resend Link</span>

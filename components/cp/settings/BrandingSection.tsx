@@ -12,7 +12,7 @@ export function BrandingSection({ profile, setProfile }: Props) {
   return (
     <div className="space-y-6">
       <h3 className="text-sm font-bold text-white border-b border-[#222222] pb-3 flex items-center gap-2">
-        <Palette size={16} className="text-[#10B981]" />
+        <Palette size={16} className="text-cp-primary" />
         <span>Custom Branding Tokens</span>
       </h3>
 

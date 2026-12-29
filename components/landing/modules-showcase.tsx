@@ -46,14 +46,14 @@ const modules = [
   },
   {
     icon: Calendar,
-    accent: "#22C55E",
+    accent: "#38BDF8",
     name: "Meetings",
     description:
       "Link your calendar tools to let connections book time directly from your profile.",
   },
   {
     icon: CalendarCheck,
-    accent: "#10B981",
+    accent: "#38BDF8",
     name: "Appointments",
     description:
       "Manage bookings for consultants, coaches, therapists, and service professionals.",

@@ -54,8 +54,8 @@ export default function DashboardStats({
       label: "Modules",
       value: activeModules,
       sublabel: "active",
-      iconColor: "text-emerald-400",
-      iconBg: "bg-emerald-500/10",
+      iconColor: "text-cp-primary",
+      iconBg: "bg-cp-primary/10",
     },
   ];
 

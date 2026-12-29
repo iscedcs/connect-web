@@ -84,7 +84,7 @@ export function CpTopbar() {
           aria-label="Notifications"
         >
           <Bell size={18} />
-          <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+          <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-cp-primary" />
         </button>
 
         {/* Mail / Message Icon */}
@@ -99,7 +99,7 @@ export function CpTopbar() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
-              className="w-9 h-9 rounded-full overflow-hidden bg-[var(--cp-primary)] flex items-center justify-center cursor-pointer flex-shrink-0 ring-2 ring-transparent hover:ring-[var(--cp-primary)]/50 transition-all focus:outline-none"
+              className="w-9 h-9 rounded-full overflow-hidden bg-cp-primary flex items-center justify-center cursor-pointer flex-shrink-0 ring-2 ring-transparent hover:ring-cp-primary/50 transition-all focus:outline-none"
               aria-label="User menu"
             >
               {user?.displayPicture ? (
@@ -109,7 +109,7 @@ export function CpTopbar() {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-sm font-bold text-white">
+                <span className="text-sm font-bold text-cp-on-primary">
                   {userInitial}
                 </span>
               )}

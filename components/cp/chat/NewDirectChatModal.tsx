@@ -137,7 +137,7 @@ export function NewDirectChatModal({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search teammate by name, email, or role..."
-            className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#2A2A2A)] text-xs text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#2A2A2A)] text-xs text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
           />
         </div>
 
@@ -163,7 +163,7 @@ export function NewDirectChatModal({
                   className="w-full p-3 flex items-center justify-between gap-3 text-left hover:bg-[var(--cp-surface-2,#222)] transition-colors disabled:opacity-50"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-[var(--cp-primary,#10B981)]/15 text-[var(--cp-primary,#10B981)] flex items-center justify-center font-bold text-xs shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-cp-primary/15 text-cp-primary flex items-center justify-center font-bold text-xs shrink-0">
                       {member.name[0]?.toUpperCase() || 'T'}
                     </div>
                     <div className="min-w-0">
@@ -175,7 +175,7 @@ export function NewDirectChatModal({
                       </p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cp-primary,#10B981)]/15 text-[var(--cp-primary,#10B981)] text-[11px] font-semibold shrink-0">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cp-primary/15 text-cp-primary text-[11px] font-semibold shrink-0">
                     {busy ? (
                       <Loader2 size={12} className="animate-spin" />
                     ) : (

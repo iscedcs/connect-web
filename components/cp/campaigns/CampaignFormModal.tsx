@@ -228,7 +228,7 @@ export function CampaignFormModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Holiday VIP Promo"
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -239,7 +239,7 @@ export function CampaignFormModal({
             <select
               value={templateId}
               onChange={(e) => handlePickTemplate(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             >
               <option value="">-- Custom / Blank --</option>
               {templates.map((t) => (
@@ -262,7 +262,7 @@ export function CampaignFormModal({
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="Exclusive offer for {{firstName}}"
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -275,7 +275,7 @@ export function CampaignFormModal({
               value={fromName}
               onChange={(e) => setFromName(e.target.value)}
               placeholder="Studio One"
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -288,7 +288,7 @@ export function CampaignFormModal({
               value={replyTo}
               onChange={(e) => setReplyTo(e.target.value)}
               placeholder="hello@yourcompany.com"
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           </div>
         </div>
@@ -303,7 +303,7 @@ export function CampaignFormModal({
               <button
                 type="button"
                 onClick={() => setContentAiOpen(true)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#10B981]/15 hover:bg-[#10B981]/25 text-[#10B981] text-[11px] font-semibold mr-1"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-cp-primary/15 hover:bg-cp-primary/25 text-cp-primary text-[11px] font-semibold mr-1"
               >
                 <Sparkles size={12} /> Write with AI
               </button>
@@ -341,7 +341,7 @@ export function CampaignFormModal({
                 key={tag.token}
                 type="button"
                 onClick={() => insertToken(tag.token)}
-                className="px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-[10px] font-mono text-[#10B981]"
+                className="px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-[10px] font-mono text-cp-primary"
               >
                 {tag.token}
               </button>
@@ -363,7 +363,7 @@ export function CampaignFormModal({
               rows={7}
               value={htmlBody}
               onChange={(e) => setHtmlBody(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs font-mono text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs font-mono text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           )}
         </div>
@@ -377,14 +377,14 @@ export function CampaignFormModal({
             value={textBody}
             onChange={(e) => setTextBody(e.target.value)}
             placeholder="Plain text fallback..."
-            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] resize-none"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary resize-none"
           />
         </div>
 
         {/* Audience Segment Filter */}
         <div className="p-3.5 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--cp-text-1,#FFF)]">
-            <Filter size={13} className="text-[#10B981]" />
+            <Filter size={13} className="text-cp-primary" />
             Audience Filter
           </div>
 
@@ -398,7 +398,7 @@ export function CampaignFormModal({
                 onChange={(e) =>
                   setEntityType(e.target.value as 'ALL' | 'LEADS' | 'CLIENTS')
                 }
-                className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
               >
                 <option value="ALL">All Leads & Clients</option>
                 <option value="LEADS">Leads Only</option>
@@ -418,7 +418,7 @@ export function CampaignFormModal({
                       setPipelineId(e.target.value)
                       setStageId('')
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                   >
                     <option value="">Any pipeline</option>
                     {pipelines.map((p) => (
@@ -437,7 +437,7 @@ export function CampaignFormModal({
                     value={stageId}
                     disabled={!pipelineId || availableStages.length === 0}
                     onChange={(e) => setStageId(e.target.value)}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] disabled:opacity-40"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary disabled:opacity-40"
                   >
                     <option value="">Any stage</option>
                     {availableStages.map((s) => (
@@ -466,7 +466,7 @@ export function CampaignFormModal({
                       onClick={() => toggleTag(tag.id)}
                       className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors ${
                         active
-                          ? 'bg-[var(--cp-primary,#10B981)]/20 border-[var(--cp-primary,#10B981)] text-[#10B981]'
+                          ? 'bg-cp-primary/20 border-cp-primary text-cp-primary'
                           : 'bg-[var(--cp-surface,#141414)] border-[var(--cp-border,#222)] text-[var(--cp-text-3,#888)] hover:text-white'
                       }`}
                     >
@@ -490,7 +490,7 @@ export function CampaignFormModal({
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-50"
           >
             {saving
               ? 'Saving...'

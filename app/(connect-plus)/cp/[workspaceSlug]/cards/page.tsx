@@ -62,7 +62,7 @@ export default function CardsPage() {
                 <td className="px-4 py-3.5">{c.assignedStaff}</td>
                 <td className="px-4 py-3.5 font-bold text-[var(--cp-text-1,#FFF)]">{c.tapsCount} taps</td>
                 <td className="px-4 py-3.5">
-                  <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)]">
+                  <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-cp-primary/10 text-cp-primary">
                     {c.status}
                   </span>
                 </td>

@@ -104,7 +104,7 @@ export default function AppointmentsPage() {
           <Link
             href={`/public/${workspaceSlug}/book`}
             target="_blank"
-            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 transition-colors shadow-sm"
+            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 transition-colors shadow-sm"
           >
             <Plus size={16} />
             <span>Open Public Booking Page</span>
@@ -120,7 +120,7 @@ export default function AppointmentsPage() {
             onClick={() => setFilterTab(tab)}
             className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
               filterTab === tab
-                ? 'bg-[var(--cp-primary,#10B981)] text-white'
+                ? 'bg-cp-primary text-cp-on-primary'
                 : 'text-[var(--cp-text-2,#AAA)] hover:text-[var(--cp-text-1,#FFF)]'
             }`}
           >
@@ -158,13 +158,13 @@ export default function AppointmentsPage() {
                   key={i}
                   className={`py-2 rounded-lg relative font-semibold ${
                     dayNum === 23
-                      ? 'bg-[var(--cp-primary,#10B981)] text-white'
+                      ? 'bg-cp-primary text-cp-on-primary'
                       : 'text-[var(--cp-text-2,#AAA)] hover:bg-[var(--cp-surface-2,#1A1A1A)]'
                   }`}
                 >
                   <span>{dayNum}</span>
                   {hasAppt && (
-                    <div className="w-1.5 h-1.5 rounded-full bg-[var(--cp-primary,#10B981)] mx-auto mt-0.5" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-cp-primary mx-auto mt-0.5" />
                   )}
                 </div>
               )
@@ -187,10 +187,10 @@ export default function AppointmentsPage() {
               {appointments.map((appt) => (
                 <div
                   key={appt.id}
-                  className="p-5 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] hover:border-[var(--cp-primary,#10B981)]/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-5 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] hover:border-cp-primary/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-cp-primary/10 text-cp-primary flex items-center justify-center shrink-0">
                       {appt.type === 'REMOTE' ? <Video size={20} /> : <MapPin size={20} />}
                     </div>
 

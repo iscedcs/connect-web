@@ -114,7 +114,7 @@ export function ProvisionSubAccountModal({
             <Link
               href={`/cp/${result.workspace.slug}/dashboard`}
               onClick={() => onOpenChange(false)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold"
             >
               Open Workspace <ExternalLink size={12} />
             </Link>
@@ -196,7 +196,7 @@ export function ProvisionSubAccountModal({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
             >
               <Building2 size={13} />
               {submitting ? 'Provisioning...' : 'Create Sub-Account'}

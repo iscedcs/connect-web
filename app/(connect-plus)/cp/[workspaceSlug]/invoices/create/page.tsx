@@ -120,7 +120,7 @@ export default function CreateInvoicePage() {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="e.g. Acme Enterprise"
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
                 />
               </div>
 
@@ -134,7 +134,7 @@ export default function CreateInvoicePage() {
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder="billing@acme.com"
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
                 />
               </div>
             </div>
@@ -147,7 +147,7 @@ export default function CreateInvoicePage() {
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full sm:w-1/2 px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full sm:w-1/2 px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
               />
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function CreateInvoicePage() {
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-primary,#10B981)] hover:bg-[var(--cp-surface-3,#252525)] border border-[var(--cp-border,#333)] transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary hover:bg-[var(--cp-surface-3,#252525)] border border-[var(--cp-border,#333)] transition-colors"
               >
                 <Plus size={14} />
                 <span>Add Item</span>
@@ -180,7 +180,7 @@ export default function CreateInvoicePage() {
                       placeholder="Item description or service..."
                       value={item.description}
                       onChange={(e) => handleItemChange(idx, 'description', e.target.value)}
-                      className="w-full px-3 py-1.5 text-xs rounded-md bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                      className="w-full px-3 py-1.5 text-xs rounded-md bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
                     />
                   </div>
 
@@ -241,7 +241,7 @@ export default function CreateInvoicePage() {
                 type="button"
                 onClick={() => setVatToggle(!vatToggle)}
                 className={`w-10 h-6 rounded-full transition-colors p-1 ${
-                  vatToggle ? 'bg-[var(--cp-primary,#10B981)]' : 'bg-[var(--cp-surface-2,#222)]'
+                  vatToggle ? 'bg-cp-primary' : 'bg-[var(--cp-surface-2,#222)]'
                 }`}
               >
                 <div
@@ -268,7 +268,7 @@ export default function CreateInvoicePage() {
 
               <div className="flex justify-between pt-4 border-t border-[var(--cp-border,#222)] text-base font-extrabold text-[var(--cp-text-1,#FFF)]">
                 <span>Grand Total</span>
-                <span className="text-[var(--cp-primary,#10B981)]">${grandTotal.toFixed(2)}</span>
+                <span className="text-cp-primary">${grandTotal.toFixed(2)}</span>
               </div>
             </div>
 
@@ -278,7 +278,7 @@ export default function CreateInvoicePage() {
                 type="button"
                 onClick={() => handleSubmit(false)}
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[var(--cp-primary,#10B981)] text-white font-bold text-xs hover:bg-[var(--cp-primary,#10B981)]/90 transition-colors shadow-md disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-cp-primary text-cp-on-primary font-bold text-xs hover:bg-cp-primary/90 transition-colors shadow-md disabled:opacity-50"
               >
                 <Send size={16} />
                 <span>{submitting ? 'Creating Invoice...' : 'Save & Send Invoice'}</span>

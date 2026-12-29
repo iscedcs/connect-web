@@ -111,7 +111,7 @@ export function AiLogsPanel({ workspaceId }: Props) {
                       </span>
                     ) : null}
                   </td>
-                  <td className="px-4 py-3 font-mono text-[#10B981]">
+                  <td className="px-4 py-3 font-mono text-cp-primary">
                     {log.model}
                   </td>
                   <td className="px-4 py-3 font-mono text-[var(--cp-text-2,#AAA)]">

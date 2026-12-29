@@ -181,7 +181,7 @@ export function NewMessageModal({
                 onClick={() => setChannel(ch)}
                 className={`py-2 px-3 rounded-lg border text-xs font-semibold transition-colors ${
                   channel === ch
-                    ? 'bg-[var(--cp-primary,#10B981)]/15 border-[var(--cp-primary,#10B981)] text-[#10B981]'
+                    ? 'bg-cp-primary/15 border-cp-primary text-cp-primary'
                     : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#222)] text-[var(--cp-text-2,#999)]'
                 }`}
               >
@@ -215,7 +215,7 @@ export function NewMessageModal({
             <select
               value={channelAccountId}
               onChange={(e) => setChannelAccountId(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             >
               {activeAccounts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -262,7 +262,7 @@ export function NewMessageModal({
             <select
               value={selectedLeadId}
               onChange={(e) => handleSelectLead(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             >
               <option value="">-- Choose a lead --</option>
               {leads.map((l) => (
@@ -282,7 +282,7 @@ export function NewMessageModal({
             <select
               value={selectedClientId}
               onChange={(e) => handleSelectClient(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             >
               <option value="">-- Choose a client --</option>
               {clients.map((c) => (
@@ -304,7 +304,7 @@ export function NewMessageModal({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+2348012345678"
-            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
           />
         </div>
 
@@ -319,7 +319,7 @@ export function NewMessageModal({
                 value={templateName}
                 onChange={(e) => setTemplateName(e.target.value)}
                 placeholder="hello_world"
-                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
               />
             </div>
             <div>
@@ -331,7 +331,7 @@ export function NewMessageModal({
                 value={templateLanguage}
                 onChange={(e) => setTemplateLanguage(e.target.value)}
                 placeholder="en_US"
-                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
               />
             </div>
           </div>
@@ -352,7 +352,7 @@ export function NewMessageModal({
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Write your message..."
-            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] resize-none"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary resize-none"
           />
         </div>
 
@@ -367,7 +367,7 @@ export function NewMessageModal({
           <button
             type="submit"
             disabled={sending || activeAccounts.length === 0}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-50"
           >
             <Send size={13} />
             {sending ? 'Sending...' : 'Send Message'}

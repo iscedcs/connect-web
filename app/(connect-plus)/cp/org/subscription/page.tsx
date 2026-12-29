@@ -171,7 +171,7 @@ export default function OrgSubscriptionPage() {
       {/* Current Subscription Status Banner */}
       <div className="p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] mb-2">
+          <span className="inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md bg-cp-primary/10 text-cp-primary mb-2">
             Current Plan: {sub?.plan || 'STARTER'}
           </span>
           <h3 className="text-xl font-bold text-[var(--cp-text-1,#FFF)]">
@@ -182,7 +182,7 @@ export default function OrgSubscriptionPage() {
               : 'Starter / Free Plan'}
           </h3>
           <p className="text-xs text-[var(--cp-text-2,#888)] mt-1">
-            Status: <span className="text-[var(--cp-primary,#10B981)] font-semibold">{sub?.status || 'ACTIVE'}</span>
+            Status: <span className="text-cp-success font-semibold">{sub?.status || 'ACTIVE'}</span>
             {sub?.renewsAt && ` • Renews on ${new Date(sub.renewsAt).toLocaleDateString()}`}
           </p>
         </div>
@@ -201,7 +201,7 @@ export default function OrgSubscriptionPage() {
       {/* AI Employees Platform Plugin Toggle (§10.11) */}
       <div className="p-5 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-cp-primary/15 text-cp-primary flex items-center justify-center shrink-0">
             <Bot size={20} />
           </div>
           <div className="space-y-1">
@@ -234,7 +234,7 @@ export default function OrgSubscriptionPage() {
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold shrink-0 transition-colors disabled:opacity-50 ${
             sub?.aiPluginEnabled !== false
               ? 'bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30'
-              : 'bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white'
+              : 'bg-cp-primary hover:opacity-90 text-cp-on-primary'
           }`}
         >
           {togglingAi
@@ -259,12 +259,12 @@ export default function OrgSubscriptionPage() {
                 key={plan.id}
                 className={`relative flex flex-col justify-between p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border transition-all ${
                   plan.popular
-                    ? 'border-[var(--cp-primary,#10B981)] shadow-lg shadow-[var(--cp-primary,#10B981)]/5'
+                    ? 'border-cp-primary shadow-lg shadow-cp-primary/5'
                     : 'border-[var(--cp-border,#222)] hover:border-[var(--cp-border,#444)]'
                 }`}
               >
                 {plan.popular && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[var(--cp-primary,#10B981)] text-white shadow-sm flex items-center gap-1">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cp-primary text-cp-on-primary shadow-sm flex items-center gap-1">
                     <Sparkles size={12} /> Most Popular
                   </span>
                 )}
@@ -279,7 +279,7 @@ export default function OrgSubscriptionPage() {
                   <ul className="mt-6 space-y-3 text-xs text-[var(--cp-text-2,#AAA)] border-t border-[var(--cp-border,#222)] pt-6">
                     {plan.features.map((feat, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <Check size={14} className="text-[var(--cp-primary,#10B981)] shrink-0 mt-0.5" />
+                        <Check size={14} className="text-cp-success shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -299,7 +299,7 @@ export default function OrgSubscriptionPage() {
                       onClick={() => setSelectedPlan(plan.id)}
                       className={`w-full py-2.5 text-xs font-semibold rounded-xl transition-colors ${
                         plan.popular
-                          ? 'bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90'
+                          ? 'bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90'
                           : 'bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-1,#FFF)] hover:bg-[var(--cp-surface-3,#2A2A2A)] border border-[var(--cp-border,#333)]'
                       }`}
                     >
@@ -339,7 +339,7 @@ export default function OrgSubscriptionPage() {
             <button
               onClick={handleUpgrade}
               disabled={upgrading}
-              className="px-4 py-2 font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90"
+              className="px-4 py-2 font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90"
             >
               {upgrading ? 'Upgrading...' : 'Confirm Plan Switch'}
             </button>

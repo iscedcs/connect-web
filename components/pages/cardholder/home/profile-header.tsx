@@ -185,7 +185,7 @@ export default function ProfileHeader({
                     : "/settings/account"
                 }
                 title="Edit Profile"
-                className="block rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="block rounded-full focus:outline-none focus:ring-2 focus:ring-cp-primary"
               >
                 <Avatar className="w-10 h-10 overflow-hidden ring-2 ring-white/40 shadow-md hover:opacity-90 transition-opacity">
                   <AvatarImage
@@ -294,7 +294,7 @@ export default function ProfileHeader({
                   : "/settings/account"
               }
               title="Edit Profile"
-              className="block rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="block rounded-full focus:outline-none focus:ring-2 focus:ring-cp-primary"
             >
               <Avatar className="w-20 h-20 overflow-hidden ring-2 ring-black/80 hover:opacity-90 transition-opacity">
                 <AvatarImage

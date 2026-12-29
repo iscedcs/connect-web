@@ -80,7 +80,7 @@ export function ConversationAiToolbar({
     <div className="px-3 py-2 border-b border-[var(--cp-border,#222)] bg-[var(--cp-surface-2,#181818)]/70 space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Bot size={14} className="text-[#10B981]" />
+          <Bot size={14} className="text-cp-primary" />
           <span className="text-[11px] font-semibold text-[var(--cp-text-2,#AAA)]">
             AI Mode:
           </span>
@@ -90,7 +90,7 @@ export function ConversationAiToolbar({
             onChange={(e) =>
               handleModeChange(e.target.value as CpAiConversationMode)
             }
-            className="px-2 py-1 rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[11px] font-medium text-white focus:outline-none focus:border-[var(--cp-primary,#10B981)] disabled:opacity-50"
+            className="px-2 py-1 rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[11px] font-medium text-white focus:outline-none focus:border-cp-primary disabled:opacity-50"
           >
             {CONVERSATION_AI_MODES.map((m) => (
               <option key={m.value} value={m.value}>
@@ -112,7 +112,7 @@ export function ConversationAiToolbar({
             type="button"
             disabled={suggesting}
             onClick={handleSuggestReply}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cp-primary,#10B981)]/15 hover:bg-[var(--cp-primary,#10B981)]/25 border border-[var(--cp-primary,#10B981)]/30 text-[#10B981] text-[11px] font-semibold disabled:opacity-50"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cp-primary/15 hover:bg-cp-primary/25 border border-cp-primary/30 text-cp-primary text-[11px] font-semibold disabled:opacity-50"
           >
             <Sparkles size={12} />
             {suggesting ? 'Drafting...' : 'Suggest AI Reply'}
@@ -126,7 +126,7 @@ export function ConversationAiToolbar({
           value={instruction}
           onChange={(e) => setInstruction(e.target.value)}
           placeholder="Optional guidance (e.g. share Tuesday 10 AM availability)..."
-          className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[11px] text-white focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+          className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[11px] text-white focus:outline-none focus:border-cp-primary"
         />
       )}
     </div>

@@ -140,7 +140,7 @@ export default function CompanySettingsPage() {
       </div>
 
       {successMsg && (
-        <div className="p-4 rounded-xl bg-[#10B981]/20 border border-[#10B981]/40 text-[#10B981] text-xs font-bold flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-cp-primary/20 border border-cp-primary/40 text-cp-primary text-xs font-bold flex items-center gap-2">
           <Check size={16} />
           <span>{successMsg}</span>
         </div>

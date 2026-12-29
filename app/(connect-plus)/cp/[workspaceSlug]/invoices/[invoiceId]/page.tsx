@@ -151,7 +151,7 @@ export default function InvoiceDetailPage() {
               <button
                 onClick={handleMarkPaid}
                 disabled={processing}
-                className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 transition-colors shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 transition-colors shadow-sm"
               >
                 <CheckCircle2 size={14} />
                 <span>Mark as Paid</span>
@@ -191,7 +191,7 @@ export default function InvoiceDetailPage() {
             <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--cp-text-3,#555)]">
               Total Amount Due
             </span>
-            <div className="text-3xl font-extrabold text-[var(--cp-primary,#10B981)]">
+            <div className="text-3xl font-extrabold text-cp-primary">
               ${invoice.total.toFixed(2)}
             </div>
           </div>
@@ -204,16 +204,16 @@ export default function InvoiceDetailPage() {
           </h4>
           <div className="grid grid-cols-3 gap-2 text-center text-xs">
             <div className="p-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)]">
-              <span className="block text-[10px] font-bold text-[var(--cp-primary,#10B981)]">1. Created</span>
+              <span className="block text-[10px] font-bold text-cp-primary">1. Created</span>
               <span className="text-[10px] text-[var(--cp-text-3,#666)]">
                 {new Date(invoice.createdAt).toLocaleDateString()}
               </span>
             </div>
-            <div className={`p-3 rounded-xl border ${invoice.status !== 'DRAFT' ? 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#333)] text-[var(--cp-primary,#10B981)]' : 'bg-[var(--cp-surface,#141414)] border-[var(--cp-border,#222)] text-[var(--cp-text-3,#555)]'}`}>
+            <div className={`p-3 rounded-xl border ${invoice.status !== 'DRAFT' ? 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#333)] text-cp-primary' : 'bg-[var(--cp-surface,#141414)] border-[var(--cp-border,#222)] text-[var(--cp-text-3,#555)]'}`}>
               <span className="block text-[10px] font-bold">2. Sent</span>
               <span className="text-[10px] text-[var(--cp-text-3,#666)]">{invoice.status !== 'DRAFT' ? 'Sent to email' : 'Pending'}</span>
             </div>
-            <div className={`p-3 rounded-xl border ${invoice.status === 'PAID' ? 'bg-[var(--cp-primary,#10B981)]/10 border-[var(--cp-primary,#10B981)] text-[var(--cp-primary,#10B981)]' : 'bg-[var(--cp-surface,#141414)] border-[var(--cp-border,#222)] text-[var(--cp-text-3,#555)]'}`}>
+            <div className={`p-3 rounded-xl border ${invoice.status === 'PAID' ? 'bg-cp-success/10 border-cp-success text-cp-success' : 'bg-[var(--cp-surface,#141414)] border-[var(--cp-border,#222)] text-[var(--cp-text-3,#555)]'}`}>
               <span className="block text-[10px] font-bold">3. Paid</span>
               <span className="text-[10px] text-[var(--cp-text-3,#666)]">{invoice.status === 'PAID' ? 'Payment Completed' : 'Unpaid'}</span>
             </div>
@@ -289,7 +289,7 @@ export default function InvoiceDetailPage() {
             </div>
             <div className="flex justify-between pt-3 border-t border-[var(--cp-border,#222)] text-base font-extrabold text-[var(--cp-text-1,#FFF)]">
               <span>Total Amount</span>
-              <span className="text-[var(--cp-primary,#10B981)]">${invoice.total.toFixed(2)}</span>
+              <span className="text-cp-primary">${invoice.total.toFixed(2)}</span>
             </div>
           </div>
         </div>

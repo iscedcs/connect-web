@@ -242,7 +242,7 @@ export default function CompliancePage() {
           <button
             type="submit"
             disabled={!allFilled || saving || done}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-3 text-sm font-bold text-black transition-colors hover:bg-[#0EA271] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-cp-primary px-4 py-3 text-sm font-bold text-cp-on-primary transition-colors hover:bg-[#0EA271] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {saving && <Loader2 size={15} className="animate-spin" />}
             {saving ? 'Saving…' : 'Submit compliance details'}

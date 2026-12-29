@@ -155,7 +155,7 @@ export default function WorkflowsPage() {
               setBuilderWorkflow(null)
               setShowBuilder(true)
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 w-fit"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-cp-primary text-cp-on-primary hover:opacity-90 w-fit"
           >
             <Plus size={15} />
             <span>New Workflow</span>
@@ -176,7 +176,7 @@ export default function WorkflowsPage() {
               placeholder="Search workflows by name or description..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -204,7 +204,7 @@ export default function WorkflowsPage() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${
                 statusFilter === st
-                  ? 'bg-[var(--cp-primary,#10B981)] text-white'
+                  ? 'bg-cp-primary text-cp-on-primary'
                   : 'bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-2,#AAA)] hover:text-white'
               }`}
             >
@@ -223,7 +223,7 @@ export default function WorkflowsPage() {
         <div className="p-10 text-center space-y-3 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)]">
           <GitBranch
             size={28}
-            className="mx-auto text-[var(--cp-primary,#10B981)] opacity-80"
+            className="mx-auto text-cp-primary opacity-80"
           />
           <p className="text-sm font-bold text-white">No workflows found</p>
           <p className="text-xs text-[var(--cp-text-3,#777)] max-w-md mx-auto">
@@ -243,7 +243,7 @@ export default function WorkflowsPage() {
                     <h3 className="text-sm font-bold text-white truncate">
                       {wf.name}
                     </h3>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-[var(--cp-primary,#10B981)] mt-0.5">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-cp-primary mt-0.5">
                       <Zap size={11} />
                       {formatTriggerLabel(wf.triggerType)}
                     </span>
@@ -305,7 +305,7 @@ export default function WorkflowsPage() {
                         className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold rounded-lg ${
                           wf.status === 'ACTIVE'
                             ? 'bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
-                            : 'bg-[var(--cp-primary,#10B981)]/15 text-[var(--cp-primary,#10B981)] hover:bg-[var(--cp-primary,#10B981)]/25'
+                            : 'bg-cp-primary/15 text-cp-primary hover:bg-cp-primary/25'
                         }`}
                       >
                         {wf.status === 'ACTIVE' ? (

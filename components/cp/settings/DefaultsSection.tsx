@@ -13,7 +13,7 @@ export function DefaultsSection({ profile, setProfile }: Props) {
   return (
     <div className="space-y-6">
       <h3 className="text-sm font-bold text-white border-b border-[#222222] pb-3 flex items-center gap-2">
-        <Receipt size={16} className="text-[#10B981]" />
+        <Receipt size={16} className="text-cp-primary" />
         <span>Invoice & Bank Account Defaults</span>
       </h3>
 
@@ -132,7 +132,7 @@ export function DefaultsSection({ profile, setProfile }: Props) {
       </div>
 
       <h3 className="text-sm font-bold text-white border-b border-[#222222] pb-3 pt-4 flex items-center gap-2">
-        <Calendar size={16} className="text-[#10B981]" />
+        <Calendar size={16} className="text-cp-primary" />
         <span>Appointment & Booking Defaults</span>
       </h3>
 

@@ -336,7 +336,7 @@ export function SurveyBuilderModal({
                 onClick={() => setTab(item.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
                   tab === item.id
-                    ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+                    ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
                     : 'text-[var(--cp-text-2,#999)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
                 }`}
               >
@@ -460,7 +460,7 @@ export function SurveyBuilderModal({
                   type="checkbox"
                   checked={isMultiStep}
                   onChange={(e) => setIsMultiStep(e.target.checked)}
-                  className="rounded border-[var(--cp-border,#333)] text-[#10B981]"
+                  className="rounded border-[var(--cp-border,#333)] text-cp-primary"
                 />
                 Multi-step step-by-step wizard
               </label>
@@ -469,7 +469,7 @@ export function SurveyBuilderModal({
                   type="checkbox"
                   checked={isVisible}
                   onChange={(e) => setIsVisible(e.target.checked)}
-                  className="rounded border-[var(--cp-border,#333)] text-[#10B981]"
+                  className="rounded border-[var(--cp-border,#333)] text-cp-primary"
                 />
                 Publicly accessible link
               </label>
@@ -487,7 +487,7 @@ export function SurveyBuilderModal({
               <button
                 type="button"
                 onClick={addPage}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] text-xs font-semibold border border-[var(--cp-primary,#10B981)]/30"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-cp-primary/15 text-cp-primary text-xs font-semibold border border-cp-primary/30"
               >
                 <Plus size={13} /> Add Page
               </button>
@@ -612,7 +612,7 @@ export function SurveyBuilderModal({
                   <button
                     type="button"
                     onClick={() => addField(pg.id)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#10B981] hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-cp-primary hover:underline"
                   >
                     <Plus size={12} /> Add Question to {pg.title || pg.id}
                   </button>
@@ -633,7 +633,7 @@ export function SurveyBuilderModal({
               <button
                 type="button"
                 onClick={addLogicRule}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] text-xs font-semibold border border-[var(--cp-primary,#10B981)]/30"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-cp-primary/15 text-cp-primary text-xs font-semibold border border-cp-primary/30"
               >
                 <Plus size={13} /> Add Logic Rule
               </button>
@@ -825,7 +825,7 @@ export function SurveyBuilderModal({
                 <button
                   type="button"
                   onClick={addScoreRule}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] text-[11px] font-semibold"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cp-primary/15 text-cp-primary text-[11px] font-semibold"
                 >
                   <Plus size={12} /> Add Point Rule
                 </button>
@@ -904,7 +904,7 @@ export function SurveyBuilderModal({
                 <button
                   type="button"
                   onClick={addScoreBand}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] text-[11px] font-semibold"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cp-primary/15 text-cp-primary text-[11px] font-semibold"
                 >
                   <Plus size={12} /> Add Tier Band
                 </button>
@@ -1028,7 +1028,7 @@ export function SurveyBuilderModal({
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
           >
             {saving
               ? 'Saving...'

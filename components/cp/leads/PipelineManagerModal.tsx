@@ -283,7 +283,7 @@ export function PipelineManagerModal({
             <button
               type="button"
               onClick={() => setShowNewPipeline((v) => !v)}
-              className="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90"
+              className="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:opacity-90"
             >
               <Plus size={14} />
               <span>New Pipeline</span>
@@ -323,7 +323,7 @@ export function PipelineManagerModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white"
+                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary"
               >
                 Create
               </button>
@@ -362,7 +362,7 @@ export function PipelineManagerModal({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white"
+                      className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary"
                     >
                       Save Pipeline
                     </button>
@@ -374,7 +374,7 @@ export function PipelineManagerModal({
                     <p className="text-xs font-bold text-white">
                       {currentPipeline.name}{' '}
                       {currentPipeline.isDefault && (
-                        <span className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] bg-[var(--cp-primary,#10B981)]/15 text-[var(--cp-primary,#10B981)]">
+                        <span className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] bg-cp-primary/15 text-cp-primary">
                           Default
                         </span>
                       )}
@@ -510,7 +510,7 @@ export function PipelineManagerModal({
                           type="button"
                           onClick={() => handleSaveStage(stage.id)}
                           disabled={submitting}
-                          className="p-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/15 text-[var(--cp-primary,#10B981)]"
+                          className="p-1.5 rounded-lg bg-cp-primary/15 text-cp-primary"
                         >
                           <Check size={14} />
                         </button>
@@ -670,7 +670,7 @@ export function PipelineManagerModal({
                 <button
                   type="submit"
                   disabled={submitting || !newStageName.trim()}
-                  className="sm:col-span-2 px-3 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white disabled:opacity-50"
+                  className="sm:col-span-2 px-3 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary disabled:opacity-50"
                 >
                   Add
                 </button>

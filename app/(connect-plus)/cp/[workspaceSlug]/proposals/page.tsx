@@ -78,7 +78,7 @@ export default function ProposalsPage() {
               setEditingProposal(null)
               setShowForm(true)
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 w-fit"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-cp-primary text-cp-on-primary hover:opacity-90 w-fit"
           >
             <Plus size={15} />
             <span>Create Proposal</span>
@@ -99,7 +99,7 @@ export default function ProposalsPage() {
               placeholder="Search by title, number, or recipient..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white outline-none focus:border-cp-primary"
             />
           </div>
           <span className="text-xs text-[var(--cp-text-2,#AAA)]">
@@ -115,7 +115,7 @@ export default function ProposalsPage() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${
                 statusFilter === st
-                  ? 'bg-[var(--cp-primary,#10B981)] text-white'
+                  ? 'bg-cp-primary text-cp-on-primary'
                   : 'bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-2,#AAA)] hover:text-white'
               }`}
             >
@@ -135,7 +135,7 @@ export default function ProposalsPage() {
           <div className="p-10 text-center space-y-2">
             <FileSignature
               size={28}
-              className="mx-auto text-[var(--cp-primary,#10B981)] opacity-80"
+              className="mx-auto text-cp-primary opacity-80"
             />
             <p className="text-sm font-bold text-white">No proposals found</p>
             <p className="text-xs text-[var(--cp-text-3,#777)]">
@@ -176,7 +176,7 @@ export default function ProposalsPage() {
                         {prop.recipientEmail || 'No email'}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 font-bold text-[var(--cp-primary,#10B981)]">
+                    <td className="px-4 py-3.5 font-bold text-cp-primary">
                       {prop.currency}{' '}
                       {Number(prop.totalAmount).toLocaleString()}
                     </td>

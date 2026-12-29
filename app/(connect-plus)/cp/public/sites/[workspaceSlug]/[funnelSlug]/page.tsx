@@ -57,7 +57,7 @@ function PublicFunnelRendererInner() {
         <div className="text-center space-y-2">
           <LayoutTemplate
             size={32}
-            className="mx-auto text-[#10B981] animate-pulse"
+            className="mx-auto text-cp-primary animate-pulse"
           />
           <p className="text-xs text-neutral-400">Loading page...</p>
         </div>

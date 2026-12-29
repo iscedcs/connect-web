@@ -111,13 +111,13 @@ export default function OrgAuditLogsPage() {
               disabled={verifying}
               className="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-1,#FFF)] border border-[var(--cp-border,#333)] hover:bg-[var(--cp-surface-3,#2A2A2A)] transition-colors"
             >
-              <ShieldCheck size={16} className="text-[var(--cp-primary,#10B981)]" />
+              <ShieldCheck size={16} className="text-cp-primary" />
               <span>{verifying ? 'Verifying...' : 'Verify Cryptographic Integrity'}</span>
             </button>
 
             <button
               onClick={handleExport}
-              className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 transition-colors shadow-sm"
+              className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 transition-colors shadow-sm"
             >
               <Download size={16} />
               <span>Export CSV</span>
@@ -128,7 +128,7 @@ export default function OrgAuditLogsPage() {
 
       {/* Verification Status Banner */}
       {verified !== null && (
-        <div className="p-4 rounded-xl bg-[var(--cp-primary,#10B981)]/10 border border-[var(--cp-primary,#10B981)]/30 flex items-center gap-3 text-xs text-[var(--cp-primary,#10B981)]">
+        <div className="p-4 rounded-xl bg-cp-primary/10 border border-cp-primary/30 flex items-center gap-3 text-xs text-cp-primary">
           <CheckCircle2 size={18} />
           <span>
             Audit log cryptographic chain verified! All records match tamper-evident signatures.
@@ -145,7 +145,7 @@ export default function OrgAuditLogsPage() {
             placeholder="Search audit logs by action, actor, or resource..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-1,#FFF)] border border-[var(--cp-border,#333)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-1,#FFF)] border border-[var(--cp-border,#333)] outline-none focus:border-cp-primary"
           />
         </div>
         <button
@@ -197,7 +197,7 @@ export default function OrgAuditLogsPage() {
                       <span
                         className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
                           log.status === 'SUCCESS'
-                            ? 'bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)]'
+                            ? 'bg-cp-primary/10 text-cp-primary'
                             : 'bg-red-500/10 text-red-400'
                         }`}
                       >

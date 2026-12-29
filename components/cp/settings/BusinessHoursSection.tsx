@@ -22,7 +22,7 @@ export function BusinessHoursSection({ profile, setProfile }: Props) {
   return (
     <div className="space-y-6">
       <h3 className="text-sm font-bold text-white border-b border-[#222222] pb-3 flex items-center gap-2">
-        <Clock size={16} className="text-[#10B981]" />
+        <Clock size={16} className="text-cp-primary" />
         <span>Weekly Operating Schedule</span>
       </h3>
 
@@ -37,7 +37,7 @@ export function BusinessHoursSection({ profile, setProfile }: Props) {
                 type="checkbox"
                 checked={bh.isOpen}
                 onChange={(e) => updateHour(idx, 'isOpen', e.target.checked)}
-                className="accent-[#10B981] w-4 h-4 cursor-pointer"
+                className="accent-cp-primary w-4 h-4 cursor-pointer"
               />
               <span className={`font-bold ${bh.isOpen ? 'text-white' : 'text-neutral-500'}`}>
                 {dayNames[bh.day]}

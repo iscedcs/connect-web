@@ -44,7 +44,7 @@ export const METERING_CHANNEL_META: Record<
     label: 'WhatsApp Messages',
     unitLabel: 'messages',
     accentText: 'text-emerald-400',
-    barBg: 'bg-[#10B981]',
+    barBg: 'bg-cp-primary',
   },
   AI_TOKENS: {
     label: 'AI Assistant Tokens',

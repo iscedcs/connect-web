@@ -123,7 +123,7 @@ export default function SurveysPage() {
                 setEditingSurvey(null)
                 setBuilderOpen(true)
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-xs font-semibold text-cp-on-primary"
             >
               <Plus size={14} /> New Survey / Quiz
             </button>
@@ -166,7 +166,7 @@ export default function SurveysPage() {
               setPage(1)
             }}
             placeholder="Search surveys & quizzes..."
-            className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-white focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-white focus:outline-none focus:border-cp-primary"
           />
         </div>
       </div>
@@ -194,7 +194,7 @@ export default function SurveysPage() {
                   setEditingSurvey(null)
                   setBuilderOpen(true)
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold"
               >
                 <Plus size={14} /> Create First Survey
               </button>
@@ -267,7 +267,7 @@ export default function SurveysPage() {
                   <button
                     type="button"
                     onClick={() => setSubmissionsSurvey(sv)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/15 hover:bg-[var(--cp-primary,#10B981)]/25 border border-[var(--cp-primary,#10B981)]/30 text-[#10B981] text-xs font-semibold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cp-primary/15 hover:bg-cp-primary/25 border border-cp-primary/30 text-cp-primary text-xs font-semibold"
                   >
                     <Inbox size={12} /> Submissions
                   </button>

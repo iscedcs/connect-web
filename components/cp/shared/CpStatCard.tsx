@@ -30,7 +30,7 @@ export function CpStatCard({
 
   const valueColor =
     effectiveAccent === 'green'
-      ? 'text-[var(--cp-primary,#10B981)]'
+      ? 'text-cp-primary'
       : effectiveAccent === 'amber'
       ? 'text-amber-400'
       : effectiveAccent === 'purple'
@@ -53,7 +53,7 @@ export function CpStatCard({
           {displayLabel}
         </span>
         {Icon && (
-          <div className="p-2 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-primary,#10B981)]">
+          <div className="p-2 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary">
             {React.isValidElement(Icon) ? Icon : <Icon size={18} />}
           </div>
         )}
@@ -72,7 +72,7 @@ export function CpStatCard({
         <div
           className={cn(
             'flex items-center gap-1 text-xs font-semibold pt-1',
-            trend >= 0 ? 'text-[var(--cp-primary,#10B981)]' : 'text-red-400',
+            trend >= 0 ? 'text-cp-primary' : 'text-red-400',
           )}
         >
           {trend >= 0 ? <TrendingUp size={14} /> : <TrendingDown size={14} />}

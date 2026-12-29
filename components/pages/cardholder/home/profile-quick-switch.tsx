@@ -117,7 +117,7 @@ export default function ProfileQuickSwitch({
 						type='button'
 						aria-label='Quick switch profile'
 						title='Switch profile'
-						className='flex h-full w-full items-center justify-center rounded-full bg-neutral-900 border border-white/20 text-white/90 shadow-md transition-all hover:bg-neutral-800 hover:text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer'
+						className='flex h-full w-full items-center justify-center rounded-full bg-neutral-900 border border-white/20 text-white/90 shadow-md transition-all hover:bg-neutral-800 hover:text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-cp-primary cursor-pointer'
 					>
 						<ChevronDown className={iconSizeClasses} />
 					</button>
@@ -195,9 +195,9 @@ export default function ProfileQuickSwitch({
 
 										<div className='shrink-0 ml-2'>
 											{isSwitching ? (
-												<Loader2 className='h-4 w-4 animate-spin text-emerald-400' />
+												<Loader2 className='h-4 w-4 animate-spin text-cp-primary' />
 											) : isActive ? (
-												<span className='flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'>
+												<span className='flex h-5 w-5 items-center justify-center rounded-full bg-cp-primary/20 text-cp-primary border border-cp-primary/30'>
 													<Check className='h-3 w-3' />
 												</span>
 											) : null}
@@ -216,7 +216,7 @@ export default function ProfileQuickSwitch({
 							onClick={() => setIsOpen(false)}
 							className='flex items-center gap-2 px-2 py-1.5 text-xs text-white/80 hover:text-white hover:bg-white/5 rounded-lg transition-colors cursor-pointer'
 						>
-							<Plus className='h-3.5 w-3.5 text-emerald-400' />
+							<Plus className='h-3.5 w-3.5 text-cp-primary' />
 							<span>Create new profile</span>
 						</Link>
 

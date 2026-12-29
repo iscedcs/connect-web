@@ -131,7 +131,7 @@ export function LeadDetailModal({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CpStatusBadge status={lead.status} />
           {lead.dealValue && (
-            <span className="text-sm font-bold text-[var(--cp-primary,#10B981)]">
+            <span className="text-sm font-bold text-cp-primary">
               {lead.currency || 'NGN'} {Number(lead.dealValue).toLocaleString()}
             </span>
           )}
@@ -263,7 +263,7 @@ export function LeadDetailModal({
                 type="button"
                 disabled={busy}
                 onClick={handleValidate}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:opacity-90"
               >
                 <CheckCircle2 size={14} />
                 <span>Convert to Client</span>

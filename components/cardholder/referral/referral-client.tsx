@@ -333,7 +333,7 @@ export default function ReferralClient({
             size="sm"
             disabled={earnings.available <= 0}
             onClick={() => setIsCashOutOpen(true)}
-            className="w-full mt-2 h-9 bg-emerald-500 hover:bg-emerald-600 text-black font-semibold text-xs transition shadow-lg shadow-emerald-500/20">
+            className="w-full mt-2 h-9 bg-cp-primary hover:bg-cp-primary-hover text-cp-on-primary font-semibold text-xs transition shadow-lg shadow-cp-primary/20">
             <span>Cash Out</span>
             <ArrowUpRight className="size-3.5 ml-1" />
           </Button>
@@ -594,7 +594,7 @@ export default function ReferralClient({
             <Button
               onClick={handleConfirmCashOut}
               disabled={isCashingOut || earnings.available <= 0}
-              className="bg-emerald-500 hover:bg-emerald-600 text-black font-semibold">
+              className="bg-cp-primary hover:bg-cp-primary-hover text-cp-on-primary font-semibold">
               {isCashingOut ? (
                 <>
                   <Loader2 className="size-4 animate-spin mr-1.5" />

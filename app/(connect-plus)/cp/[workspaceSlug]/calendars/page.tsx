@@ -108,7 +108,7 @@ export default function CalendarsPage() {
               setEditingCalendar(null)
               setShowForm(true)
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 w-fit"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-cp-primary text-cp-on-primary hover:opacity-90 w-fit"
           >
             <Plus size={15} />
             <span>New Calendar</span>
@@ -123,7 +123,7 @@ export default function CalendarsPage() {
           onClick={() => setTab('calendars')}
           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
             tab === 'calendars'
-              ? 'bg-[var(--cp-primary,#10B981)] text-white'
+              ? 'bg-cp-primary text-cp-on-primary'
               : 'text-[var(--cp-text-2,#AAA)] hover:text-white'
           }`}
         >
@@ -135,7 +135,7 @@ export default function CalendarsPage() {
           onClick={() => setTab('availability')}
           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
             tab === 'availability'
-              ? 'bg-[var(--cp-primary,#10B981)] text-white'
+              ? 'bg-cp-primary text-cp-on-primary'
               : 'text-[var(--cp-text-2,#AAA)] hover:text-white'
           }`}
         >
@@ -147,7 +147,7 @@ export default function CalendarsPage() {
           onClick={() => setTab('sync')}
           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
             tab === 'sync'
-              ? 'bg-[var(--cp-primary,#10B981)] text-white'
+              ? 'bg-cp-primary text-cp-on-primary'
               : 'text-[var(--cp-text-2,#AAA)] hover:text-white'
           }`}
         >
@@ -166,7 +166,7 @@ export default function CalendarsPage() {
             <div className="p-10 text-center space-y-3 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)]">
               <CalendarClock
                 size={28}
-                className="mx-auto text-[var(--cp-primary,#10B981)] opacity-80"
+                className="mx-auto text-cp-primary opacity-80"
               />
               <p className="text-sm font-bold text-white">
                 No native booking calendars yet
@@ -181,7 +181,7 @@ export default function CalendarsPage() {
                     setEditingCalendar(null)
                     setShowForm(true)
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--cp-primary,#10B981)] text-white"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-cp-primary text-cp-on-primary"
                 >
                   <Plus size={14} />
                   <span>Create First Calendar</span>

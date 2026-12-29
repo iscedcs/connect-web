@@ -55,9 +55,9 @@ export default function InviteAcceptancePage() {
                 key={s}
                 className={`h-2 rounded-full transition-all ${
                   step === s
-                    ? 'w-8 bg-[var(--cp-primary,#10B981)]'
+                    ? 'w-8 bg-cp-primary'
                     : step > s
-                    ? 'w-2 bg-[var(--cp-primary,#10B981)]/50'
+                    ? 'w-2 bg-cp-primary/50'
                     : 'w-2 bg-[var(--cp-surface-2,#222)]'
                 }`}
               />
@@ -71,7 +71,7 @@ export default function InviteAcceptancePage() {
         {/* Step 1: Email Verification */}
         {step === 1 && (
           <div className="space-y-4 animate-in fade-in-50">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-cp-primary/10 text-cp-primary flex items-center justify-center">
               <Mail size={24} />
             </div>
             <div>
@@ -91,14 +91,14 @@ export default function InviteAcceptancePage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
               />
             </div>
 
             <button
               disabled={!email.trim()}
               onClick={() => setStep(2)}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-bold hover:bg-[var(--cp-primary,#10B981)]/90 disabled:opacity-40 transition-all"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-bold hover:bg-cp-primary/90 disabled:opacity-40 transition-all"
             >
               <span>Continue</span>
               <ArrowRight size={16} />
@@ -109,7 +109,7 @@ export default function InviteAcceptancePage() {
         {/* Step 2: Password Creation & Live Strength Validation */}
         {step === 2 && (
           <div className="space-y-4 animate-in fade-in-50">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-cp-primary/10 text-cp-primary flex items-center justify-center">
               <Lock size={24} />
             </div>
             <div>
@@ -126,22 +126,22 @@ export default function InviteAcceptancePage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password..."
-                className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
               />
             </div>
 
             {/* Live Password Rules */}
             <div className="space-y-1.5 p-3 rounded-xl bg-[var(--cp-surface-2,#181818)] text-[10px] text-[var(--cp-text-3,#777)]">
-              <div className={`flex items-center gap-2 ${hasMinLength ? 'text-[var(--cp-primary,#10B981)] font-semibold' : ''}`}>
+              <div className={`flex items-center gap-2 ${hasMinLength ? 'text-cp-primary font-semibold' : ''}`}>
                 <Check size={12} /> Minimum 8 characters
               </div>
-              <div className={`flex items-center gap-2 ${hasLower ? 'text-[var(--cp-primary,#10B981)] font-semibold' : ''}`}>
+              <div className={`flex items-center gap-2 ${hasLower ? 'text-cp-primary font-semibold' : ''}`}>
                 <Check size={12} /> At least one lowercase letter (a-z)
               </div>
-              <div className={`flex items-center gap-2 ${hasUpper ? 'text-[var(--cp-primary,#10B981)] font-semibold' : ''}`}>
+              <div className={`flex items-center gap-2 ${hasUpper ? 'text-cp-primary font-semibold' : ''}`}>
                 <Check size={12} /> At least one uppercase letter (A-Z)
               </div>
-              <div className={`flex items-center gap-2 ${hasNumber ? 'text-[var(--cp-primary,#10B981)] font-semibold' : ''}`}>
+              <div className={`flex items-center gap-2 ${hasNumber ? 'text-cp-primary font-semibold' : ''}`}>
                 <Check size={12} /> At least one number (0-9)
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function InviteAcceptancePage() {
             <button
               disabled={!isPasswordValid}
               onClick={() => setStep(3)}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-bold hover:bg-[var(--cp-primary,#10B981)]/90 disabled:opacity-40 transition-all"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-bold hover:bg-cp-primary/90 disabled:opacity-40 transition-all"
             >
               <span>Continue to Verification</span>
               <ArrowRight size={16} />
@@ -160,7 +160,7 @@ export default function InviteAcceptancePage() {
         {/* Step 3: OTP Verification */}
         {step === 3 && (
           <div className="space-y-4 animate-in fade-in-50">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-cp-primary/10 text-cp-primary flex items-center justify-center">
               <KeyRound size={24} />
             </div>
             <div>
@@ -177,14 +177,14 @@ export default function InviteAcceptancePage() {
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
                 placeholder="123456"
-                className="w-full px-4 py-3 text-center text-lg font-mono tracking-widest rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full px-4 py-3 text-center text-lg font-mono tracking-widest rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
               />
             </div>
 
             <button
               disabled={otp.length < 6}
               onClick={() => setStep(4)}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-bold hover:bg-[var(--cp-primary,#10B981)]/90 disabled:opacity-40 transition-all"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-bold hover:bg-cp-primary/90 disabled:opacity-40 transition-all"
             >
               <span>Verify & Continue</span>
               <ArrowRight size={16} />
@@ -195,7 +195,7 @@ export default function InviteAcceptancePage() {
         {/* Step 4: Profile Setup */}
         {step === 4 && (
           <div className="space-y-4 animate-in fade-in-50">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-cp-primary/10 text-cp-primary flex items-center justify-center">
               <User size={24} />
             </div>
             <div>
@@ -215,7 +215,7 @@ export default function InviteAcceptancePage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Sarah Jenkins"
-                className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
               />
             </div>
 
@@ -227,7 +227,7 @@ export default function InviteAcceptancePage() {
             <button
               disabled={!fullName.trim() || submitting}
               onClick={handleComplete}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-bold hover:bg-[var(--cp-primary,#10B981)]/90 disabled:opacity-40 transition-all shadow-lg"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-bold hover:bg-cp-primary/90 disabled:opacity-40 transition-all shadow-lg"
             >
               <span>{submitting ? 'Setting up...' : 'Complete Account Setup'}</span>
               <ShieldCheck size={16} />

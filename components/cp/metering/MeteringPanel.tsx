@@ -135,12 +135,12 @@ export function MeteringPanel({ workspaceId, canManage }: Props) {
       <div className="p-5 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Wallet size={18} className="text-[#10B981]" />
+            <Wallet size={18} className="text-cp-primary" />
             <h3 className="text-base font-bold text-[var(--cp-text-1,#FFF)]">
               Communication Quota & Prepaid Credits
             </h3>
             {summary?.plan && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cp-primary/15 text-cp-primary border border-cp-primary/30">
                 {summary.plan} PLAN
               </span>
             )}
@@ -157,7 +157,7 @@ export function MeteringPanel({ workspaceId, canManage }: Props) {
             <span className="text-[10px] uppercase tracking-wider text-[var(--cp-text-3,#777)] block">
               Prepaid Credit Balance
             </span>
-            <p className="text-lg font-bold text-[#10B981] font-mono">
+            <p className="text-lg font-bold text-cp-primary font-mono">
               {loadingSummary
                 ? '...'
                 : Number(summary?.creditBalance ?? 0).toFixed(4)}
@@ -180,7 +180,7 @@ export function MeteringPanel({ workspaceId, canManage }: Props) {
             <button
               type="button"
               onClick={() => setGrantOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold"
             >
               <Plus size={14} />
               Grant Credits
@@ -273,7 +273,7 @@ export function MeteringPanel({ workspaceId, canManage }: Props) {
         <div className="rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] overflow-hidden">
           <div className="p-4 border-b border-[var(--cp-border,#222)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Coins size={16} className="text-[#10B981]" />
+              <Coins size={16} className="text-cp-primary" />
               <h4 className="text-sm font-bold text-[var(--cp-text-1,#FFF)]">
                 Usage & Credit Ledger
               </h4>
@@ -422,7 +422,7 @@ export function MeteringPanel({ workspaceId, canManage }: Props) {
                 required
                 value={grantAmount}
                 onChange={(e) => setGrantAmount(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
               />
             </div>
 
@@ -435,7 +435,7 @@ export function MeteringPanel({ workspaceId, canManage }: Props) {
                 onChange={(e) =>
                   setGrantChannel(e.target.value as CpUsageChannel)
                 }
-                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
               >
                 <option value="SMS">SMS</option>
                 <option value="WHATSAPP">WHATSAPP</option>
@@ -454,7 +454,7 @@ export function MeteringPanel({ workspaceId, canManage }: Props) {
               value={grantDescription}
               onChange={(e) => setGrantDescription(e.target.value)}
               placeholder="Promotional credit grant"
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -467,7 +467,7 @@ export function MeteringPanel({ workspaceId, canManage }: Props) {
               value={grantRef}
               onChange={(e) => setGrantRef(e.target.value)}
               placeholder="ADMIN_TOPUP_001"
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -482,7 +482,7 @@ export function MeteringPanel({ workspaceId, canManage }: Props) {
             <button
               type="submit"
               disabled={granting}
-              className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-50"
             >
               {granting ? 'Granting...' : 'Grant Credits'}
             </button>

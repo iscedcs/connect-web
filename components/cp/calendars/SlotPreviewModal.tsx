@@ -107,7 +107,7 @@ export function SlotPreviewModal({
                     {day.slots.map((slot) => (
                       <span
                         key={slot.startsAt}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[var(--cp-primary,#10B981)]"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-cp-primary"
                       >
                         <Clock size={11} />
                         {new Date(slot.startsAt).toLocaleTimeString([], {
