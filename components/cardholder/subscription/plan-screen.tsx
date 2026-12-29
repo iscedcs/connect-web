@@ -1,5 +1,6 @@
 "use client";
 
+import PageTitle, { Screen } from "@/components/cardholder/page-title";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FiscusPinInput } from "@/components/fiscus-pin-input";
@@ -148,10 +149,10 @@ interface WalletApproval {
 }
 
 const STATUS_STYLES: Record<SubscriptionStatus, string> = {
-  TRIALING: "bg-sky-500/15 text-sky-400 border-sky-500/30",
-  ACTIVE: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+  TRIALING: "bg-cp-primary/15 text-cp-primary border-cp-primary/30",
+  ACTIVE: "bg-cp-success/15 text-cp-success border-cp-success/30",
   PAST_DUE: "bg-amber-500/15 text-amber-400 border-amber-500/30",
-  CANCELLED: "bg-white/10 text-white/60 border-white/15",
+  CANCELLED: "bg-white/10 text-[#B8B5AE] border-white/15",
   EXPIRED: "bg-red-500/15 text-red-400 border-red-500/30",
 };
 
@@ -217,7 +218,7 @@ function headlineFeatures(
   ];
 }
 
-export default function SubscriptionClient({
+export default function PlanScreen({
   subscription,
   plans,
   limits,
@@ -708,28 +709,33 @@ export default function SubscriptionClient({
     ["ACTIVE", "TRIALING"].includes(subscription.status);
 
   return (
-    <div className="max-w-md lg:max-w-4xl mx-auto p-4 space-y-6">
+    <Screen>
+      <PageTitle
+        eyebrow="Account"
+        title="Plan"
+        text="See what your plan includes, and upgrade or cancel."
+      />
       {/* ── Current plan ───────────────────────────────────────── */}
       <section>
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-white/40 mb-2 px-1">
+        <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9A9A]">
           Your plan
         </h2>
 
         {subscription ? (
-          <div className="rounded-xl border border-white/10 bg-white/3 p-4 space-y-3">
+          <div className="rounded-[20px] border border-white/10 bg-[#131313] p-4 space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   {subscription.plan.key === "PRO_PLUS" ? (
                     <Crown className="h-4 w-4 text-amber-400 shrink-0" />
                   ) : subscription.plan.key === "PRO_LITE" ? (
-                    <BellIcon className="h-4 w-4 text-sky-400 shrink-0" />
+                    <BellIcon className="h-4 w-4 text-cp-primary shrink-0" />
                   ) : null}
                   <p className="text-base font-semibold truncate">
                     {subscription.plan.name}
                   </p>
                 </div>
-                <p className="text-xs text-white/40 mt-0.5">
+                <p className="text-xs text-[#9A9A9A] mt-0.5">
                   {subscription.plan.priceMonthly === 0
                     ? "No charge"
                     : `${formatPrice(subscription.plan.priceMonthly)} / month`}
@@ -745,21 +751,21 @@ export default function SubscriptionClient({
             </div>
 
             {subscription.isInTrial && subscription.daysRemaining !== null && (
-              <div className="rounded-lg bg-sky-500/10 border border-sky-500/20 px-3 py-2">
-                <p className="text-xs text-sky-300">
+              <div className="rounded-lg bg-cp-primary/10 border border-cp-primary/20 px-3 py-2">
+                <p className="text-xs text-cp-primary">
                   {subscription.daysRemaining === 0
                     ? "Your trial ends today."
                     : `${subscription.daysRemaining} day${
                         subscription.daysRemaining === 1 ? "" : "s"
                       } left in your trial.`}
                   {formatDate(subscription.trialEndDate) && (
-                    <span className="text-sky-300/60">
+                    <span className="text-cp-primary/70">
                       {" "}
                       Ends {formatDate(subscription.trialEndDate)}.
                     </span>
                   )}
                 </p>
-                <p className="text-[11px] text-sky-300/60 mt-1">
+                <p className="text-[11px] text-cp-primary/70 mt-1">
                   {subscription.autoRenew && subscription.nextChargeKobo
                     ? `Then ${formatPrice(subscription.nextChargeKobo)} a month, charged to ${instrumentLabel(
                         subscription,
@@ -772,7 +778,7 @@ export default function SubscriptionClient({
             {/* "Renews" only when it renews itself, i.e. a card or wallet
                 permission is on file; otherwise say when it runs out. */}
             {!subscription.isInTrial && isPaidPlan && access && endsAt && (
-              <p className="text-xs text-white/40">
+              <p className="text-xs text-[#9A9A9A]">
                 {subscription.status === "CANCELLED"
                   ? `Cancelled. Your features stay on until ${formatDate(endsAt)}.`
                   : subscription.status === "PAST_DUE"
@@ -806,7 +812,7 @@ export default function SubscriptionClient({
             {canCancel &&
               (confirmCancel ? (
                 <div className="rounded-lg border border-red-500/20 bg-red-500/7 p-3 space-y-2.5">
-                  <p className="text-xs text-white/70">
+                  <p className="text-xs text-[#C9C6BF]">
                     Cancel your subscription? Nothing more will be charged
                     {subscription.autoRenew
                       ? `, and ${
@@ -837,7 +843,7 @@ export default function SubscriptionClient({
               ) : (
                 <button
                   onClick={() => setConfirmCancel(true)}
-                  className="text-xs text-white/40 hover:text-red-400 transition underline underline-offset-2">
+                  className="text-xs text-[#9A9A9A] hover:text-red-400 transition underline underline-offset-2">
                   Cancel subscription
                 </button>
               ))}
@@ -845,7 +851,7 @@ export default function SubscriptionClient({
         ) : (
           <div className="rounded-xl border border-red-500/20 bg-red-500/6 p-4">
             <p className="text-sm font-medium">We couldn&apos;t load your plan</p>
-            <p className="text-xs text-white/40 mt-1">
+            <p className="text-xs text-[#9A9A9A] mt-1">
               Refresh the page to try again. Plan changes are unavailable until
               your plan loads.
             </p>
@@ -859,10 +865,10 @@ export default function SubscriptionClient({
           role="status"
           className={`flex items-start gap-2 rounded-xl border px-3.5 py-3 ${
             notice.kind === "ok"
-              ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+              ? "border-cp-success/25 bg-cp-success/10 text-cp-success"
               : notice.kind === "err"
                 ? "border-red-500/25 bg-red-500/10 text-red-300"
-                : "border-white/10 bg-white/4 text-white/70"
+                : "border-white/10 bg-white/4 text-[#C9C6BF]"
           }`}>
           {notice.kind === "ok" ? (
             <Check className="h-4 w-4 mt-0.5 shrink-0" />
@@ -877,13 +883,13 @@ export default function SubscriptionClient({
 
       {/* ── Plans ──────────────────────────────────────────────── */}
       <section>
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-white/40 mb-2 px-1">
+        <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9A9A]">
           Plans
         </h2>
 
         {plans.length === 0 ? (
-          <div className="rounded-xl border border-white/10 bg-white/3 p-4">
-            <p className="text-sm text-white/60">
+          <div className="rounded-[20px] border border-white/10 bg-[#131313] p-4">
+            <p className="text-sm text-[#B8B5AE]">
               Plans are unavailable right now. Please try again shortly.
             </p>
           </div>
@@ -902,10 +908,10 @@ export default function SubscriptionClient({
               return (
                 <div
                   key={plan.id}
-                  className={`rounded-xl border p-4 flex flex-col gap-3 transition ${
+                  className={`rounded-[20px] border p-5 flex flex-col gap-3 transition ${
                     isCurrent
                       ? "border-cp-primary/40 bg-cp-primary/6"
-                      : "border-white/10 bg-white/3 hover:border-white/20"
+                      : "border-white/10 bg-[#131313] hover:border-white/20"
                   }`}>
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -921,7 +927,7 @@ export default function SubscriptionClient({
                         {formatPrice(plan.priceMonthly)}
                       </span>
                       {plan.priceMonthly > 0 && (
-                        <span className="text-xs text-white/40"> /month</span>
+                        <span className="text-xs text-[#9A9A9A]"> /month</span>
                       )}
                     </p>
                   </div>
@@ -931,10 +937,10 @@ export default function SubscriptionClient({
                       <li
                         key={f.label}
                         className={`flex items-start gap-2 text-xs ${
-                          f.on ? "text-white/70" : "text-white/25"
+                          f.on ? "text-[#C9C6BF]" : "text-white/25"
                         }`}>
                         {f.on ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-400/80 mt-0.5 shrink-0" />
+                          <Check className="h-3.5 w-3.5 text-cp-success mt-0.5 shrink-0" />
                         ) : (
                           <Minus className="h-3.5 w-3.5 text-white/20 mt-0.5 shrink-0" />
                         )}
@@ -945,7 +951,7 @@ export default function SubscriptionClient({
 
                   {approval?.planKey === plan.key ? (
                     <div className="space-y-2.5 rounded-lg border border-white/10 bg-white/4 p-3">
-                      <p className="text-xs leading-relaxed text-white/70">
+                      <p className="text-xs leading-relaxed text-[#C9C6BF]">
                         Confirm your Fiscus PIN to pay{" "}
                         {formatPrice(approval.amountKobo)} from your wallet.
                       </p>
@@ -969,7 +975,7 @@ export default function SubscriptionClient({
                         <button
                           onClick={() => void confirmWalletPayment()}
                           disabled={busyPlan !== null || pin.length !== 4}
-                          className="flex-1 rounded-lg bg-white px-3 py-2.5 text-xs font-semibold text-black transition hover:bg-white/90 disabled:opacity-50 flex items-center justify-center gap-1.5">
+                          className="flex-1 rounded-full bg-cp-primary px-4 py-2.5 text-sm font-semibold text-cp-on-primary transition hover:bg-cp-primary-hover disabled:opacity-50 flex items-center justify-center gap-1.5">
                           {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                           {busy ? "Paying…" : "Confirm payment"}
                         </button>
@@ -1019,7 +1025,7 @@ export default function SubscriptionClient({
                                   )}
                                   {m === "CARD" ? "Card" : "Wallet"}
                                 </span>
-                                <span className="block text-[10px] text-white/40 mt-0.5">
+                                <span className="block text-[10px] text-[#9A9A9A] mt-0.5">
                                   {m === "CARD"
                                     ? "Paystack"
                                     : `Balance ${formatNaira(wallet.balanceKobo)}`}
@@ -1030,12 +1036,12 @@ export default function SubscriptionClient({
                         </div>
                       )}
                       {wallet && walletBlocker(quote.amountKobo) && (
-                        <p className="text-[11px] text-white/40">
+                        <p className="text-[11px] text-[#9A9A9A]">
                           {walletBlocker(quote.amountKobo)}
                         </p>
                       )}
                       {quote.kind !== "trial" && (
-                        <label className="flex items-start gap-2 text-xs text-white/70 cursor-pointer">
+                        <label className="flex items-start gap-2 text-xs text-[#C9C6BF] cursor-pointer">
                           <input
                             type="checkbox"
                             checked={autoRenew}
@@ -1049,14 +1055,14 @@ export default function SubscriptionClient({
                           </span>
                         </label>
                       )}
-                      <p className="text-xs leading-relaxed text-white/70">
+                      <p className="text-xs leading-relaxed text-[#C9C6BF]">
                         {quoteSummary(quote, plan.name)}
                       </p>
                       <div className="flex gap-2">
                         <button
                           onClick={() => startCheckout(plan.key)}
                           disabled={busyPlan !== null || pending || confirming}
-                          className="flex-1 rounded-lg bg-white px-3 py-2.5 text-xs font-semibold text-black transition hover:bg-white/90 disabled:opacity-50 flex items-center justify-center gap-1.5">
+                          className="flex-1 rounded-full bg-cp-primary px-4 py-2.5 text-sm font-semibold text-cp-on-primary transition hover:bg-cp-primary-hover disabled:opacity-50 flex items-center justify-center gap-1.5">
                           {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                           {busy
                             ? "Working…"
@@ -1081,7 +1087,7 @@ export default function SubscriptionClient({
                         disabled={!enabled}
                         className={`w-full rounded-lg px-3 py-2.5 text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
                           action.enabled
-                            ? "bg-white text-black hover:bg-white/90 disabled:opacity-50"
+                            ? "bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover disabled:opacity-50"
                             : "bg-white/5 text-white/30 cursor-default"
                         }`}>
                         {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
@@ -1117,6 +1123,6 @@ export default function SubscriptionClient({
           .
         </p>
       )}
-    </div>
+    </Screen>
   );
 }

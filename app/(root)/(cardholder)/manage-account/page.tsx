@@ -1,28 +1,17 @@
 import { getAuthInfo } from '@/actions/auth';
 import { generateMetadata } from '@/lib/metadata';
 import { redirect } from 'next/navigation';
-import SubpageHeader from '@/components/shared/subpage-header';
-import ManageAccountClient from '@/components/pages/cardholder/manage-account/manage-account-client';
+import DeleteAccount from '@/components/cardholder/account/delete-account';
 
 export const metadata = generateMetadata({
-	title: 'Manage Account',
-	description:
-		'Manage your LYNCON account. Delete your account and all associated data.',
+	title: 'Delete account',
+	description: 'Close your LYNCON account and remove everything on it.',
 	keywords: ['account', 'delete', 'manage', 'data'],
 });
 
 export default async function ManageAccountPage() {
 	const authInfo = await getAuthInfo();
-	const isAuthed = !('error' in authInfo) && !authInfo.isExpired;
-	if (!isAuthed) redirect('/');
+	if ('error' in authInfo || authInfo.isExpired) redirect('/');
 
-	return (
-		<main className='min-h-screen bg-black text-white'>
-			<SubpageHeader
-				title='Manage Account'
-				backHref='/settings'
-			/>
-			<ManageAccountClient />
-		</main>
-	);
+	return <DeleteAccount />;
 }

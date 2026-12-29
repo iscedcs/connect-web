@@ -60,12 +60,12 @@ export function Approvals({ initial, cards, apps }: Props) {
 			{decided.map(({ item, approved }) => (
 				<p
 					key={item.id}
-					className='flex items-start gap-2 rounded-xl border border-white/5 bg-white/3 p-4 text-sm'
+					className='flex items-start gap-2 rounded-[20px] border border-white/10 bg-[#131313] p-4 text-sm'
 				>
 					{approved ? (
-						<Check className='mt-0.5 h-4 w-4 shrink-0 text-emerald-400' />
+						<Check className='mt-0.5 h-4 w-4 shrink-0 text-cp-success' />
 					) : (
-						<X className='mt-0.5 h-4 w-4 shrink-0 text-white/50' />
+						<X className='mt-0.5 h-4 w-4 shrink-0 text-[#9A9A9A]' />
 					)}
 					<span>
 						{approved
@@ -106,7 +106,7 @@ function ApprovalCard({
 					{app} wants to {item.action.charAt(0).toLowerCase() + item.action.slice(1)}
 					{card ? ` on “${card}”` : ''}
 				</p>
-				<p className='mt-1 text-xs text-white/50'>
+				<p className='mt-1 text-xs text-[#9A9A9A]'>
 					Answer before {clock(item.expiresAt)}. If you didn’t ask for this, refuse it.
 				</p>
 			</div>

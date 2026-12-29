@@ -41,8 +41,10 @@ import {
 import { toast } from 'sonner';
 import { formatDistanceToNow } from 'date-fns';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import PageTitle, { GHOST, PANEL, Screen } from '@/components/cardholder/page-title';
 
-export default function NotificationsClient({
+export default function NotificationsScreen({
 	accessToken,
 }: {
 	accessToken: string;
@@ -144,7 +146,7 @@ export default function NotificationsClient({
 			setNotifications(data.notifications);
 			setTotalPages(data.pagination.pages);
 		} catch {
-			toast.error('Failed to load notifications');
+			toast.error('We couldn’t load your notifications. Try again.');
 		} finally {
 			setLoading(false);
 		}
@@ -185,7 +187,7 @@ export default function NotificationsClient({
 				:	prev,
 			);
 		} catch {
-			toast.error('Failed to mark as read');
+			toast.error('We couldn’t mark that as read.');
 		}
 	}
 
@@ -200,7 +202,7 @@ export default function NotificationsClient({
 			);
 			toast.success('All marked as read');
 		} catch {
-			toast.error('Failed to mark all as read');
+			toast.error('We couldn’t mark them all as read.');
 		}
 	}
 
@@ -208,10 +210,10 @@ export default function NotificationsClient({
 		try {
 			await deleteNotification({ accessToken, id });
 			setNotifications((prev) => prev.filter((n) => n.id !== id));
-			toast.success('Notification removed');
+			toast.success('Removed');
 			loadStats();
 		} catch {
-			toast.error('Failed to delete notification');
+			toast.error('We couldn’t remove that.');
 		}
 	}
 
@@ -231,187 +233,143 @@ export default function NotificationsClient({
 	const tabs: { key: NotificationCategory; label: string }[] = [
 		{ key: 'all', label: 'All' },
 		{ key: 'unread', label: 'Unread' },
-		{ key: 'booking', label: 'Bookings' },
-		{ key: 'thread', label: 'Threads' },
-		{ key: 'payment', label: 'Payments' },
 		{ key: 'card', label: 'Card' },
 		{ key: 'contact', label: 'Contacts' },
+		{ key: 'booking', label: 'Bookings' },
+		{ key: 'thread', label: 'Messages' },
+		{ key: 'payment', label: 'Payments' },
 		{ key: 'wallet', label: 'Wallet' },
 		{ key: 'artisan', label: 'Artisan' },
 	];
 
 	const displayUnread = unreadCount ?? stats?.unreadNotifications ?? 0;
+	const groups = groupByDay(notifications);
 
 	return (
-		<div className='space-y-4'>
-			{/* Stats */}
-			{stats && (
-				<div className='grid grid-cols-2 gap-3'>
-					<StatCard
-						label='Total'
-						value={stats.totalNotifications}
-					/>
-					<StatCard
-						label='Unread'
-						value={displayUnread}
-						highlight
-					/>
-					<StatCard
-						label='Today'
-						value={stats.todayNotifications}
-					/>
-					<StatCard
-						label='This Week'
-						value={stats.thisWeekNotifications}
-					/>
-				</div>
-			)}
+		<Screen narrow>
+			<PageTitle
+				eyebrow='People'
+				title='Notifications'
+				text='Taps, shared contacts, bookings and payments.'
+				actions={
+					<>
+						{displayUnread > 0 && (
+							<button onClick={handleReadAll} className={GHOST}>
+								<CheckCheck className='h-4 w-4' />
+								Mark all as read
+							</button>
+						)}
+						<Link href='/settings' className={GHOST}>
+							Settings
+						</Link>
+					</>
+				}
+			/>
 
-			{/* Tabs + Mark All Read */}
-			<div className='flex items-center justify-between gap-2'>
-				<div className='flex gap-2 overflow-x-auto no-scrollbar pb-1'>
-					{tabs.map((t) => (
-						<button
-							key={t.key}
-							onClick={() => changeTab(t.key)}
-							className={`px-3 py-1.5 text-sm rounded-full shrink-0 transition-colors ${
-								tab === t.key ?
-									'bg-white text-black font-medium'
-								:	'bg-white/10 text-white/60 hover:bg-white/20'
-							}`}
-						>
-							{t.label}
-							{t.key === 'unread' && displayUnread > 0 ?
-								` (${displayUnread})`
-							:	''}
-						</button>
-					))}
-				</div>
-
-				{displayUnread > 0 && (
+			<nav aria-label='Notification type' className='-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:px-0'>
+				{tabs.map((t) => (
 					<button
-						onClick={handleReadAll}
-						className='text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1 shrink-0'
-						title='Mark all as read'
+						key={t.key}
+						onClick={() => changeTab(t.key)}
+						aria-pressed={tab === t.key}
+						className='flex min-h-10 shrink-0 items-center rounded-full border border-white/12 px-4 text-sm font-medium text-[#C9C6BF] hover:bg-white/5 aria-pressed:border-transparent aria-pressed:bg-cp-primary/15 aria-pressed:text-cp-primary'
 					>
-						<CheckCheck className='h-3.5 w-3.5' />
-						<span className='hidden sm:inline'>Read all</span>
+						{t.label}
+						{t.key === 'unread' && displayUnread > 0 ? ` (${displayUnread})` : ''}
 					</button>
-				)}
-			</div>
+				))}
+			</nav>
 
-			{/* List */}
-			{loading ?
-				<div className='space-y-3'>
+			{loading ? (
+				<div className='flex flex-col gap-3'>
 					{[...Array(4)].map((_, i) => (
-						<div
-							key={i}
-							className='h-20 rounded-xl bg-white/5 animate-pulse'
-						/>
+						<div key={i} className='h-20 animate-pulse rounded-[20px] bg-white/5' />
 					))}
 				</div>
-			: notifications.length === 0 ?
-				<div className='text-center py-12 text-white/40'>
-					<Bell className='h-10 w-10 mx-auto mb-3 opacity-30' />
-					<p>No notifications yet</p>
+			) : notifications.length === 0 ? (
+				<div className={`${PANEL} flex flex-col items-center gap-3 px-6 py-14 text-center`}>
+					<Bell className='h-8 w-8 text-white/25' />
+					<p className='text-base font-medium'>Nothing here yet</p>
+					<p className='max-w-[360px] text-sm text-[#9A9A9A]'>
+						When someone taps your card, shares their contact or books you, you’ll see it here.
+					</p>
 				</div>
-			:	<div className='space-y-2'>
-					{notifications.map((n) => (
-						<div
-							key={n.id}
-							onClick={() => handleNotificationClick(n)}
-							className={`relative rounded-xl border p-4 transition-colors cursor-pointer hover:bg-white/[0.08] ${
-								n.isRead ?
-									'bg-white/[0.02] border-white/5'
-								:	'bg-white/[0.06] border-white/10'
-							}`}
-						>
-							{/* Unread dot */}
-							{!n.isRead && (
-								<span className='absolute top-4 right-4 h-2 w-2 rounded-full bg-blue-400' />
-							)}
-
-							<div className='flex items-start gap-3'>
-								<div className='mt-0.5 shrink-0'>
-									<NotificationIcon type={n.type} />
-								</div>
-
-								<div className='flex-1 min-w-0'>
-									<div className='flex items-center gap-2'>
-										<p className='text-sm font-medium text-white leading-tight'>
-											{n.title}
-										</p>
-										<span className='text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-white/40 shrink-0'>
-											{labelForType(n.type)}
+			) : (
+				groups.map((group) => (
+					<section key={group.label} className='flex flex-col gap-3'>
+						<h2 className='font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9A9A]'>{group.label}</h2>
+						<ul className={`${PANEL} divide-y divide-white/8 overflow-hidden`}>
+							{group.items.map((n) => (
+								<li key={n.id} className={`group relative flex items-start gap-4 px-5 py-4 ${n.isRead ? '' : 'bg-white/[0.03]'}`}>
+									<span className='mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/8'>
+										<NotificationIcon type={n.type} />
+									</span>
+									<button onClick={() => handleNotificationClick(n)} className='min-w-0 flex-1 text-left'>
+										<span className='flex items-center gap-2'>
+											{!n.isRead && <span className='h-2 w-2 shrink-0 rounded-full bg-cp-primary' aria-label='Unread' />}
+											<span className='text-[15px] font-medium leading-snug'>{n.title}</span>
 										</span>
-									</div>
-									<p className='text-sm text-white/60 mt-0.5 line-clamp-2'>
-										{n.message}
-									</p>
-									<p className='text-xs text-white/30 mt-1.5'>
-										{formatDistanceToNow(
-											new Date(n.createdAt),
-											{ addSuffix: true },
-										)}
-									</p>
-								</div>
-							</div>
-
-							{/* Actions */}
-							<div className='flex items-center gap-3 mt-2 pt-2 border-t border-white/5'>
-								{!n.isRead && (
-									<button
-										onClick={(e) => {
-											e.stopPropagation();
-											handleRead(n.id);
-										}}
-										className='text-xs text-blue-400 hover:text-blue-300'
-									>
-										Mark read
+										{n.message && <span className='mt-0.5 block text-sm text-[#B8B5AE] line-clamp-2'>{n.message}</span>}
+										<span className='mt-1 block text-xs text-[#9A9A9A]'>
+											{labelForType(n.type)} · {formatDistanceToNow(new Date(n.createdAt), { addSuffix: true })}
+										</span>
 									</button>
-								)}
-								<button
-									onClick={(e) => {
-										e.stopPropagation();
-										handleDelete(n.id);
-									}}
-									className='text-xs text-red-400/60 hover:text-red-400 flex items-center gap-1 ml-auto'
-								>
-									<Trash2 className='h-3 w-3' />
-									Remove
-								</button>
-							</div>
-						</div>
-					))}
-				</div>
-			}
+									<span className='flex shrink-0 gap-1'>
+										{!n.isRead && (
+											<button
+												onClick={() => handleRead(n.id)}
+												aria-label='Mark as read'
+												className='flex h-9 w-9 items-center justify-center rounded-full text-[#9A9A9A] hover:bg-white/8 hover:text-white'
+											>
+												<CheckCheck className='h-4 w-4' />
+											</button>
+										)}
+										<button
+											onClick={() => handleDelete(n.id)}
+											aria-label='Remove'
+											className='flex h-9 w-9 items-center justify-center rounded-full text-[#9A9A9A] hover:bg-red-500/10 hover:text-red-300'
+										>
+											<Trash2 className='h-4 w-4' />
+										</button>
+									</span>
+								</li>
+							))}
+						</ul>
+					</section>
+				))
+			)}
 
-			{/* Pagination */}
 			{totalPages > 1 && (
-				<div className='flex items-center justify-center gap-3 pt-2'>
-					<button
-						onClick={() => setPage((p) => Math.max(1, p - 1))}
-						disabled={page <= 1}
-						className='px-3 py-1 text-sm bg-white/10 rounded disabled:opacity-30 text-white'
-					>
-						Prev
+				<div className='flex items-center justify-center gap-3'>
+					<button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1} className={GHOST}>
+						Newer
 					</button>
-					<span className='text-sm text-white/40'>
-						{page} / {totalPages}
+					<span className='text-sm text-[#9A9A9A]'>
+						Page {page} of {totalPages}
 					</span>
-					<button
-						onClick={() =>
-							setPage((p) => Math.min(totalPages, p + 1))
-						}
-						disabled={page >= totalPages}
-						className='px-3 py-1 text-sm bg-white/10 rounded disabled:opacity-30 text-white'
-					>
-						Next
+					<button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages} className={GHOST}>
+						Older
 					</button>
 				</div>
 			)}
-		</div>
+		</Screen>
 	);
+}
+
+/** Splits a newest-first list into Today, Yesterday and Earlier, in Lagos time. */
+function groupByDay(list: Notification[]) {
+	const key = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Africa/Lagos' });
+	const today = key(new Date());
+	const yesterday = key(new Date(Date.now() - 86_400_000));
+	const out: { label: string; items: Notification[] }[] = [];
+	for (const n of list) {
+		const k = key(new Date(n.createdAt));
+		const label = k === today ? 'Today' : k === yesterday ? 'Yesterday' : 'Earlier';
+		const last = out[out.length - 1];
+		if (last?.label === label) last.items.push(n);
+		else out.push({ label, items: [n] });
+	}
+	return out;
 }
 
 /* ---------- Icon for each notification type ---------- */
@@ -421,70 +379,70 @@ function NotificationIcon({ type }: { type: NotificationType }) {
 	switch (type) {
 		// Card
 		case 'CARD_INTERACTION':
-			return <CreditCard className={`${cls} text-blue-400`} />;
+			return <CreditCard className={`${cls} text-cp-primary`} />;
 
 		// Contact
 		case 'CONTACT_SHARED':
-			return <Users className={`${cls} text-green-400`} />;
+			return <Users className={`${cls} text-cp-success`} />;
 		case 'CONTACT_SAVED':
-			return <UserPlus className={`${cls} text-green-400`} />;
+			return <UserPlus className={`${cls} text-cp-success`} />;
 
 		// Booking
 		case 'BOOKING_RECEIVED':
-			return <Bookmark className={`${cls} text-purple-400`} />;
+			return <Bookmark className={`${cls} text-cp-primary`} />;
 		case 'BOOKING_CONFIRMED':
-			return <Handshake className={`${cls} text-emerald-400`} />;
+			return <Handshake className={`${cls} text-cp-success`} />;
 		case 'BOOKING_CANCELLED':
 			return <AlertTriangle className={`${cls} text-red-400`} />;
 		case 'BOOKING_COMPLETED':
-			return <CheckCheck className={`${cls} text-emerald-400`} />;
+			return <CheckCheck className={`${cls} text-cp-success`} />;
 		case 'APPOINTMENT_BOOKED':
-			return <Calendar className={`${cls} text-cyan-400`} />;
+			return <Calendar className={`${cls} text-cp-primary`} />;
 		case 'MEETING_REQUEST':
-			return <Video className={`${cls} text-cyan-400`} />;
+			return <Video className={`${cls} text-cp-primary`} />;
 
 		// Thread
 		case 'THREAD_NEW_INQUIRY':
-			return <MessageSquare className={`${cls} text-blue-400`} />;
+			return <MessageSquare className={`${cls} text-cp-primary`} />;
 		case 'THREAD_NEW_MESSAGE':
-			return <Send className={`${cls} text-blue-300`} />;
+			return <Send className={`${cls} text-cp-primary`} />;
 		case 'THREAD_PROPOSAL_RECEIVED':
-			return <Receipt className={`${cls} text-amber-400`} />;
+			return <Receipt className={`${cls} text-amber-300`} />;
 		case 'THREAD_PROPOSAL_ACCEPTED':
-			return <Handshake className={`${cls} text-emerald-400`} />;
+			return <Handshake className={`${cls} text-cp-success`} />;
 		case 'THREAD_PROPOSAL_DECLINED':
 			return <AlertTriangle className={`${cls} text-red-400`} />;
 
 		// Payment
 		case 'PAYMENT_SENT_CONFIRMED':
-			return <Send className={`${cls} text-green-400`} />;
+			return <Send className={`${cls} text-cp-success`} />;
 		case 'PAYMENT_RECEIVED_CONFIRMED':
-			return <Banknote className={`${cls} text-emerald-400`} />;
+			return <Banknote className={`${cls} text-cp-success`} />;
 		case 'PAYMENT_DISPUTED':
-			return <AlertTriangle className={`${cls} text-orange-400`} />;
+			return <AlertTriangle className={`${cls} text-amber-300`} />;
 
 		// Wallet
 		case 'WALLET_UPDATE':
-			return <Wallet className={`${cls} text-violet-400`} />;
+			return <Wallet className={`${cls} text-cp-primary`} />;
 		case 'WALLET_FUNDED':
-			return <Banknote className={`${cls} text-green-400`} />;
+			return <Banknote className={`${cls} text-cp-success`} />;
 		case 'WALLET_TRANSFER':
-			return <Send className={`${cls} text-violet-400`} />;
+			return <Send className={`${cls} text-cp-primary`} />;
 
 		// Artisan
 		case 'ARTISAN_ACTIVATED':
-			return <ShieldCheck className={`${cls} text-emerald-400`} />;
+			return <ShieldCheck className={`${cls} text-cp-success`} />;
 		case 'ARTISAN_SUSPENDED':
 			return <ShieldOff className={`${cls} text-red-400`} />;
 		case 'REVIEW_RECEIVED':
-			return <Star className={`${cls} text-amber-400`} />;
+			return <Star className={`${cls} text-amber-300`} />;
 		case 'PROMOTION_STARTED':
-			return <Megaphone className={`${cls} text-pink-400`} />;
+			return <Megaphone className={`${cls} text-amber-300`} />;
 		case 'PROMOTION_EXPIRED':
 			return <Megaphone className={`${cls} text-white/30`} />;
 
 		default:
-			return <Bell className={`${cls} text-white/40`} />;
+			return <Bell className={`${cls} text-[#9A9A9A]`} />;
 	}
 }
 
@@ -519,27 +477,4 @@ function labelForType(type: NotificationType): string {
 		PAYMENT_DISPUTED: 'Dispute',
 	};
 	return labels[type] ?? type;
-}
-
-/* ---------- Stat card ---------- */
-
-function StatCard({
-	label,
-	value,
-	highlight,
-}: {
-	label: string;
-	value: number;
-	highlight?: boolean;
-}) {
-	return (
-		<div className='bg-white/5 rounded-xl p-3 text-center'>
-			<p
-				className={`text-lg font-semibold ${highlight && value > 0 ? 'text-blue-400' : 'text-white'}`}
-			>
-				{value}
-			</p>
-			<p className='text-xs text-white/40'>{label}</p>
-		</div>
-	);
 }

@@ -19,10 +19,10 @@ const OUTCOME = {
 
 export function ActivityList({ items, cards }: { items: AiActivityItem[]; cards: Record<string, string> }) {
 	if (!items.length) {
-		return <p className='rounded-xl border border-white/5 p-4 text-sm text-white/50'>Nothing yet.</p>;
+		return <p className='rounded-[20px] border border-white/10 bg-[#131313] p-4 text-sm text-[#9A9A9A]'>Nothing yet.</p>;
 	}
 	return (
-		<ul className='divide-y divide-white/5 overflow-hidden rounded-xl border border-white/5'>
+		<ul className='divide-y divide-white/8 overflow-hidden rounded-[20px] border border-white/10 bg-[#131313]'>
 			{items.map((item) => {
 				const outcome = OUTCOME[describeOutcome(item.status)];
 				const card = item.profileId ? cards[item.profileId] : undefined;
@@ -31,14 +31,14 @@ export function ActivityList({ items, cards }: { items: AiActivityItem[]; cards:
 						<div className='min-w-0'>
 							<p className='text-sm'>
 								{describeActivity(item.method, item.route)}
-								{card ? <span className='text-white/50'> · {card}</span> : null}
+								{card ? <span className='text-[#9A9A9A]'> · {card}</span> : null}
 							</p>
-							<p className='text-xs text-white/40'>
+							<p className='text-xs text-[#9A9A9A]'>
 								{item.app ?? 'An assistant'}
 								{outcome ? <span className='text-amber-400'> · {outcome}</span> : null}
 							</p>
 						</div>
-						<time className='shrink-0 text-xs text-white/40' dateTime={item.createdAt}>
+						<time className='shrink-0 text-xs text-[#9A9A9A]' dateTime={item.createdAt}>
 							{when(item.createdAt)}
 						</time>
 					</li>

@@ -49,14 +49,14 @@ function Row({ connection }: { connection: AiConnection }) {
 	}
 
 	return (
-		<li className='space-y-3 rounded-xl border border-white/5 bg-white/3 p-4'>
+		<li className='space-y-3 rounded-[20px] border border-white/10 bg-[#131313] p-4'>
 			<div className='flex items-start gap-3'>
 				<span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/6'>
-					<Bot className='h-5 w-5 text-white/70' />
+					<Bot className='h-5 w-5 text-[#B8B5AE]' />
 				</span>
 				<div className='min-w-0 flex-1'>
 					<p className='truncate font-medium'>{connection.app}</p>
-					<p className='text-xs text-white/40'>
+					<p className='text-xs text-[#9A9A9A]'>
 						Connected {day(connection.connectedAt)} · last used {day(connection.lastUsedAt)} · ends{' '}
 						{day(connection.endsAt)}
 					</p>
@@ -89,7 +89,7 @@ function Row({ connection }: { connection: AiConnection }) {
 				{connection.scopes
 					.filter((scope) => PERMISSIONS[scope])
 					.map((scope) => (
-						<span key={scope} className='rounded-full bg-white/6 px-2.5 py-1 text-xs text-white/70'>
+						<span key={scope} className='rounded-full bg-white/6 px-2.5 py-1 text-xs text-[#B8B5AE]'>
 							{PERMISSIONS[scope]}
 						</span>
 					))}

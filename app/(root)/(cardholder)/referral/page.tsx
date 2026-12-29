@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 import { generateMetadata } from "@/lib/metadata";
 import { getAuthUserProfile } from "@/lib/services/wallet";
 import { getReferralSummary, getReferredUsers } from "@/lib/services/referral";
-import SubpageHeader from "@/components/shared/subpage-header";
 import ReferralClient from "@/components/cardholder/referral/referral-client";
 
 export const metadata = generateMetadata({
@@ -46,15 +45,10 @@ export default async function ReferralPage() {
 	}
 
 	return (
-		<main className="min-h-screen bg-black text-white">
-			<SubpageHeader title="Referrals" backHref="/dashboard" />
-			<div className="p-4 md:p-6">
-				<ReferralClient
-					username={username}
-					summary={summary}
-					referred={referred}
-				/>
-			</div>
-		</main>
+		<ReferralClient
+			username={username}
+			summary={summary}
+			referred={referred}
+		/>
 	);
 }
