@@ -42,11 +42,11 @@ function statusColor(status: BookingStatus): string {
     case "PENDING":
       return "bg-amber-500/20 text-amber-300";
     case "CONFIRMED":
-      return "bg-blue-500/20 text-blue-300";
+      return "bg-cp-primary/20 text-cp-primary";
     case "IN_PROGRESS":
-      return "bg-purple-500/20 text-purple-300";
+      return "bg-cp-primary/20 text-cp-primary";
     case "COMPLETED":
-      return "bg-emerald-500/20 text-emerald-300";
+      return "bg-cp-success/20 text-cp-success";
     case "CANCELLED":
       return "bg-red-500/20 text-red-300";
     case "NO_SHOW":
@@ -218,7 +218,7 @@ export default function ArtisanBookingsClient({
           <ArrowLeft className="size-4" />
         </Link>
         <div className="flex-1">
-          <h1 className="text-xl font-semibold text-white">Bookings</h1>
+          <h1 className="text-[28px] font-bold leading-[1.05] tracking-[-0.035em]">Bookings</h1>
           <p className="text-xs text-white/50">
             {safeTotal} total booking
             {safeTotal !== 1 ? "s" : ""}
@@ -235,7 +235,7 @@ export default function ArtisanBookingsClient({
             onClick={() => setActiveFilter(f.value)}
             className={`px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors ${
               activeFilter === f.value
-                ? "bg-purple-600 text-white"
+                ? "bg-cp-primary text-cp-on-primary"
                 : "bg-white/5 text-white/60 hover:bg-white/10"
             }`}
           >
@@ -389,7 +389,7 @@ export default function ArtisanBookingsClient({
                             }
                             className={
                               a.variant === "default"
-                                ? "bg-purple-600 hover:bg-purple-700"
+                                ? "bg-cp-primary hover:bg-cp-primary-hover"
                                 : "border-red-500/30 text-red-400 hover:bg-red-500/10"
                             }
                           >

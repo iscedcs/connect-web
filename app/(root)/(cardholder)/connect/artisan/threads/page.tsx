@@ -24,7 +24,7 @@ export default async function ThreadsPage() {
 	]);
 
 	return (
-		<div className='px-4 py-6'>
+		<div className='mx-auto w-full max-w-[1180px] px-4 py-5 text-[#F5F3EE] lg:px-8 lg:pb-16 lg:pt-9'>
 			<ThreadListClient
 				clientThreads={clientThreads}
 				artisanThreads={artisanThreads}

@@ -33,8 +33,8 @@ export default async function ArtisanServicesPage() {
 	const services = await getArtisanServices(connectProfile.id);
 
 	return (
-		<main className='relative bg-black text-white min-h-screen'>
-			<div className='p-4 pt-6'>
+		<main className='relative text-[#F5F3EE]'>
+			<div className='mx-auto w-full max-w-[1180px] px-4 py-5 lg:px-8 lg:pb-16 lg:pt-9'>
 				<ArtisanServicesClient
 					services={services}
 					accessToken={authInfo.accessToken}

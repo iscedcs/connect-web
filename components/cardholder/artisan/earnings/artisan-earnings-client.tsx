@@ -57,7 +57,7 @@ export default function ArtisanEarningsClient({
           <ArrowLeft className="size-4" />
         </Link>
         <div>
-          <h1 className="text-xl font-semibold">Earnings</h1>
+          <h1 className="text-[28px] font-bold leading-[1.05] tracking-[-0.035em]">Earnings</h1>
           <p className="text-xs text-white/50">
             {artisan.profile?.name || "Your Artisan Profile"}
           </p>
@@ -65,7 +65,7 @@ export default function ArtisanEarningsClient({
       </div>
 
       {/* Total Earnings Hero */}
-      <div className="bg-gradient-to-br from-purple-600/30 to-purple-900/30 rounded-2xl p-6 border border-purple-500/20 text-center">
+      <div className="bg-[linear-gradient(135deg,#0C2A3D,#131313_60%)] rounded-2xl p-6 border border-cp-primary/20 text-center">
         <p className="text-xs text-white/50 mb-1">Total Earnings</p>
         <p className="text-3xl font-bold">
           ₦{data.totalEarnings.toLocaleString()}
@@ -128,7 +128,7 @@ export default function ArtisanEarningsClient({
               <span
                 className={`text-[10px] px-1.5 py-0.5 rounded-full ${
                   tx.type === "CREDIT"
-                    ? "bg-emerald-500/20 text-emerald-300"
+                    ? "bg-cp-success/20 text-cp-success"
                     : "bg-red-500/20 text-red-300"
                 }`}
               >
