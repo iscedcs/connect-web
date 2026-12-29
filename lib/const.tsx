@@ -146,6 +146,7 @@ export const URLS = {
     recieved: "/api/profiles/{profileId}/contact/received",
     recieved_one: "/api/profiles/{profileId}/contact/one/{id}",
     delete_recieved: "/api/profiles/{profileId}/contact/delete/{id}",
+    export_recieved: "/api/profiles/{profileId}/contact/export",
     search_recieved: "/api/profiles/{profileId}/contact/search",
     recent_recieved: "/api/profiles/{profileId}/contact/recent",
     stats_recieved: "/api/profiles/{profileId}/contact/stats",
