@@ -1,5 +1,6 @@
 'use client';
 
+import PageTitle, { GHOST, PANEL } from '@/components/cardholder/page-title';
 import ImagePicker from '@/components/shared/image-picker';
 import GoogleAddressField from '@/components/shared/location-auto-complete';
 import { Button } from '@/components/ui/button';
@@ -95,28 +96,27 @@ export default function EditProfileForm({
 	});
 
 	return (
-		<div className='mx-auto w-full max-w-screen-sm px-4 py-4'>
-			<div className='mb-3'>
-				<button
-					title='back'
-					onClick={() => router.back()}
-					className=' cursor-pointer '
-				>
-					<ArrowLeft />
-				</button>
-			</div>
-
-			{/* Title */}
-			<h1 className='text-2xl font-semibold mb-6'>
-				{mode === 'create' ?
-					'Create your profile.'
-				:	'Edit your contactless profile.'}
-			</h1>
+		<div className='flex flex-col gap-7'>
+			<PageTitle
+				eyebrow='My cards'
+				title={mode === 'create' ? 'Make a card' : 'Edit card'}
+				text={
+					mode === 'create'
+						? 'Add your name, role and photos. You can add links and more after.'
+						: 'Change what people see on this card.'
+				}
+				actions={
+					<button type='button' onClick={() => router.back()} className={GHOST}>
+						<ArrowLeft className='h-4 w-4' />
+						Back
+					</button>
+				}
+			/>
 
 			<Form {...form}>
 				<form
 					onSubmit={submit}
-					className='space-y-6'
+					className={`${PANEL} space-y-6 p-5 lg:p-7`}
 				>
 					<FormField
 						control={form.control}
@@ -151,7 +151,7 @@ export default function EditProfileForm({
 							const slugError = form.formState.errors.slug;
 							return (
 								<FormItem>
-									<p className='text-xs text-white/60'>
+									<p className='text-xs text-[#9A9A9A]'>
 										Profile Link
 									</p>
 									<FormControl>
@@ -179,7 +179,7 @@ export default function EditProfileForm({
 												aria-invalid={!!slugError}
 											/>
 											{hasSlug && !slugError && (
-												<Check className='h-4 w-4 text-green-400 shrink-0' />
+												<Check className='h-4 w-4 text-cp-success shrink-0' />
 											)}
 											{slugError && (
 												<X className='h-4 w-4 text-red-400 shrink-0' />
@@ -205,7 +205,7 @@ export default function EditProfileForm({
 						name='position'
 						render={({ field }) => (
 							<FormItem>
-								<p className='text-xs text-white/60 '>
+								<p className='text-xs text-[#9A9A9A] '>
 									Position
 								</p>
 								<FormControl>
@@ -232,7 +232,7 @@ export default function EditProfileForm({
 						name='bio'
 						render={({ field }) => (
 							<FormItem>
-								<p className='text-xs text-white/60 '>Bio</p>
+								<p className='text-xs text-[#9A9A9A] '>Bio</p>
 								<FormControl>
 									<div className='border-b border-white/10'>
 										<Textarea
@@ -320,17 +320,16 @@ export default function EditProfileForm({
 
 					<Button
 						type='submit'
-						variant='secondary'
-						className='w-full rounded-xl cursor-pointer'
+						className='min-h-11 w-full cursor-pointer rounded-full bg-cp-primary text-sm font-semibold text-cp-on-primary hover:bg-cp-primary-hover'
 						disabled={!isValid || isSubmitting}
 					>
 						{isSubmitting ?
 							mode === 'update' ?
-								'Updating...'
-							:	'Creating...'
+								'Saving'
+							:	'Making your card'
 						: mode === 'update' ?
 							'Save'
-						:	'Create'}
+						:	'Make card'}
 					</Button>
 				</form>
 			</Form>

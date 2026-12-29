@@ -96,8 +96,8 @@ export default function CreateProfileClient({
 
 					await createProfileFn(payload);
 
-					toast.success('Profile created');
-					router.push('/settings/account');
+					toast.success('Card made');
+					router.push('/profiles');
 				} catch (e: any) {
 					console.error(e);
 					toast.error(e.message || 'Failed to create');
