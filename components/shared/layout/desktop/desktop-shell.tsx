@@ -1,10 +1,8 @@
 import type { ShellData } from "@/lib/services/shell-data";
-import { Geist_Mono, Inter_Tight } from "next/font/google";
+import { geistMono as mono, interTight as sans } from "@/lib/fonts";
 import DesktopNavbar from "./desktop-navbar";
 import DesktopSidebar from "./desktop-sidebar";
 
-const sans = Inter_Tight({ subsets: ["latin"] });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 /**
  * Shell for the signed-in pages.
