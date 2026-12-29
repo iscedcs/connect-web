@@ -1,5 +1,6 @@
 import { getPlatformInfo } from "@/lib/connect-social/detect-platform";
 import { ICONS } from "@/lib/const";
+import { linkIcon } from "@/lib/connect-links/get-favicon";
 
 /** One flat list of everything the owner put on the card (same for card taps and QR/links). */
 export function buildConnectList(data: any) {
@@ -32,7 +33,7 @@ export function buildConnectList(data: any) {
     });
   });
   data.links?.forEach((l: any) =>
-    list.push({ id: l.id, title: l.title, url: l.url, icon: ICONS.link }),
+    list.push({ id: l.id, title: l.title, url: l.url, icon: linkIcon(l.url) }),
   );
   data.forms?.forEach((f: any) =>
     list.push({ id: f.id, title: f.title, url: f.url, icon: ICONS.google_forms }),

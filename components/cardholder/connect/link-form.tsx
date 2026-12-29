@@ -17,7 +17,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export default function LinkForm({
-  backHref = "/connect/links",
+  backHref = "/content",
   presetLabel,
   presetFavicon, // optional: prefill icon based on pick
   onSave,

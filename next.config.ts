@@ -73,6 +73,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Card content moved from /connect/links to /content.
+      {
+        source: "/connect/links",
+        destination: "/content",
+        permanent: false,
+      },
+      {
+        source: "/connect/links/:section",
+        destination: "/content/:section",
+        permanent: false,
+      },
       {
         source: "/store",
         destination: "https://store.isce.tech/",

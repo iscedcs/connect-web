@@ -13,7 +13,7 @@ const STAT_ITEMS = [
 		icon: Share2,
 		color: 'text-sky-400',
 		bg: 'bg-sky-400/10',
-		href: '/connect/links/socials',
+		href: '/content/socials',
 	},
 	{
 		key: 'contactsCount' as const,

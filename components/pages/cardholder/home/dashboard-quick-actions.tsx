@@ -53,7 +53,7 @@ export default function DashboardQuickActions({
 
       {/* Secondary actions */}
       <Link
-        href="/connect/links"
+        href="/content"
         className="flex items-center gap-2 rounded-xl bg-white/5 border border-white/8 hover:bg-white/10 px-4 py-2.5 text-sm text-white/80 transition-all hover:text-white active:scale-95"
       >
         <LinkIcon className="size-3.5" />

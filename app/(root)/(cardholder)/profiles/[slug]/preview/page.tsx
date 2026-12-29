@@ -6,6 +6,7 @@ import { fetchPublicUserEvent } from '@/lib/services/events';
 import { fetchPublicProfileBySlug } from '@/lib/services/public-profile';
 import { getPlatformInfo } from '@/lib/connect-social/detect-platform';
 import { ICONS, COVER_PHOTOS } from '@/lib/const';
+import { linkIcon } from '@/lib/connect-links/get-favicon';
 import { generateMetadata } from '@/lib/metadata';
 import { getAuthInfo } from '@/actions/auth';
 import Image from 'next/image';
@@ -86,7 +87,7 @@ function buildConnectList(data: any) {
 			id: l.id,
 			title: l.title,
 			url: l.url,
-			icon: ICONS.link,
+			icon: linkIcon(l.url),
 		}),
 	);
 
