@@ -9,7 +9,7 @@ import {
 	getCardNames,
 	getWaitingApprovals,
 } from '@/lib/services/ai-assistants';
-import SubpageHeader from '@/components/shared/subpage-header';
+import PageTitle, { PANEL, Screen } from '@/components/cardholder/page-title';
 import { ActivityList } from '@/components/cardholder/ai/activity-list';
 import { AssistantsSwitch } from '@/components/cardholder/ai/assistants-switch';
 import { Approvals } from '@/components/cardholder/ai/approvals';
@@ -40,14 +40,13 @@ export default async function AiAssistantsPage() {
 	const apps = Object.fromEntries((connections ?? []).map((c) => [c.id, c.app]));
 
 	return (
-		<main className='min-h-screen bg-black text-white'>
-			<SubpageHeader title='AI assistants' backHref='/settings' />
-			<div className='mx-auto max-w-md space-y-8 p-4 pb-24'>
-				<header className='flex items-start gap-3 rounded-2xl border border-white/5 bg-white/3 p-4'>
-					<span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-black'>
+		<Screen narrow>
+				<PageTitle eyebrow='Privacy and apps' title='AI assistants' text='Let Claude or ChatGPT help with your cards, and see what they did.' />
+				<header className={`${PANEL} flex items-start gap-3 p-5`}>
+					<span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cp-primary/15 text-cp-primary'>
 						<Sparkles className='h-5 w-5' />
 					</span>
-					<p className='text-sm text-white/70'>
+					<p className='text-sm text-[#B8B5AE]'>
 						Ask Claude or ChatGPT to update your cards: change your details, add or reorder links, show or hide
 						things. Deleting and anything you can’t undo always waits for your yes here.
 					</p>
@@ -61,7 +60,7 @@ export default async function AiAssistantsPage() {
 					</Section>
 				)}
 				{connections === null && (
-					<p className='rounded-xl border border-white/5 p-4 text-sm text-white/50'>
+					<p className={`${PANEL} p-5 text-sm text-[#9A9A9A]`}>
 						We couldn’t load your connected apps. Reload the page to try again.
 					</p>
 				)}
@@ -77,15 +76,14 @@ export default async function AiAssistantsPage() {
 				)}
 
 				{settings && <AssistantsSwitch initial={settings.aiEnabled} />}
-			</div>
-		</main>
+		</Screen>
 	);
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
 	return (
-		<section className='space-y-3'>
-			<h2 className='text-base font-semibold'>{title}</h2>
+		<section className='flex flex-col gap-3'>
+			<h2 className='font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9A9A]'>{title}</h2>
 			{children}
 		</section>
 	);

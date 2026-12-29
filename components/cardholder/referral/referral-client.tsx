@@ -1,5 +1,6 @@
 "use client";
 
+import PageTitle, { Screen } from "@/components/cardholder/page-title";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -202,18 +203,21 @@ export default function ReferralClient({
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 pb-12">
+    <Screen>
+      <PageTitle
+        eyebrow="Earn & pay"
+        title="Referrals"
+        text="Invite people to LYNCON and earn for each one who verifies their account."
+      />
       {/* Hero & Referral Code Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-neutral-900 via-neutral-900/90 to-neutral-950 p-6 md:p-8 shadow-2xl">
-        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-        <div className="absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-[20px] border border-white/10 bg-[#131313] p-6 md:p-8">
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <div className="space-y-3 max-w-xl">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
               Share LYNCON & earn rewards
             </h2>
-            <p className="text-sm md:text-base text-neutral-400 leading-relaxed">
+            <p className="text-sm md:text-base text-[#9A9A9A] leading-relaxed">
               Invite your friends to LYNCON. They get access to seamless digital
               cards and payments, and you earn a cash bonus for every friend who
               verifies their account.
@@ -223,10 +227,10 @@ export default function ReferralClient({
           {/* Referral Code Box */}
           <div className="flex flex-col gap-4 w-full lg:w-auto min-w-[320px] rounded-2xl border border-white/10 bg-black/40 p-5 backdrop-blur-md">
             <div className="space-y-1.5">
-              <span className="text-xs font-medium uppercase tracking-wider text-neutral-400">
+              <span className="text-xs font-medium uppercase tracking-wider text-[#9A9A9A]">
                 Your Referral Code
               </span>
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-neutral-900/80 px-4 py-2.5">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#131313] px-4 py-2.5">
                 <span className="font-mono text-lg font-bold tracking-wide text-white">
                   {referralCode}
                 </span>
@@ -237,7 +241,7 @@ export default function ReferralClient({
                   className="h-8 px-3 text-xs gap-1.5 shrink-0">
                   {copiedCode ? (
                     <>
-                      <Check className="size-3.5 text-emerald-400" />
+                      <Check className="size-3.5 text-cp-success" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -251,11 +255,11 @@ export default function ReferralClient({
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-xs font-medium uppercase tracking-wider text-neutral-400">
+              <span className="text-xs font-medium uppercase tracking-wider text-[#9A9A9A]">
                 Shareable Link
               </span>
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-neutral-900/80 pl-3 pr-1.5 py-1.5">
-                <span className="text-xs text-neutral-300 truncate max-w-[200px] md:max-w-[240px]">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#131313] pl-3 pr-1.5 py-1.5">
+                <span className="text-xs text-[#C9C6BF] truncate max-w-[200px] md:max-w-[240px]">
                   {shareableLink}
                 </span>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -263,10 +267,10 @@ export default function ReferralClient({
                     size="sm"
                     variant="ghost"
                     onClick={handleCopyLink}
-                    className="h-7 w-7 p-0 text-neutral-400 hover:text-white"
+                    className="h-7 w-7 p-0 text-[#9A9A9A] hover:text-white"
                     title="Copy link">
                     {copiedLink ? (
-                      <Check className="size-3.5 text-emerald-400" />
+                      <Check className="size-3.5 text-cp-success" />
                     ) : (
                       <Copy className="size-3.5" />
                     )}
@@ -289,12 +293,12 @@ export default function ReferralClient({
       {/* Total Earnings & Breakdown Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Earnings */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/90 p-5 space-y-3">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#131313] p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-neutral-400 uppercase tracking-wider">
+            <span className="text-xs font-medium text-[#9A9A9A] uppercase tracking-wider">
               Total Earnings
             </span>
-            <div className="rounded-lg bg-primary/10 p-2 text-primary">
+            <div className="rounded-lg bg-cp-primary/10 p-2 text-cp-primary">
               <DollarSign className="size-4" />
             </div>
           </div>
@@ -302,20 +306,20 @@ export default function ReferralClient({
             <div className="text-2xl font-bold text-white tracking-tight">
               {formatNaira(totalEarnings)}
             </div>
-            <p className="text-xs text-neutral-400 mt-1">
+            <p className="text-xs text-[#9A9A9A] mt-1">
               Lifetime rewards accumulated
             </p>
           </div>
         </div>
 
         {/* Available Balance & Cash Out */}
-        <div className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-neutral-900 via-neutral-900 to-emerald-950/30 p-5 space-y-3">
+        <div className="relative overflow-hidden rounded-2xl border border-cp-success/30 bg-[#131313] p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-xs font-medium text-cp-success uppercase tracking-wider flex items-center gap-1.5">
+              <span className="size-2 rounded-full bg-cp-success animate-pulse" />
               Available
             </span>
-            <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-400">
+            <div className="rounded-lg bg-cp-success/12 p-2 text-cp-success">
               <Wallet className="size-4" />
             </div>
           </div>
@@ -324,7 +328,7 @@ export default function ReferralClient({
               <div className="text-2xl font-bold text-white tracking-tight">
                 {formatNaira(earnings.available)}
               </div>
-              <p className="text-xs text-neutral-400 mt-1">
+              <p className="text-xs text-[#9A9A9A] mt-1">
                 Ready for withdrawal
               </p>
             </div>
@@ -333,14 +337,14 @@ export default function ReferralClient({
             size="sm"
             disabled={earnings.available <= 0}
             onClick={() => setIsCashOutOpen(true)}
-            className="w-full mt-2 h-9 bg-cp-primary hover:bg-cp-primary-hover text-cp-on-primary font-semibold text-xs transition shadow-lg shadow-cp-primary/20">
+            className="w-full mt-2 h-9 bg-cp-primary hover:bg-cp-primary-hover text-cp-on-primary font-semibold text-xs transition ">
             <span>Cash Out</span>
             <ArrowUpRight className="size-3.5 ml-1" />
           </Button>
         </div>
 
         {/* Pending Earnings */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/90 p-5 space-y-3">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#131313] p-5 space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-amber-400 uppercase tracking-wider">
               Pending
@@ -353,19 +357,19 @@ export default function ReferralClient({
             <div className="text-2xl font-bold text-white tracking-tight">
               {formatNaira(earnings.pending)}
             </div>
-            <p className="text-xs text-neutral-400 mt-1">
+            <p className="text-xs text-[#9A9A9A] mt-1">
               Awaiting referral verification
             </p>
           </div>
         </div>
 
         {/* Cashed Out */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/90 p-5 space-y-3">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#131313] p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-neutral-400 uppercase tracking-wider">
+            <span className="text-xs font-medium text-[#9A9A9A] uppercase tracking-wider">
               Cashed Out
             </span>
-            <div className="rounded-lg bg-blue-500/10 p-2 text-blue-400">
+            <div className="rounded-lg bg-cp-primary/10 p-2 text-cp-primary">
               <CheckCircle2 className="size-4" />
             </div>
           </div>
@@ -373,7 +377,7 @@ export default function ReferralClient({
             <div className="text-2xl font-bold text-white tracking-tight">
               {formatNaira(earnings.cashedOut)}
             </div>
-            <p className="text-xs text-neutral-400 mt-1">
+            <p className="text-xs text-[#9A9A9A] mt-1">
               Previously withdrawn
             </p>
           </div>
@@ -381,18 +385,18 @@ export default function ReferralClient({
       </div>
 
       {/* Referred Users Section */}
-      <div className="rounded-3xl border border-white/10 bg-neutral-900/80 p-6 space-y-6">
+      <div className="rounded-[20px] border border-white/10 bg-[#131313] p-6 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="rounded-xl bg-primary/10 p-2.5 text-primary">
+              <div className="rounded-xl bg-cp-primary/10 p-2.5 text-cp-primary">
                 <Users className="size-5" />
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-white">
                   Your Referrals
                 </h3>
-                <p className="text-xs text-neutral-400">
+                <p className="text-xs text-[#9A9A9A]">
                   You have referred a total of{" "}
                   <span className="text-white font-medium">
                     {totalReferredCount} people
@@ -406,19 +410,19 @@ export default function ReferralClient({
           /* The list call failed while the summary succeeded. Saying "no one
              yet" here would contradict the count shown just above, so say
              nothing about who — only that the breakdown is unavailable. */
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-[#9A9A9A]">
             Your per-person breakdown couldn&apos;t be loaded right now. Your
             referral count and earnings above are unaffected.
           </p>
         ) : referralList.length === 0 ? (
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-[#9A9A9A]">
             No one has signed up with your code yet. Share your link above —
             every friend who verifies their account and makes a purchase adds to
             your earnings.
           </p>
         ) : (
           <>
-            <p className="text-sm text-neutral-400">
+            <p className="text-sm text-[#9A9A9A]">
               Every friend who verifies their account and makes a purchase adds
               to your earnings above.
             </p>
@@ -439,7 +443,7 @@ export default function ReferralClient({
                           {label}
                         </span>
                         {person.isVerified ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-cp-success/12 px-2 py-0.5 text-[10px] font-medium text-cp-success">
                             <CheckCircle2 className="size-3" />
                             Verified
                           </span>
@@ -450,7 +454,7 @@ export default function ReferralClient({
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs text-neutral-400">
+                      <p className="mt-0.5 text-xs text-[#9A9A9A]">
                         Joined {formatJoined(person.joinedAt)}
                         {person.name && person.username
                           ? ` · @${person.username}`
@@ -459,13 +463,13 @@ export default function ReferralClient({
                     </div>
 
                     <div className="text-right">
-                      <p className="text-[10px] uppercase tracking-wider text-neutral-500">
+                      <p className="text-[10px] uppercase tracking-wider text-[#8A8A8A]">
                         Earned to date
                       </p>
                       <p className="text-sm font-semibold text-white">
                         {formatNaira(person.earned)}
                       </p>
-                      <p className="text-xs text-neutral-400">
+                      <p className="text-xs text-[#9A9A9A]">
                         {person.purchaseCount === 0
                           ? "No purchases yet"
                           : `${person.purchaseCount} purchase${
@@ -479,7 +483,7 @@ export default function ReferralClient({
             </ul>
 
             {referred?.hasMore ? (
-              <p className="text-xs text-neutral-500">
+              <p className="text-xs text-[#8A8A8A]">
                 Showing the {referralList.length} most recent of{" "}
                 {referred.total}.
               </p>
@@ -489,17 +493,17 @@ export default function ReferralClient({
       </div>
 
       {/* Business Referrer Section */}
-      <div className="rounded-3xl border border-white/10 bg-neutral-900/80 p-6">
+      <div className="rounded-[20px] border border-white/10 bg-[#131313] p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="rounded-xl bg-primary/10 p-2.5 text-primary">
+            <div className="rounded-xl bg-cp-primary/10 p-2.5 text-cp-primary">
               <Briefcase className="size-5" />
             </div>
             <div>
               <h3 className="text-lg font-semibold text-white">
                 Business Referrer
               </h3>
-              <p className="text-xs text-neutral-400 max-w-md">
+              <p className="text-xs text-[#9A9A9A] max-w-md">
                 Organizations and high-volume promoters can apply for a
                 negotiated per-unit reward rate, subject to admin approval.
               </p>
@@ -519,10 +523,10 @@ export default function ReferralClient({
         <DialogContent className="bg-neutral-900 border border-white/10 text-white max-w-md rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
-              <Briefcase className="size-5 text-primary" />
+              <Briefcase className="size-5 text-cp-primary" />
               <span>Apply for Business Referrer Status</span>
             </DialogTitle>
-            <DialogDescription className="text-neutral-400 text-sm">
+            <DialogDescription className="text-[#9A9A9A] text-sm">
               Submit an application to become a Business Referrer with a
               negotiated reward rate. Our team will review it and reach out with
               next steps.
@@ -534,7 +538,7 @@ export default function ReferralClient({
               variant="ghost"
               onClick={() => setIsApplyOpen(false)}
               disabled={isApplying}
-              className="text-neutral-400 hover:text-white">
+              className="text-[#9A9A9A] hover:text-white">
               Cancel
             </Button>
             <Button
@@ -559,10 +563,10 @@ export default function ReferralClient({
         <DialogContent className="bg-neutral-900 border border-white/10 text-white max-w-md rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
-              <Wallet className="size-5 text-emerald-400" />
+              <Wallet className="size-5 text-cp-success" />
               <span>Cash Out Referral Rewards</span>
             </DialogTitle>
-            <DialogDescription className="text-neutral-400 text-sm">
+            <DialogDescription className="text-[#9A9A9A] text-sm">
               Transfer your available referral earnings instantly to your ISCE
               wallet balance.
             </DialogDescription>
@@ -570,13 +574,13 @@ export default function ReferralClient({
 
           <div className="my-4 space-y-4 rounded-xl bg-black/50 border border-white/10 p-4">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-neutral-400">Available to Cash Out</span>
-              <span className="text-lg font-bold text-emerald-400">
+              <span className="text-[#9A9A9A]">Available to Cash Out</span>
+              <span className="text-lg font-bold text-cp-success">
                 {formatNaira(earnings.available)}
               </span>
             </div>
             <div className="border-t border-white/10 pt-3 flex items-center justify-between text-xs">
-              <span className="text-neutral-400">Destination</span>
+              <span className="text-[#9A9A9A]">Destination</span>
               <span className="text-white font-medium">
                 ISCE Wallet Balance
               </span>
@@ -588,7 +592,7 @@ export default function ReferralClient({
               variant="ghost"
               onClick={() => setIsCashOutOpen(false)}
               disabled={isCashingOut}
-              className="text-neutral-400 hover:text-white">
+              className="text-[#9A9A9A] hover:text-white">
               Cancel
             </Button>
             <Button
@@ -607,6 +611,6 @@ export default function ReferralClient({
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </Screen>
   );
 }

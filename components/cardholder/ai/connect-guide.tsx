@@ -14,7 +14,7 @@ export function ConnectGuide({ url }: { url: string }) {
 	}
 
 	return (
-		<div className='space-y-4 rounded-xl border border-white/5 bg-white/3 p-4'>
+		<div className='space-y-4 rounded-[20px] border border-white/10 bg-[#131313] p-4'>
 			<div className='flex items-center gap-2 rounded-lg bg-black px-3 py-2.5 ring-1 ring-white/10'>
 				<code className='min-w-0 flex-1 truncate text-sm'>{url}</code>
 				<button
@@ -25,7 +25,7 @@ export function ConnectGuide({ url }: { url: string }) {
 					{copied ? 'Copied' : 'Copy'}
 				</button>
 			</div>
-			<ol className='list-decimal space-y-1.5 pl-5 text-sm text-white/70'>
+			<ol className='list-decimal space-y-1.5 pl-5 text-sm text-[#B8B5AE]'>
 				<li>
 					In <strong className='text-white'>Claude</strong>: Settings → Connectors → Add custom connector. In{' '}
 					<strong className='text-white'>ChatGPT</strong>: Settings → Apps → Create app.
@@ -33,7 +33,7 @@ export function ConnectGuide({ url }: { url: string }) {
 				<li>Paste the address above.</li>
 				<li>Sign in with your ISCE account and choose what the assistant may do.</li>
 			</ol>
-			<p className='text-xs text-white/40'>
+			<p className='text-xs text-[#9A9A9A]'>
 				You can switch off any permission, or disconnect, here at any time. Changes that can’t be undone wait for
 				your yes on this page.
 			</p>

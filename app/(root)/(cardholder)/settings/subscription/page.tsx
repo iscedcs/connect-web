@@ -1,8 +1,7 @@
 import { getAuthInfo } from '@/actions/auth';
 import { generateMetadata } from '@/lib/metadata';
 import { redirect } from 'next/navigation';
-import SubpageHeader from '@/components/shared/subpage-header';
-import SubscriptionClient from '@/components/pages/cardholder/subscription/subscription-client';
+import PlanScreen from '@/components/cardholder/subscription/plan-screen';
 import {
 	getMyLimits,
 	getMySubscription,
@@ -13,7 +12,7 @@ import { getWalletStatus } from '@/lib/services/wallet';
 export const dynamic = 'force-dynamic';
 
 export const metadata = generateMetadata({
-	title: 'Subscription',
+	title: 'Plan',
 	description:
 		'View your LYNCON plan, compare plans, and manage your subscription.',
 	keywords: ['subscription', 'plan', 'billing', 'upgrade', 'pro'],
@@ -45,17 +44,11 @@ export default async function SubscriptionPage() {
 		: null;
 
 	return (
-		<main className='min-h-screen bg-black text-white'>
-			<SubpageHeader
-				title='Subscription'
-				backHref='/settings'
-			/>
-			<SubscriptionClient
-				subscription={subscription}
-				plans={plans}
-				limits={limits}
-				wallet={wallet}
-			/>
-		</main>
+		<PlanScreen
+			subscription={subscription}
+			plans={plans}
+			limits={limits}
+			wallet={wallet}
+		/>
 	);
 }

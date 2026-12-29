@@ -22,10 +22,10 @@ export function AssistantsSwitch({ initial }: { initial: boolean }) {
 	}
 
 	return (
-		<div className='flex items-center justify-between gap-4 rounded-xl border border-white/5 bg-white/3 p-4'>
+		<div className='flex items-center justify-between gap-4 rounded-[20px] border border-white/10 bg-[#131313] p-4'>
 			<div>
 				<p className='text-sm font-medium'>Let assistants work on my cards</p>
-				<p className='text-xs text-white/40'>
+				<p className='text-xs text-[#9A9A9A]'>
 					Switch off to stop every assistant right away. They stay connected and work again when you switch on.
 				</p>
 			</div>
