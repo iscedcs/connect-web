@@ -7,22 +7,17 @@ const WALLET_WEB_URL =
  */
 export default function AccountNumberNotice() {
 	return (
-		<div className='bg-black px-4 pt-4 text-white'>
-			<div className='rounded-2xl border border-white/15 bg-white/5 p-4'>
-				<p className='text-sm font-medium'>
-					Your account number is not ready yet
-				</p>
-				<p className='mt-1 text-xs text-white/60'>
-					Finish this on Fiscus. You may need to add your mobile
-					number.
-				</p>
-				<a
-					href={`${WALLET_WEB_URL}/settings/kyc`}
-					className='mt-3 inline-flex rounded-full bg-white/15 px-4 py-1.5 text-sm text-white hover:bg-white/20'
-				>
-					Get your account number
-				</a>
+		<div className='flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-amber-300/30 bg-amber-300/8 p-5'>
+			<div>
+				<p className='text-[15px] font-semibold'>Your account number isn’t ready yet</p>
+				<p className='mt-1 text-sm text-[#B8B5AE]'>Finish this on Fiscus. You may need to add your mobile number.</p>
 			</div>
+			<a
+				href={`${WALLET_WEB_URL}/settings/kyc`}
+				className='inline-flex min-h-11 items-center justify-center rounded-full border border-white/28 px-5 text-sm font-medium hover:bg-white/5'
+			>
+				Get your account number
+			</a>
 		</div>
 	);
 }
