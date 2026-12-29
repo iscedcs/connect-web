@@ -6,7 +6,7 @@ interface TagChangeStatus {
   tag: string;
   changeUsed: boolean;
   changeUsedAt: string | null;
-  verified: boolean;
+  verified: boolean | null;
   canChange: boolean;
 }
 
@@ -43,7 +43,8 @@ async function fetchTagData(accessToken: string) {
   const username: string | null = me?.data?.username ?? null;
   const tagHistory: { previousTag: string; changedAt: string }[] =
     history?.data ?? [];
-  const tagChangeStatus = statusRes?.ok ? (await statusRes?.json()).data : null;
+  const statusJson = statusRes?.ok ? await statusRes.json().catch(() => null) : null;
+  const tagChangeStatus: TagChangeStatus | null = statusJson?.data ?? null;
 
   return { username, tagHistory, tagChangeStatus };
 }
@@ -54,7 +55,7 @@ export default async function IsceTagPage() {
 
   const { username, tagHistory, tagChangeStatus } = accessToken
     ? await fetchTagData(accessToken)
-    : { username: null, tagHistory: [], tagChangeStatus: {} };
+    : { username: null, tagHistory: [], tagChangeStatus: null };
 
   const currentTag = username ? `@${username}` : null;
 
