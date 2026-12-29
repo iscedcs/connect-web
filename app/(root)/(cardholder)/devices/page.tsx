@@ -5,6 +5,8 @@ import { getUserDevices } from '@/lib/services/device';
 import { getDeviceBindings } from '@/lib/services/device-profile';
 import { generateMetadata } from '@/lib/metadata';
 import { URLS } from '@/lib/const';
+import { redirect } from 'next/navigation';
+import { Screen } from '@/components/cardholder/page-title';
 
 const CONNECT_API = process.env.NEXT_PUBLIC_CONNECT_API_URL;
 
@@ -25,9 +27,7 @@ export const metadata = generateMetadata({
 export default async function DevicesPage() {
 	const authInfo = await getAuthInfo();
 
-	if ('error' in authInfo || authInfo.isExpired) {
-		return <div className='text-white p-6'>Redirecting to login...</div>;
-	}
+	if ('error' in authInfo || authInfo.isExpired) redirect('/');
 
 	const userId = authInfo.user.id;
 	const accessToken = authInfo.accessToken;
@@ -48,7 +48,7 @@ export default async function DevicesPage() {
 	const bindings = bindingsData?.bindings ?? [];
 
 	return (
-		<main className='min-h-screen bg-black text-white p-6'>
+		<Screen>
 			<DevicesList
 				devices={devices}
 				userId={userId!}
@@ -56,6 +56,6 @@ export default async function DevicesPage() {
 				profiles={profiles}
 				bindings={bindings}
 			/>
-		</main>
+		</Screen>
 	);
 }

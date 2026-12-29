@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Loader2 } from "lucide-react";
+import { GHOST, PANEL } from "@/components/cardholder/page-title";
 import { toast } from "sonner";
 import { URLS } from "@/lib/const";
 import { useRouter } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
-import { LeftIcon } from "@/lib/icons";
 
 interface Profile {
   id: string;
@@ -46,10 +45,10 @@ export default function DeletedProfileList({
       const json = await res.json();
 
       if (res.ok) {
-        toast.success("Profile restored");
+        toast.success("Card restored");
         setList(list.filter((p) => p.id !== id));
 
-        router.push("/settings/account");
+        router.push("/profiles");
       } else {
         toast.error(json.message);
       }
@@ -58,42 +57,34 @@ export default function DeletedProfileList({
     }
   }
 
-  return (
-    <div className="space-y-6">
-      {/* Back Button */}
-      <button
-        type="button"
-        className="cursor-pointer"
-        onClick={() => router.back()}>
-        <LeftIcon />
-      </button>
-      {list.length === 0 ? (
-        <p className="text-white/40 text-sm">No deleted profiles found.</p>
-      ) : (
-        <div className="space-y-4">
-          {list.map((profile) => (
-            <div
-              key={profile.id}
-              className="p-4 bg-neutral-900 rounded-xl border border-white/10 flex items-center justify-between">
-              <div>
-                <p className="font-semibold">{profile.name}</p>
-                <p className="text-white/40 text-sm">{profile.position}</p>
-              </div>
-
-              <Button
-                size="sm"
-                onClick={() => restoreProfile(profile.id)}
-                disabled={loadingId === profile.id}>
-                {loadingId === profile.id ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  "Restore"
-                )}
-              </Button>
-            </div>
-          ))}
-        </div>
-      )}
+  return list.length === 0 ? (
+    <div className={`${PANEL} px-6 py-12 text-center text-sm text-[#9A9A9A]`}>
+      You have no deleted cards.
     </div>
+  ) : (
+    <ul className={`${PANEL} divide-y divide-white/8 overflow-hidden`}>
+      {list.map((profile) => (
+        <li key={profile.id} className="flex items-center gap-4 px-5 py-4">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/8 text-sm font-semibold text-[#C9C6BF]">
+            {profile.profilePhoto ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={profile.profilePhoto} alt="" className="h-full w-full object-cover" />
+            ) : (
+              profile.name.charAt(0).toUpperCase()
+            )}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[15px] font-medium">{profile.name}</span>
+            {profile.position && <span className="block truncate text-sm text-[#9A9A9A]">{profile.position}</span>}
+          </span>
+          <button
+            onClick={() => restoreProfile(profile.id)}
+            disabled={loadingId === profile.id}
+            className={GHOST}>
+            {loadingId === profile.id ? <Loader2 className="h-4 w-4 animate-spin" /> : "Restore"}
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -1,6 +1,8 @@
 // components/pages/devices/devices-list.tsx
 'use client';
 
+import PageTitle, { GHOST, PANEL, PRIMARY } from '@/components/cardholder/page-title';
+import { STORE_URL } from '@/components/shared/layout/nav-config';
 import { useState } from 'react';
 import { DEVICE_TYPE } from '@/lib/const';
 import { getDeviceName, normalizeDeviceType } from '@/lib/utils';
@@ -12,7 +14,6 @@ import {
 	Tag,
 	Cog,
 	Pencil,
-	ArrowLeft,
 	Plus,
 	Link2,
 	Unlink,
@@ -185,54 +186,38 @@ export default function DevicesList({
 				/>
 			)}
 
-			<div className='flex items-center justify-between mb-6'>
-				<Link
-					href='/settings'
-					className='inline-flex items-center gap-2 text-white/90 hover:text-white'
-				>
-					<ArrowLeft className='w-5 h-5' />
-				</Link>
-				<div className='flex items-center gap-2'>
-					<Button
-						asChild
-						variant='secondary'
-						className='rounded-full px-4'
-					>
-						<Link href='/connect'>
-							<Plus className='w-4 h-4 mr-1' />
-							Add new device
+			<PageTitle
+				eyebrow='Devices'
+				title='Your devices'
+				text='Choose which card each NFC card, sticker or wristband opens. Disconnect a lost one so it stops opening your page.'
+				actions={
+					<>
+						<Link href='/connect' className={PRIMARY}>
+							<Plus className='h-4 w-4' />
+							Pair a device
 						</Link>
-					</Button>
-					<Button
-						onClick={handleRefresh}
-						variant='ghost'
-					>
-						<RefreshIcon className='w-4 h-4' /> Refresh
-					</Button>
-				</div>
-			</div>
-
-			<div className='mb-6'>
-				<h1 className='text-2xl font-semibold'>My Devices</h1>
-				<p className='text-sm text-white/50 mt-1'>
-					Link each device to a profile to control which card it
-					shares.
-				</p>
-			</div>
+						<a href={STORE_URL} className={GHOST}>
+							Buy a device
+						</a>
+						<button onClick={handleRefresh} className={GHOST} aria-label='Refresh'>
+							<RefreshIcon className='h-4 w-4' />
+							Refresh
+						</button>
+					</>
+				}
+			/>
 
 			{loading ?
 				<DevicesListSkeleton />
 			: devices.length === 0 ?
-				<div className='flex flex-col items-center justify-center py-20'>
-					<p className='text-white/70 mb-4'>
-						No connected devices found.
+				<div className={`${PANEL} flex flex-col items-center gap-3 px-6 py-14 text-center`}>
+					<p className='text-base font-medium'>No devices yet</p>
+					<p className='max-w-[400px] text-sm text-[#9A9A9A]'>
+						Pair an NFC card, sticker or wristband so a tap opens your card.
 					</p>
-					<Button
-						asChild
-						className='rounded-full px-6 py-2'
-					>
-						<Link href='/connect'>Connect a device</Link>
-					</Button>
+					<Link href='/connect' className={PRIMARY}>
+						Pair a device
+					</Link>
 				</div>
 			:	<div className='space-y-4'>
 					{devices.map((device) => {
@@ -244,7 +229,7 @@ export default function DevicesList({
 						return (
 							<div
 								key={device.id}
-								className='border border-white/10 rounded-2xl overflow-hidden'
+								className='overflow-hidden rounded-[20px] border border-white/10 bg-[#131313]'
 							>
 								{/* Device header */}
 								<button
@@ -253,10 +238,10 @@ export default function DevicesList({
 											isExpanded ? null : device.id,
 										)
 									}
-									className='flex items-center justify-between w-full text-left p-4'
+									className='flex w-full items-center justify-between p-5 text-left'
 								>
 									<div className='flex items-center gap-3'>
-										<div className='w-9 h-9 rounded-full bg-neutral-800 flex items-center justify-center'>
+										<div className='w-9 h-9 rounded-full bg-white/8 flex items-center justify-center'>
 											{getDeviceIcon(
 												device.type,
 												device.productId,
@@ -266,7 +251,7 @@ export default function DevicesList({
 											<h2 className='text-sm font-medium'>
 												{device.label || 'Unlabelled'}
 											</h2>
-											<p className='text-[10px] text-white/50'>
+											<p className='text-[10px] text-[#9A9A9A]'>
 												{getDeviceName(
 													device.type,
 													device.productId,
@@ -274,7 +259,7 @@ export default function DevicesList({
 												· •••
 												{device.productId?.slice(-5)}
 											</p>
-											<p className='text-xs text-white/60 mt-0.5'>
+											<p className='text-xs text-[#9A9A9A] mt-0.5'>
 												Added{' '}
 												{(
 													device.assignedAt ||
@@ -299,11 +284,11 @@ export default function DevicesList({
 									<div className='flex items-center gap-2'>
 										{/* Binding badge */}
 										{binding?.profile ?
-											<span className='inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 text-emerald-400 px-2.5 py-0.5 text-xs'>
+											<span className='inline-flex items-center gap-1.5 rounded-full bg-cp-success/15 text-cp-success px-2.5 py-0.5 text-xs'>
 												<Link2 className='w-3 h-3' />
 												{binding.profile.name}
 											</span>
-										:	<span className='inline-flex items-center gap-1 rounded-full bg-amber-500/15 text-amber-400 px-2.5 py-0.5 text-xs'>
+										:	<span className='inline-flex items-center gap-1 rounded-full bg-amber-300/15 text-amber-300 px-2.5 py-0.5 text-xs'>
 												<Unlink className='w-3 h-3' />
 												Unlinked
 											</span>
@@ -316,10 +301,10 @@ export default function DevicesList({
 
 								{/* Expanded content */}
 								{isExpanded && (
-									<div className='border-t border-white/5 px-4 pb-4'>
+									<div className='border-t border-white/8 px-5 pb-5'>
 										{/* Profile Binding Section */}
 										<div className='mt-4'>
-											<h3 className='text-xs font-semibold uppercase tracking-wider text-white/40 mb-3'>
+											<h3 className='mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9A9A]'>
 												Profile Binding
 											</h3>
 
@@ -345,8 +330,8 @@ export default function DevicesList({
 																height={36}
 																className='rounded-full object-cover'
 															/>
-														:	<div className='w-9 h-9 rounded-full bg-neutral-700 flex items-center justify-center'>
-																<User className='w-4 h-4 text-white/60' />
+														:	<div className='w-9 h-9 rounded-full bg-white/10 flex items-center justify-center'>
+																<User className='w-4 h-4 text-[#9A9A9A]' />
 															</div>
 														}
 														<div>
@@ -359,7 +344,7 @@ export default function DevicesList({
 															</p>
 															{binding.profile
 																.slug && (
-																<p className='text-xs text-white/50'>
+																<p className='text-xs text-[#9A9A9A]'>
 																	/
 																	{
 																		binding
@@ -387,7 +372,7 @@ export default function DevicesList({
 												</div>
 											: isLinking ?
 												<div className='space-y-2'>
-													<p className='text-xs text-white/60 mb-2'>
+													<p className='text-xs text-[#9A9A9A] mb-2'>
 														Select a profile to link
 														this device to:
 													</p>
@@ -396,7 +381,7 @@ export default function DevicesList({
 															No profiles found.{' '}
 															<Link
 																href='/settings/account/create'
-																className='text-sky-400 hover:underline'
+																className='text-cp-primary hover:underline'
 															>
 																Create one
 															</Link>
@@ -433,8 +418,8 @@ export default function DevicesList({
 																		}
 																		className='rounded-full object-cover'
 																	/>
-																:	<div className='w-8 h-8 rounded-full bg-neutral-700 flex items-center justify-center'>
-																		<User className='w-3.5 h-3.5 text-white/60' />
+																:	<div className='w-8 h-8 rounded-full bg-white/10 flex items-center justify-center'>
+																		<User className='w-3.5 h-3.5 text-[#9A9A9A]' />
 																	</div>
 																}
 																<div>
@@ -444,7 +429,7 @@ export default function DevicesList({
 																		}
 																	</p>
 																	{profile.slug && (
-																		<p className='text-xs text-white/50'>
+																		<p className='text-xs text-[#9A9A9A]'>
 																			/
 																			{
 																				profile.slug
@@ -458,7 +443,7 @@ export default function DevicesList({
 													<Button
 														size='sm'
 														variant='ghost'
-														className='text-white/50 mt-1'
+														className='text-[#9A9A9A] mt-1'
 														onClick={() =>
 															setLinkingDevice(
 																null,
@@ -478,7 +463,7 @@ export default function DevicesList({
 													className='flex items-center gap-2 rounded-xl border border-dashed border-white/15 bg-white/[0.02] hover:bg-white/[0.05] p-3 w-full text-left transition disabled:opacity-50'
 												>
 													<Link2 className='w-4 h-4 text-white/40' />
-													<span className='text-sm text-white/60'>
+													<span className='text-sm text-[#9A9A9A]'>
 														Link to a profile
 													</span>
 												</button>
@@ -494,7 +479,7 @@ export default function DevicesList({
 												}
 												className='flex flex-col items-center gap-2 disabled:opacity-50'
 											>
-												<span className='w-12 h-12 rounded-full bg-neutral-800 flex items-center justify-center'>
+												<span className='w-12 h-12 rounded-full bg-white/8 flex items-center justify-center'>
 													<DisconnectIcon className='w-5 h-5' />
 												</span>
 												<span className='text-xs'>
@@ -505,7 +490,7 @@ export default function DevicesList({
 												onClick={handleRefresh}
 												className='flex flex-col items-center gap-2'
 											>
-												<span className='w-12 h-12 rounded-full bg-neutral-800 flex items-center justify-center'>
+												<span className='w-12 h-12 rounded-full bg-white/8 flex items-center justify-center'>
 													<RefreshIcon className='w-5 h-5' />
 												</span>
 												<span className='text-xs'>
@@ -518,7 +503,7 @@ export default function DevicesList({
 												}
 												className='flex flex-col items-center gap-2'
 											>
-												<span className='w-12 h-12 rounded-full bg-neutral-800 flex items-center justify-center'>
+												<span className='w-12 h-12 rounded-full bg-white/8 flex items-center justify-center'>
 													<Pencil className='w-5 h-5' />
 												</span>
 												<span className='text-xs'>

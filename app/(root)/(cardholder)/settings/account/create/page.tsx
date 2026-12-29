@@ -1,19 +1,16 @@
 import { getAuthInfo } from "@/actions/auth";
+import { redirect } from "next/navigation";
 import CreateProfileClient from "@/components/create-profile-client";
+import { Screen } from "@/components/cardholder/page-title";
 
 export default async function CreateProfilePage() {
   const auth = await getAuthInfo();
-  const accessToken = auth?.accessToken;
+  if ("error" in auth || auth.isExpired) redirect("/");
 
   return (
-    <main className="min-h-screen bg-black text-white p-4 pt-24">
-      <h1 className="text-2xl font-bold">Create a new profile</h1>
-      <p className="text-white/50 text-sm mt-1 mb-6">
-        Set up a new public contact profile for your LYNCON account.
-      </p>
-
+    <Screen narrow>
       <CreateProfileClient
-        accessToken={accessToken!}
+        accessToken={auth.accessToken}
         defaultValues={{
           name: "",
           position: "",
@@ -23,6 +20,6 @@ export default async function CreateProfilePage() {
           coverImage: null,
         }}
       />
-    </main>
+    </Screen>
   );
 }
