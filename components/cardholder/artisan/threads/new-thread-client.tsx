@@ -123,7 +123,7 @@ export default function NewThreadClient({
 					<ArrowLeft className='w-5 h-5' />
 				</Link>
 				<div>
-					<h1 className='text-lg font-semibold'>New Inquiry</h1>
+					<h1 className='text-[28px] font-bold leading-[1.05] tracking-[-0.035em]'>New Inquiry</h1>
 					{artisanName && (
 						<p className='text-xs text-white/50'>
 							to {artisanName}
@@ -142,14 +142,14 @@ export default function NewThreadClient({
 						title='Select a service'
 						value={selectedServiceId}
 						onChange={(e) => setSelectedServiceId(e.target.value)}
-						className='w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-purple-500'
+						className='w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-cp-primary'
 					>
-						<option value='' className='bg-neutral-900 text-white'>General inquiry</option>
+						<option value='' className='bg-[#131313] text-white'>General inquiry</option>
 						{services.map((s) => (
 							<option
 								key={s.id}
 								value={s.id}
-								className='bg-neutral-900 text-white'
+								className='bg-[#131313] text-white'
 							>
 								{s.name}
 								{s.price ?
@@ -171,7 +171,7 @@ export default function NewThreadClient({
 					value={message}
 					onChange={(e) => setMessage(e.target.value)}
 					rows={5}
-					className='bg-white/5 border-white/10 rounded-xl text-sm text-white placeholder:text-white/30 resize-none focus:ring-1 focus:ring-purple-500'
+					className='bg-white/5 border-white/10 rounded-xl text-sm text-white placeholder:text-white/30 resize-none focus:ring-1 focus:ring-cp-primary'
 				/>
 			</div>
 
@@ -179,7 +179,7 @@ export default function NewThreadClient({
 			<Button
 				onClick={handleSend}
 				disabled={sending || !message.trim()}
-				className='w-full bg-purple-600 hover:bg-purple-700 text-white rounded-xl py-2.5'
+				className='w-full bg-cp-primary hover:bg-cp-primary-hover text-cp-on-primary rounded-xl py-2.5'
 			>
 				{sending ?
 					<Loader2 className='w-4 h-4 animate-spin mr-2' />

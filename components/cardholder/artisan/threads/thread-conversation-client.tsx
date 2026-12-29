@@ -96,11 +96,11 @@ function isSameDay(a: string, b: string): boolean {
 function statusColor(status: ThreadStatus): string {
 	switch (status) {
 		case 'OPEN':
-			return 'bg-blue-500/20 text-blue-300';
+			return 'bg-cp-primary/20 text-cp-primary';
 		case 'PROPOSAL_SENT':
 			return 'bg-amber-500/20 text-amber-300';
 		case 'BOOKED':
-			return 'bg-emerald-500/20 text-emerald-300';
+			return 'bg-cp-success/20 text-cp-success';
 		case 'CLOSED':
 			return 'bg-white/10 text-white/50';
 		default:
@@ -617,15 +617,15 @@ export default function ThreadConversationClient({
 					<div className='w-full max-w-[85%]'>
 						{/* Sender label */}
 						{!isMe && (
-							<p className='mb-1 text-xs font-medium text-purple-400'>
+							<p className='mb-1 text-xs font-medium text-cp-primary'>
 								{threadPartyName(thread, false)}
 							</p>
 						)}
 						{/* Proposal card */}
-						<div className='rounded-xl border border-purple-500/20 bg-purple-900/20 p-4'>
+						<div className='rounded-xl border border-cp-primary/20 bg-cp-primary/10 p-4'>
 							<div className='mb-3 flex items-center gap-2'>
-								<ClipboardList className='h-4 w-4 text-purple-400' />
-								<span className='text-sm font-semibold text-purple-300'>
+								<ClipboardList className='h-4 w-4 text-cp-primary' />
+								<span className='text-sm font-semibold text-cp-primary'>
 									Proposal
 								</span>
 							</div>
@@ -729,7 +729,7 @@ export default function ThreadConversationClient({
 								)}
 
 							{thread.status === 'BOOKED' && (
-								<div className='flex items-center gap-1.5 text-xs text-emerald-400'>
+								<div className='flex items-center gap-1.5 text-xs text-cp-success'>
 									<CheckCircle2 className='h-3.5 w-3.5' />
 									Accepted — Booking created
 								</div>
@@ -750,14 +750,14 @@ export default function ThreadConversationClient({
 					className={`max-w-[75%] ${isMe ? 'items-end' : 'items-start'}`}
 				>
 					{!isMe && (
-						<p className='mb-1 text-xs font-medium text-purple-400'>
+						<p className='mb-1 text-xs font-medium text-cp-primary'>
 							{threadPartyName(thread, false)}
 						</p>
 					)}
 					<div
 						className={`rounded-2xl px-4 py-2.5 ${
 							isMe ?
-								'rounded-br-md bg-purple-600 text-white'
+								'rounded-br-md bg-cp-primary text-cp-on-primary'
 							:	'rounded-bl-md bg-white/10 text-white'
 						}`}
 					>
@@ -790,7 +790,7 @@ export default function ThreadConversationClient({
 			},
 			CONFIRMED: {
 				label: 'Confirmed',
-				color: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
+				color: 'bg-cp-primary/20 text-cp-primary border-cp-primary/30',
 			},
 			IN_PROGRESS: {
 				label: 'In Progress',
@@ -798,7 +798,7 @@ export default function ThreadConversationClient({
 			},
 			COMPLETED: {
 				label: 'Completed',
-				color: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+				color: 'bg-cp-success/20 text-cp-success border-cp-success/30',
 			},
 			CANCELLED: {
 				label: 'Cancelled',
@@ -863,7 +863,7 @@ export default function ThreadConversationClient({
 						{booking.status === 'PENDING' && (
 							<Button
 								size='sm'
-								className='flex-1 bg-blue-600 hover:bg-blue-700'
+								className='flex-1 bg-cp-primary hover:bg-cp-primary-hover'
 								disabled={actionLoading === 'booking-confirm'}
 								onClick={() => handleBookingAction('confirm')}
 							>
@@ -904,7 +904,7 @@ export default function ThreadConversationClient({
 
 				{/* Completed indicator for client */}
 				{myRole === 'CLIENT' && booking.status === 'COMPLETED' && (
-					<div className='mt-2 flex items-center gap-1.5 text-xs text-emerald-400'>
+					<div className='mt-2 flex items-center gap-1.5 text-xs text-cp-success'>
 						<CheckCircle2 className='h-3.5 w-3.5' />
 						<span>Job completed</span>
 					</div>
@@ -935,7 +935,7 @@ export default function ThreadConversationClient({
 		// Both confirmed
 		if (clientConfirmed && artisanConfirmed) {
 			return (
-				<div className='mx-4 mb-2 flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-900/20 px-4 py-3 text-xs text-emerald-300'>
+				<div className='mx-4 mb-2 flex items-center gap-2 rounded-lg border border-cp-success/20 bg-cp-success/10 px-4 py-3 text-xs text-cp-success'>
 					<CheckCircle2 className='h-4 w-4 shrink-0' />
 					<span>Payment confirmed by both parties</span>
 				</div>
@@ -945,7 +945,7 @@ export default function ThreadConversationClient({
 		// If booking is paid
 		if (booking.isPaid) {
 			return (
-				<div className='mx-4 mb-2 flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-900/20 px-4 py-3 text-xs text-emerald-300'>
+				<div className='mx-4 mb-2 flex items-center gap-2 rounded-lg border border-cp-success/20 bg-cp-success/10 px-4 py-3 text-xs text-cp-success'>
 					<CheckCircle2 className='h-4 w-4 shrink-0' />
 					<span>Payment completed</span>
 				</div>
@@ -966,7 +966,7 @@ export default function ThreadConversationClient({
 					{/* Status indicators */}
 					<div className='flex items-center gap-2 text-xs'>
 						{clientConfirmed ?
-							<span className='text-emerald-400'>
+							<span className='text-cp-success'>
 								✓ Client confirmed payment sent
 							</span>
 						:	<span className='text-white/40'>
@@ -976,7 +976,7 @@ export default function ThreadConversationClient({
 					</div>
 					<div className='flex items-center gap-2 text-xs'>
 						{artisanConfirmed ?
-							<span className='text-emerald-400'>
+							<span className='text-cp-success'>
 								✓ Artisan confirmed payment received
 							</span>
 						:	<span className='text-white/40'>
@@ -990,7 +990,7 @@ export default function ThreadConversationClient({
 						{myRole === 'CLIENT' && !clientConfirmed && (
 							<Button
 								size='sm'
-								className='flex-1 bg-purple-600 hover:bg-purple-700'
+								className='flex-1 bg-cp-primary hover:bg-cp-primary-hover'
 								onClick={() => setShowPaymentConfirm(true)}
 							>
 								Confirm Payment Sent
@@ -999,7 +999,7 @@ export default function ThreadConversationClient({
 						{myRole === 'ARTISAN' && !artisanConfirmed && (
 							<Button
 								size='sm'
-								className='flex-1 bg-purple-600 hover:bg-purple-700'
+								className='flex-1 bg-cp-primary hover:bg-cp-primary-hover'
 								onClick={() => setShowPaymentConfirm(true)}
 							>
 								Confirm Payment Received
@@ -1052,7 +1052,7 @@ export default function ThreadConversationClient({
 						return profileSlug ?
 								<Link
 									href={`/p/${profileSlug}?from=thread&threadId=${thread.id}`}
-									className='truncate text-sm font-semibold text-white hover:text-purple-300 transition'
+									className='truncate text-sm font-semibold text-white hover:text-cp-primary transition'
 								>
 									{otherPartyName}
 								</Link>
@@ -1090,7 +1090,7 @@ export default function ThreadConversationClient({
 						<MoreVertical className='h-5 w-5' />
 					</Button>
 					{showMenu && (
-						<div className='absolute right-0 top-10 z-50 w-56 rounded-lg border border-white/10 bg-neutral-900 py-1 shadow-lg'>
+						<div className='absolute right-0 top-10 z-50 w-56 rounded-lg border border-white/10 bg-[#131313] py-1 shadow-lg'>
 							{/* Quick Actions */}
 							{myRole === 'CLIENT' &&
 								thread.artisan?.profile?.slug && (
@@ -1193,7 +1193,7 @@ export default function ThreadConversationClient({
 						<div className='mb-2'>
 							<button
 								onClick={() => setShowProposalDialog(true)}
-								className='flex items-center gap-1.5 rounded-lg border border-purple-500/30 px-3 py-1.5 text-xs text-purple-400 transition-colors hover:bg-purple-500/10'
+								className='flex items-center gap-1.5 rounded-lg border border-cp-primary/30 px-3 py-1.5 text-xs text-cp-primary transition-colors hover:bg-cp-primary-hover/10'
 							>
 								<ClipboardList className='h-3.5 w-3.5' />
 								Send Proposal
@@ -1206,12 +1206,12 @@ export default function ThreadConversationClient({
 							onChange={(e) => setMessageText(e.target.value)}
 							onKeyDown={handleKeyDown}
 							placeholder='Type a message...'
-							className='max-h-32 min-h-[40px] flex-1 resize-none rounded-xl border-white/10 bg-white/5 text-sm text-white placeholder:text-white/30 focus-visible:ring-purple-500/40'
+							className='max-h-32 min-h-[40px] flex-1 resize-none rounded-xl border-white/10 bg-white/5 text-sm text-white placeholder:text-white/30 focus-visible:ring-cp-primary/40'
 							rows={1}
 						/>
 						<Button
 							size='icon'
-							className='shrink-0 bg-purple-600 hover:bg-purple-700'
+							className='shrink-0 bg-cp-primary hover:bg-cp-primary-hover'
 							disabled={!messageText.trim() || sending}
 							onClick={handleSendMessage}
 						>
@@ -1233,7 +1233,7 @@ export default function ThreadConversationClient({
 				open={showProposalDialog}
 				onOpenChange={setShowProposalDialog}
 			>
-				<DialogContent className='border-white/10 bg-neutral-900 text-white'>
+				<DialogContent className='border-white/10 bg-[#131313] text-white'>
 					<DialogHeader>
 						<DialogTitle>Send Proposal</DialogTitle>
 						<DialogDescription className='text-white/50'>
@@ -1297,7 +1297,7 @@ export default function ThreadConversationClient({
 											proposalForm.paymentPreference ===
 											'WALLET'
 										) ?
-											'border-purple-500 bg-purple-500/20 text-purple-300'
+											'border-cp-primary bg-cp-primary/20 text-cp-primary'
 										:	'border-white/10 bg-white/5 text-white/50 hover:bg-white/10'
 									}`}
 								>
@@ -1317,7 +1317,7 @@ export default function ThreadConversationClient({
 											proposalForm.paymentPreference ===
 											'OFFLINE'
 										) ?
-											'border-purple-500 bg-purple-500/20 text-purple-300'
+											'border-cp-primary bg-cp-primary/20 text-cp-primary'
 										:	'border-white/10 bg-white/5 text-white/50 hover:bg-white/10'
 									}`}
 								>
@@ -1405,7 +1405,7 @@ export default function ThreadConversationClient({
 							Cancel
 						</Button>
 						<Button
-							className='bg-purple-600 hover:bg-purple-700'
+							className='bg-cp-primary hover:bg-cp-primary-hover'
 							disabled={actionLoading === 'proposal'}
 							onClick={handleSendProposal}
 						>
@@ -1423,7 +1423,7 @@ export default function ThreadConversationClient({
 				open={showCloseConfirm}
 				onOpenChange={setShowCloseConfirm}
 			>
-				<DialogContent className='border-white/10 bg-neutral-900 text-white'>
+				<DialogContent className='border-white/10 bg-[#131313] text-white'>
 					<DialogHeader>
 						<DialogTitle>Close Conversation</DialogTitle>
 						<DialogDescription className='text-white/50'>
@@ -1458,7 +1458,7 @@ export default function ThreadConversationClient({
 				open={showPaymentConfirm}
 				onOpenChange={setShowPaymentConfirm}
 			>
-				<DialogContent className='border-white/10 bg-neutral-900 text-white'>
+				<DialogContent className='border-white/10 bg-[#131313] text-white'>
 					<DialogHeader>
 						<DialogTitle>
 							{myRole === 'CLIENT' ?
@@ -1525,7 +1525,7 @@ export default function ThreadConversationClient({
 				open={showDisputeDialog}
 				onOpenChange={setShowDisputeDialog}
 			>
-				<DialogContent className='border-white/10 bg-neutral-900 text-white'>
+				<DialogContent className='border-white/10 bg-[#131313] text-white'>
 					<DialogHeader>
 						<DialogTitle>Dispute Payment</DialogTitle>
 						<DialogDescription className='text-white/50'>

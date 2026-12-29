@@ -61,11 +61,11 @@ function statusColor(status: BookingStatus): string {
 		case 'PENDING':
 			return 'bg-amber-500/20 text-amber-300 border-amber-500/30';
 		case 'CONFIRMED':
-			return 'bg-blue-500/20 text-blue-300 border-blue-500/30';
+			return 'bg-cp-primary/20 text-cp-primary border-cp-primary/30';
 		case 'IN_PROGRESS':
-			return 'bg-purple-500/20 text-purple-300 border-purple-500/30';
+			return 'bg-cp-primary/20 text-cp-primary border-cp-primary/30';
 		case 'COMPLETED':
-			return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+			return 'bg-cp-success/20 text-cp-success border-cp-success/30';
 		case 'CANCELLED':
 			return 'bg-red-500/20 text-red-300 border-red-500/30';
 		case 'NO_SHOW':
@@ -313,7 +313,7 @@ export default function BookingDetailClient({
 							<ArrowLeft className='h-5 w-5' />
 						</Button>
 					</Link>
-					<h1 className='text-lg font-semibold text-white'>
+					<h1 className='text-[28px] font-bold leading-[1.05] tracking-[-0.035em]'>
 						Booking Details
 					</h1>
 				</div>
@@ -330,7 +330,7 @@ export default function BookingDetailClient({
 				{/* Service */}
 				{booking.service?.name && (
 					<div className='flex items-start gap-3'>
-						<ClipboardList className='mt-0.5 h-4 w-4 text-purple-400 shrink-0' />
+						<ClipboardList className='mt-0.5 h-4 w-4 text-cp-primary shrink-0' />
 						<div>
 							<p className='text-xs text-white/40'>Service</p>
 							<p className='text-sm font-medium text-white'>
@@ -342,7 +342,7 @@ export default function BookingDetailClient({
 
 				{/* Customer / Artisan */}
 				<div className='flex items-start gap-3'>
-					<User className='mt-0.5 h-4 w-4 text-purple-400 shrink-0' />
+					<User className='mt-0.5 h-4 w-4 text-cp-primary shrink-0' />
 					<div>
 						<p className='text-xs text-white/40'>
 							{viewerRole === 'ARTISAN' ? 'Customer' : 'Artisan'}
@@ -358,7 +358,7 @@ export default function BookingDetailClient({
 				{/* Schedule */}
 				{booking.scheduledDate && (
 					<div className='flex items-start gap-3'>
-						<Calendar className='mt-0.5 h-4 w-4 text-purple-400 shrink-0' />
+						<Calendar className='mt-0.5 h-4 w-4 text-cp-primary shrink-0' />
 						<div>
 							<p className='text-xs text-white/40'>
 								Scheduled Date
@@ -372,7 +372,7 @@ export default function BookingDetailClient({
 
 				{booking.scheduledTime && (
 					<div className='flex items-start gap-3'>
-						<Clock className='mt-0.5 h-4 w-4 text-purple-400 shrink-0' />
+						<Clock className='mt-0.5 h-4 w-4 text-cp-primary shrink-0' />
 						<div>
 							<p className='text-xs text-white/40'>Time</p>
 							<p className='text-sm font-medium text-white'>
@@ -385,7 +385,7 @@ export default function BookingDetailClient({
 				{/* Price */}
 				{booking.agreedPrice && (
 					<div className='flex items-start gap-3'>
-						<DollarSign className='mt-0.5 h-4 w-4 text-purple-400 shrink-0' />
+						<DollarSign className='mt-0.5 h-4 w-4 text-cp-primary shrink-0' />
 						<div>
 							<p className='text-xs text-white/40'>
 								Agreed Price
@@ -440,7 +440,7 @@ export default function BookingDetailClient({
 					<div className='flex flex-col gap-2'>
 						{booking.status === 'PENDING' && (
 							<Button
-								className='w-full bg-blue-600 hover:bg-blue-700'
+								className='w-full bg-cp-primary hover:bg-cp-primary-hover'
 								disabled={actionLoading === 'confirm'}
 								onClick={() => handleAction('confirm')}
 							>
@@ -502,7 +502,7 @@ export default function BookingDetailClient({
 						{booking.isPaid && (
 							<Badge
 								variant='outline'
-								className='bg-emerald-500/20 text-emerald-300 border-emerald-500/30 text-[10px]'
+								className='bg-cp-success/20 text-cp-success border-cp-success/30 text-[10px]'
 							>
 								Paid
 							</Badge>
@@ -515,7 +515,7 @@ export default function BookingDetailClient({
 							<span>Payment disputed — under review</span>
 						</div>
 					: clientConfirmed && artisanConfirmed ?
-						<div className='flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-900/20 px-3 py-2 text-xs text-emerald-300'>
+						<div className='flex items-center gap-2 rounded-lg border border-cp-success/20 bg-cp-success/10 px-3 py-2 text-xs text-cp-success'>
 							<CheckCircle2 className='h-4 w-4 shrink-0' />
 							<span>Payment confirmed by both parties</span>
 						</div>
@@ -524,7 +524,7 @@ export default function BookingDetailClient({
 							<div className='flex flex-col gap-1.5 text-xs'>
 								<div className='flex items-center gap-2'>
 									{clientConfirmed ?
-										<span className='text-emerald-400'>
+										<span className='text-cp-success'>
 											✓ Client confirmed payment sent
 										</span>
 									:	<span className='text-white/40'>
@@ -534,7 +534,7 @@ export default function BookingDetailClient({
 								</div>
 								<div className='flex items-center gap-2'>
 									{artisanConfirmed ?
-										<span className='text-emerald-400'>
+										<span className='text-cp-success'>
 											✓ Artisan confirmed payment received
 										</span>
 									:	<span className='text-white/40'>
@@ -550,7 +550,7 @@ export default function BookingDetailClient({
 									!clientConfirmed && (
 										<Button
 											size='sm'
-											className='flex-1 bg-purple-600 hover:bg-purple-700'
+											className='flex-1 bg-cp-primary hover:bg-cp-primary-hover'
 											onClick={() =>
 												setShowPaymentConfirm(true)
 											}
@@ -562,7 +562,7 @@ export default function BookingDetailClient({
 									!artisanConfirmed && (
 										<Button
 											size='sm'
-											className='flex-1 bg-purple-600 hover:bg-purple-700'
+											className='flex-1 bg-cp-primary hover:bg-cp-primary-hover'
 											onClick={() =>
 												setShowPaymentConfirm(true)
 											}
@@ -596,7 +596,7 @@ export default function BookingDetailClient({
 					href={`/connect/artisan/threads/${booking.thread.id}`}
 					className='flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 transition-colors hover:bg-white/10'
 				>
-					<MessageSquare className='h-5 w-5 text-purple-400' />
+					<MessageSquare className='h-5 w-5 text-cp-primary' />
 					<div className='flex-1'>
 						<p className='text-sm font-medium text-white'>
 							View Conversation
@@ -619,7 +619,7 @@ export default function BookingDetailClient({
 				open={showCancelDialog}
 				onOpenChange={setShowCancelDialog}
 			>
-				<DialogContent className='border-white/10 bg-neutral-900'>
+				<DialogContent className='border-white/10 bg-[#131313]'>
 					<DialogHeader>
 						<DialogTitle className='text-white'>
 							Cancel Booking
@@ -665,7 +665,7 @@ export default function BookingDetailClient({
 				open={showPaymentConfirm}
 				onOpenChange={setShowPaymentConfirm}
 			>
-				<DialogContent className='border-white/10 bg-neutral-900'>
+				<DialogContent className='border-white/10 bg-[#131313]'>
 					<DialogHeader>
 						<DialogTitle className='text-white'>
 							Confirm Payment
@@ -685,7 +685,7 @@ export default function BookingDetailClient({
 							Go Back
 						</Button>
 						<Button
-							className='bg-purple-600 hover:bg-purple-700'
+							className='bg-cp-primary hover:bg-cp-primary-hover'
 							disabled={actionLoading === 'payment'}
 							onClick={handleConfirmPayment}
 						>
@@ -703,7 +703,7 @@ export default function BookingDetailClient({
 				open={showDisputeDialog}
 				onOpenChange={setShowDisputeDialog}
 			>
-				<DialogContent className='border-white/10 bg-neutral-900'>
+				<DialogContent className='border-white/10 bg-[#131313]'>
 					<DialogHeader>
 						<DialogTitle className='text-white'>
 							Dispute Payment

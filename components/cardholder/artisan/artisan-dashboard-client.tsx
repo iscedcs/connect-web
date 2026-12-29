@@ -60,7 +60,7 @@ export default function ArtisanDashboardClient({
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold">
+            <h1 className="text-[28px] font-bold leading-[1.05] tracking-[-0.035em]">
               {artisan.profile?.name || "Your Artisan Profile"}
             </h1>
             <StatusBadge status={artisan.status} />
@@ -117,13 +117,13 @@ export default function ArtisanDashboardClient({
             sub={`${artisan.totalReviews} reviews`}
           />
           <StatCard
-            icon={<CalendarCheck className="size-4 text-blue-400" />}
+            icon={<CalendarCheck className="size-4 text-cp-primary" />}
             label="Bookings"
             value={String(recentBookings?.total ?? artisan.totalBookings)}
             sub="total bookings"
           />
           <StatCard
-            icon={<TrendingUp className="size-4 text-emerald-400" />}
+            icon={<TrendingUp className="size-4 text-cp-success" />}
             label="Total Earnings"
             value={
               earnings ? `₦${earnings.totalEarnings.toLocaleString()}` : "—"
@@ -131,7 +131,7 @@ export default function ArtisanDashboardClient({
             sub="NGN"
           />
           <StatCard
-            icon={<Clock className="size-4 text-purple-400" />}
+            icon={<Clock className="size-4 text-cp-primary" />}
             label="Reviews"
             value={String(artisan.totalReviews)}
             sub="total reviews"
@@ -200,7 +200,7 @@ export default function ArtisanDashboardClient({
             </h2>
             <Link
               href="/connect/artisan/bookings"
-              className="text-xs text-purple-400 hover:text-purple-300"
+              className="text-xs text-cp-primary hover:text-cp-primary"
             >
               View all
             </Link>
@@ -220,7 +220,7 @@ export default function ArtisanDashboardClient({
 
 function StatusBadge({ status }: { status: string }) {
 	const colorMap: Record<string, string> = {
-		ACTIVE: 'bg-emerald-500/20 text-emerald-400',
+		ACTIVE: 'bg-cp-success/20 text-cp-success',
 		PENDING_REVIEW: 'bg-amber-500/20 text-amber-400',
 		SUSPENDED: 'bg-red-500/20 text-red-400',
 		DEACTIVATED: 'bg-white/10 text-white/50',
@@ -283,7 +283,7 @@ function QuickLink({
 			<div className='text-white/60'>{icon}</div>
 			<span className='flex-1 text-sm font-medium'>{label}</span>
 			{badge != null && badge > 0 && (
-				<span className='bg-purple-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full'>
+				<span className='bg-cp-primary text-cp-on-primary text-[10px] font-bold px-2 py-0.5 rounded-full'>
 					{badge}
 				</span>
 			)}
@@ -298,9 +298,9 @@ function QuickLink({
 function BookingRow({ booking }: { booking: Booking }) {
 	const statusColors: Record<string, string> = {
 		PENDING: 'text-amber-400',
-		CONFIRMED: 'text-blue-400',
-		IN_PROGRESS: 'text-purple-400',
-		COMPLETED: 'text-emerald-400',
+		CONFIRMED: 'text-cp-primary',
+		IN_PROGRESS: 'text-cp-primary',
+		COMPLETED: 'text-cp-success',
 		CANCELLED: 'text-red-400',
 		NO_SHOW: 'text-orange-400',
 	};

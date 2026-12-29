@@ -123,7 +123,7 @@ export default function ArtisanPromotionsClient({
 						<ArrowLeft className='size-4' />
 					</Link>
 					<div>
-						<h1 className='text-xl font-semibold'>Promotions</h1>
+						<h1 className='text-[28px] font-bold leading-[1.05] tracking-[-0.035em]'>Promotions</h1>
 						<p className='text-xs text-white/50'>
 							Boost your visibility
 						</p>
@@ -133,7 +133,7 @@ export default function ArtisanPromotionsClient({
 					<Button
 						size='sm'
 						onClick={() => setShowForm(true)}
-						className='bg-purple-600 hover:bg-purple-700 text-xs'
+						className='bg-cp-primary hover:bg-cp-primary-hover text-xs'
 					>
 						<Plus className='size-3.5 mr-1' />
 						New
@@ -143,7 +143,7 @@ export default function ArtisanPromotionsClient({
 
 			{/* Create Form */}
 			{showForm && (
-				<div className='bg-white/5 rounded-xl p-4 space-y-4 border border-purple-500/20'>
+				<div className='bg-white/5 rounded-xl p-4 space-y-4 border border-cp-primary/20'>
 					<div className='flex items-center justify-between'>
 						<h2 className='text-sm font-medium'>New Promotion</h2>
 						<button
@@ -167,7 +167,7 @@ export default function ArtisanPromotionsClient({
 									onClick={() => setType(pt.value)}
 									className={`w-full text-left p-3 rounded-lg border transition-colors ${
 										type === pt.value ?
-											'border-purple-500 bg-purple-500/10'
+											'border-cp-primary bg-cp-primary/10'
 										:	'border-white/10 bg-white/5 hover:bg-white/10'
 									}`}
 								>
@@ -200,7 +200,7 @@ export default function ArtisanPromotionsClient({
 					<Button
 						onClick={handleCreate}
 						disabled={loading}
-						className='w-full bg-purple-600 hover:bg-purple-700'
+						className='w-full bg-cp-primary hover:bg-cp-primary-hover'
 					>
 						{loading ? 'Creating...' : 'Create Promotion'}
 					</Button>
@@ -280,7 +280,7 @@ function PromotionCard({
 			<div
 				className={`size-10 rounded-lg flex items-center justify-center shrink-0 ${
 					promo.status === 'ACTIVE' ?
-						'bg-purple-500/20 text-purple-300'
+						'bg-cp-primary/20 text-cp-primary'
 					:	'bg-white/10 text-white/40'
 				}`}
 			>
@@ -290,7 +290,7 @@ function PromotionCard({
 				<div className='flex items-center gap-2'>
 					<p className='text-sm font-medium'>{typeLabel}</p>
 					{promo.status === 'ACTIVE' && (
-						<span className='text-[10px] bg-green-500/20 text-green-300 px-1.5 py-0.5 rounded-full'>
+						<span className='text-[10px] bg-cp-success/20 text-cp-success px-1.5 py-0.5 rounded-full'>
 							Active
 						</span>
 					)}

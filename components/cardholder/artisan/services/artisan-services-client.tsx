@@ -180,7 +180,7 @@ export default function ArtisanServicesClient({
 					<ArrowLeft className='size-4' />
 				</Link>
 				<div className='flex-1'>
-					<h1 className='text-xl font-semibold'>Services</h1>
+					<h1 className='text-[28px] font-bold leading-[1.05] tracking-[-0.035em]'>Services</h1>
 					<p className='text-xs text-white/50'>
 						{services.length} service
 						{services.length !== 1 ? 's' : ''}
@@ -190,7 +190,7 @@ export default function ArtisanServicesClient({
 					<Button
 						onClick={() => setShowForm(true)}
 						size='sm'
-						className='bg-purple-600 hover:bg-purple-700'
+						className='bg-cp-primary hover:bg-cp-primary-hover'
 					>
 						<Plus className='size-4 mr-1' />
 						Add
@@ -279,7 +279,7 @@ export default function ArtisanServicesClient({
 					<Button
 						onClick={handleSubmit}
 						disabled={submitting}
-						className='w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-60'
+						className='w-full bg-cp-primary hover:bg-cp-primary-hover disabled:opacity-60'
 					>
 						{submitting ?
 							<>

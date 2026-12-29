@@ -144,8 +144,8 @@ export default function ArtisanSetupWizard({
 	if (step === 'done') {
 		return (
 			<div className='flex flex-col items-center justify-center py-20 gap-6 text-center'>
-				<div className='bg-emerald-500/20 w-16 h-16 rounded-full flex items-center justify-center'>
-					<CheckCircle2 className='size-8 text-emerald-400' />
+				<div className='bg-cp-success/20 w-16 h-16 rounded-full flex items-center justify-center'>
+					<CheckCircle2 className='size-8 text-cp-success' />
 				</div>
 				<div>
 					<h2 className='text-xl font-semibold'>
@@ -158,7 +158,7 @@ export default function ArtisanSetupWizard({
 				</div>
 				<Button
 					onClick={() => router.push('/connect/artisan')}
-					className='bg-purple-600 hover:bg-purple-700'
+					className='bg-cp-primary hover:bg-cp-primary-hover'
 				>
 					Go to Artisan Dashboard
 					<ArrowRight className='ml-2 size-4' />
@@ -188,7 +188,7 @@ export default function ArtisanSetupWizard({
 					</button>
 				)}
 				<div>
-					<h1 className='text-xl font-semibold'>Become an Artisan</h1>
+					<h1 className='text-[28px] font-bold leading-[1.05] tracking-[-0.035em]'>Become an Artisan</h1>
 					<p className='text-xs text-white/50'>
 						Step {currentIndex + 1} of {steps.length} —{' '}
 						{stepLabels[currentIndex]}
@@ -202,7 +202,7 @@ export default function ArtisanSetupWizard({
 					<div
 						key={s}
 						className={`h-1 flex-1 rounded-full transition-colors ${
-							i <= currentIndex ? 'bg-purple-500' : 'bg-white/10'
+							i <= currentIndex ? 'bg-cp-primary' : 'bg-white/10'
 						}`}
 					/>
 				))}
@@ -229,7 +229,7 @@ export default function ArtisanSetupWizard({
 					<Button
 						onClick={() => setStep('categories')}
 						disabled={!canProceedFromInfo}
-						className='w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-40'
+						className='w-full bg-cp-primary hover:bg-cp-primary-hover disabled:opacity-40'
 					>
 						Continue
 						<ArrowRight className='ml-2 size-4' />
@@ -260,7 +260,7 @@ export default function ArtisanSetupWizard({
 										onClick={() => toggleCategory(cat.id)}
 										className={`p-3 rounded-xl text-left text-sm transition-colors border ${
 											isSelected ?
-												'bg-purple-500/20 border-purple-500/50 text-purple-300'
+												'bg-cp-primary/20 border-cp-primary/50 text-cp-primary'
 											:	'bg-white/5 border-white/10 text-white/70 hover:bg-white/10'
 										}`}
 									>
@@ -294,7 +294,7 @@ export default function ArtisanSetupWizard({
 					<Button
 						onClick={() => setStep('hours')}
 						disabled={!canProceedFromCategories}
-						className='w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-40'
+						className='w-full bg-cp-primary hover:bg-cp-primary-hover disabled:opacity-40'
 					>
 						Continue
 						<ArrowRight className='ml-2 size-4' />
@@ -326,7 +326,7 @@ export default function ArtisanSetupWizard({
 										onClick={() => toggleDay(wd.day)}
 										className={`w-16 px-2 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
 											isActive ?
-												'bg-purple-500/20 border-purple-500/50 text-purple-300'
+												'bg-cp-primary/20 border-cp-primary/50 text-cp-primary'
 											:	'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
 										}`}
 									>
@@ -370,7 +370,7 @@ export default function ArtisanSetupWizard({
 
 					<Button
 						onClick={() => setStep('review')}
-						className='w-full bg-purple-600 hover:bg-purple-700'
+						className='w-full bg-cp-primary hover:bg-cp-primary-hover'
 					>
 						Review & Submit
 						<ArrowRight className='ml-2 size-4' />
@@ -448,7 +448,7 @@ export default function ArtisanSetupWizard({
 					<Button
 						onClick={handleSubmit}
 						disabled={submitting || !termsAccepted}
-						className='w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-60'
+						className='w-full bg-cp-primary hover:bg-cp-primary-hover disabled:opacity-60'
 					>
 						{submitting ?
 							<>

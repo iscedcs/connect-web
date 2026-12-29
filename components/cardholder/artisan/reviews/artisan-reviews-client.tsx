@@ -50,7 +50,7 @@ export default function ArtisanReviewsClient({
           <ArrowLeft className="size-4 text-white" />
         </Link>
         <div>
-          <h1 className="text-xl font-semibold text-white">Reviews</h1>
+          <h1 className="text-[28px] font-bold leading-[1.05] tracking-[-0.035em]">Reviews</h1>
           <p className="text-xs text-white/70">
             {total} review{total !== 1 ? "s" : ""} &middot;{" "}
             {artisan.averageRating > 0
@@ -62,7 +62,7 @@ export default function ArtisanReviewsClient({
 
       {/* Summary */}
       {artisan.averageRating > 0 && (
-        <div className="bg-gradient-to-br from-purple-600/30 to-purple-900/30 rounded-2xl p-5 border border-purple-500/20 flex items-center gap-4">
+        <div className="bg-[linear-gradient(135deg,#0C2A3D,#131313_60%)] rounded-2xl p-5 border border-cp-primary/20 flex items-center gap-4">
           <div className="text-center">
             <p className="text-3xl font-bold text-white">
               {Number(artisan.averageRating).toFixed(1)}

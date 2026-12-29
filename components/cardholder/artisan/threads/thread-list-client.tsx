@@ -42,11 +42,11 @@ const STATUS_FILTERS: { value: string; label: string }[] = [
 function statusColor(status: ThreadStatus): string {
 	switch (status) {
 		case 'OPEN':
-			return 'bg-blue-500/20 text-blue-300';
+			return 'bg-cp-primary/20 text-cp-primary';
 		case 'PROPOSAL_SENT':
 			return 'bg-amber-500/20 text-amber-300';
 		case 'BOOKED':
-			return 'bg-emerald-500/20 text-emerald-300';
+			return 'bg-cp-success/20 text-cp-success';
 		case 'CLOSED':
 			return 'bg-white/10 text-white/50';
 		default:
@@ -151,7 +151,7 @@ export default function ThreadListClient({
 							<ArrowLeft className='h-5 w-5' />
 						</Button>
 					</Link>
-					<h1 className='text-xl font-semibold text-white'>
+					<h1 className='text-[28px] font-bold leading-[1.05] tracking-[-0.035em]'>
 						Messages
 					</h1>
 				</div>
@@ -167,7 +167,7 @@ export default function ThreadListClient({
 						}}
 						className={`flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
 							activeTab === 'inquiries' ?
-								'bg-purple-600 text-white'
+								'bg-cp-primary text-cp-on-primary'
 							:	'text-white/60 hover:text-white'
 						}`}
 					>
@@ -186,7 +186,7 @@ export default function ThreadListClient({
 						}}
 						className={`flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
 							activeTab === 'inbox' ?
-								'bg-purple-600 text-white'
+								'bg-cp-primary text-cp-on-primary'
 							:	'text-white/60 hover:text-white'
 						}`}
 					>
@@ -210,7 +210,7 @@ export default function ThreadListClient({
 							onClick={() => setActiveFilter(f.value)}
 							className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
 								activeFilter === f.value ?
-									'bg-purple-600 text-white'
+									'bg-cp-primary text-cp-on-primary'
 								:	'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white'
 							}`}
 						>
@@ -235,7 +235,7 @@ export default function ThreadListClient({
 						<Link href='/connect/artisan/directory'>
 							<Button
 								variant='outline'
-								className='border-purple-500/30 text-purple-400'
+								className='border-cp-primary/30 text-cp-primary'
 							>
 								Browse Artisans
 							</Button>
@@ -254,7 +254,7 @@ export default function ThreadListClient({
 							className='flex items-center gap-3 rounded-xl bg-white/5 p-4 text-left transition-colors hover:bg-white/10'
 						>
 							{/* Avatar placeholder */}
-							<div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-purple-600/30 text-sm font-semibold text-purple-300'>
+							<div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cp-primary/25 text-sm font-semibold text-cp-primary'>
 								{getThreadTitle(thread, isArtisanView)
 									.charAt(0)
 									.toUpperCase()}

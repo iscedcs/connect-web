@@ -30,7 +30,7 @@ export default async function ArtisanSetupPage() {
   // No connect profile — show a clear error instead of silently looping back
   if (!connectProfile?.id) {
     return (
-      <main className="relative bg-black text-white min-h-screen flex items-center justify-center">
+      <main className="relative flex min-h-[60vh] items-center justify-center text-[#F5F3EE]">
         <div className="max-w-sm mx-auto p-6 text-center space-y-4">
           <div className="w-14 h-14 rounded-2xl bg-amber-500/10 flex items-center justify-center mx-auto">
             <svg

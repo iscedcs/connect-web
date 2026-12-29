@@ -178,7 +178,7 @@ export default function ArtisanSettingsClient({
 				>
 					<ArrowLeft className='size-4' />
 				</Link>
-				<h1 className='text-xl font-semibold'>Settings</h1>
+				<h1 className='text-[28px] font-bold leading-[1.05] tracking-[-0.035em]'>Settings</h1>
 			</div>
 
 			{/* ── Profile Section ── */}
@@ -199,7 +199,7 @@ export default function ArtisanSettingsClient({
 				<Button
 					onClick={handleSaveProfile}
 					disabled={saving}
-					className='w-full bg-purple-600 hover:bg-purple-700'
+					className='w-full bg-cp-primary hover:bg-cp-primary-hover'
 				>
 					<Save className='size-3.5 mr-1.5' />
 					{saving ? 'Saving…' : 'Save Profile'}
@@ -223,7 +223,7 @@ export default function ArtisanSettingsClient({
 								}
 								className={`w-12 text-xs font-medium rounded-lg py-1.5 text-center transition-colors ${
 									wh.isOpen ?
-										'bg-purple-600 text-white'
+										'bg-cp-primary text-cp-on-primary'
 									:	'bg-white/5 text-white/50 hover:bg-white/10'
 								}`}
 							>
@@ -280,7 +280,7 @@ export default function ArtisanSettingsClient({
 							onClick={() => toggleCat(cat.id)}
 							className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
 								selectedCats.includes(cat.id) ?
-									'bg-purple-600 text-white'
+									'bg-cp-primary text-cp-on-primary'
 								:	'bg-white/5 text-white/50 hover:bg-white/10'
 							}`}
 						>
@@ -292,7 +292,7 @@ export default function ArtisanSettingsClient({
 				<Button
 					onClick={handleSaveCategories}
 					disabled={catLoading || selectedCats.length === 0}
-					className='w-full bg-purple-600 hover:bg-purple-700'
+					className='w-full bg-cp-primary hover:bg-cp-primary-hover'
 				>
 					{catLoading ? 'Saving…' : 'Save Categories'}
 				</Button>
@@ -315,7 +315,7 @@ export default function ArtisanSettingsClient({
 					disabled={statusLoading}
 					className={
 						status === 'DEACTIVATED' ?
-							'border-green-500/30 text-green-400 hover:bg-green-500/10'
+							'border-cp-success/30 text-cp-success hover:bg-cp-success/10'
 						:	'border-red-500/30 text-red-400 hover:bg-red-500/10'
 					}
 				>
