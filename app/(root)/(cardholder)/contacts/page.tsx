@@ -3,6 +3,7 @@ import ContactsScreen from '@/components/cardholder/contacts/contacts-screen';
 import { fetchReceivedContacts } from '@/lib/services/contact';
 import { getConnectProfile } from '@/lib/services/profile';
 import { generateMetadata } from '@/lib/metadata';
+import { getMyLimits } from '@/lib/services/subscription';
 
 export const metadata = generateMetadata({
 	title: 'Contacts',
@@ -36,12 +37,15 @@ export default async function ReceivedContactsPage() {
 		page: 1,
 		limit: 20,
 	}).catch(() => null);
+	const limits = await getMyLimits(accessToken);
 
 	return (
 		<ContactsScreen
 			initial={data?.contacts ? data : null}
 			profileId={profile.id}
 			accessToken={accessToken}
+			// Unknown limits leave export on; the API still refuses it on Free.
+			exportAllowed={limits ? limits.contactExport === true : undefined}
 		/>
 	);
 }
