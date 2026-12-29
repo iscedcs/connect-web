@@ -1,39 +1,52 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
 import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuSeparator,
-	DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+	AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { URLS } from '@/lib/const';
-import { Copy, Eye, MoreHorizontal, Pencil, Star, Trash2 } from 'lucide-react';
+import { getAvatarInitials } from '@/lib/utils';
+import { Copy, Eye, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 
-interface Profile {
+export interface Profile {
 	id: string;
 	name: string;
 	position: string;
 	profilePhoto?: string | null;
 	slug?: string | null;
 	is_default: boolean;
+	/** Not sent by the API yet; the card shows a dash until it is. */
+	viewsThisMonth?: number | null;
 }
+
+const AVATAR_COLOURS = ['#F28C28', '#60A5FA', '#A78BFA', '#34D399', '#F472B6'];
+const GHOST =
+	'inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/28 px-4 text-sm font-medium hover:bg-white/5';
+const ICON =
+	'inline-flex size-10 items-center justify-center rounded-full border border-white/28 hover:bg-white/5 disabled:opacity-50';
 
 export default function ProfileCard({
 	profile,
+	index,
 	accessToken,
 	onUpdated,
 }: {
 	profile: Profile;
+	index: number;
 	accessToken: string;
 	onUpdated: () => Promise<void>;
 }) {
-	const router = useRouter();
-
 	const [isSettingDefault, setIsSettingDefault] = useState(false);
 	const [isDeleting, setIsDeleting] = useState(false);
 	const [isCloning, setIsCloning] = useState(false);
@@ -59,7 +72,7 @@ export default function ProfileCard({
 			const json = await res.json();
 
 			if (res.ok) {
-				toast.success('Profile set as default');
+				toast.success('Default card changed');
 			} else {
 				toast.error(json.message);
 			}
@@ -87,10 +100,9 @@ export default function ProfileCard({
 
 			const json = await res.json();
 
-			if (res.ok) toast.success('Profile deleted');
+			if (res.ok) toast.success('Card deleted');
 			else toast.error(json.message);
 
-			router.refresh();
 			await onUpdated();
 		} finally {
 			setIsDeleting(false);
@@ -118,8 +130,8 @@ export default function ProfileCard({
 			const json = await res.json();
 
 			if (res.ok) {
-				toast.success('Profile cloned successfully');
-				window.location.href = '/profiles';
+				toast.success('Card copied');
+				await onUpdated();
 			} else {
 				toast.error(json.message);
 			}
@@ -128,108 +140,84 @@ export default function ProfileCard({
 		}
 	};
 
+	const host = (process.env.NEXT_PUBLIC_URL || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+	const photo = profile.profilePhoto;
+
 	return (
-		<div className='group relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/80 p-4 shadow-sm shadow-black/40 transition hover:border-white/20 hover:shadow-black/60'>
-			<div className='flex items-start justify-between gap-4'>
-				<div className='flex items-center gap-3 min-w-0'>
-					<div className='relative'>
-						<img
-							alt=''
-							src={
-								profile.profilePhoto ??
-								'/assets/default-avatar.png'
-							}
-							className='h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover ring-2 ring-white/10'
-						/>
-						{profile.is_default && (
-							<span className='absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-2 ring-neutral-900' />
-						)}
-					</div>
-
-					<div className='min-w-0'>
-						<p className='font-semibold text-white truncate'>
-							{profile.name}
-						</p>
-						<p className='text-white/50 text-sm truncate'>
-							{profile.position || '—'}
-						</p>
-
-						{profile.is_default && (
-							<span className='mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs text-emerald-300 border border-emerald-500/20'>
-								Default Profile
-							</span>
-						)}
-					</div>
-				</div>
-
-				<div className='flex items-center gap-1'>
-					<Button
-						size='icon'
-						variant='ghost'
-						className='h-8 w-8 text-white/70 hover:text-white'
-						onClick={() =>
-							(window.location.href = `/settings/account/edit/${profile.id}`)
-						}
-						aria-label='Edit profile'
+		<article className='flex flex-col gap-4 rounded-[20px] border border-white/10 bg-[#131313] p-[22px]'>
+			<div className='flex items-start justify-between gap-3'>
+				<div className='flex min-w-0 items-center gap-3.5'>
+					<span
+						aria-hidden='true'
+						className='flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-full text-lg font-bold text-[#1F1A14]'
+						style={{ background: AVATAR_COLOURS[index % AVATAR_COLOURS.length] }}
 					>
-						<Pencil className='h-4 w-4' />
-					</Button>
-
-					<DropdownMenu>
-						<DropdownMenuTrigger asChild>
-							<Button
-								size='icon'
-								variant='ghost'
-								className='h-8 w-8 text-white/70 hover:text-white'
-								aria-label='Profile actions'
-							>
-								<MoreHorizontal className='h-4 w-4' />
-							</Button>
-						</DropdownMenuTrigger>
-						<DropdownMenuContent align='end'>
-							{profile.slug && (
-								<DropdownMenuItem
-									onClick={() =>
-										router.push(
-											`/profiles/${profile.slug}/preview`,
-										)
-									}
-								>
-									<Eye className='h-4 w-4' />
-									Preview profile
-								</DropdownMenuItem>
-							)}
-							<DropdownMenuItem
-								onClick={handleClone}
-								disabled={isCloning}
-							>
-								<Copy className='h-4 w-4' />
-								{isCloning ? 'Cloning...' : 'Clone profile'}
-							</DropdownMenuItem>
-							{!profile.is_default && (
-								<DropdownMenuItem
-									onClick={handleSetDefault}
-									disabled={isSettingDefault}
-								>
-									<Star className='h-4 w-4' />
-									{isSettingDefault ?
-										'Setting...'
-									:	'Set as default'}
-								</DropdownMenuItem>
-							)}
-							<DropdownMenuSeparator />
-							<DropdownMenuItem
-								variant='destructive'
-								onClick={handleDelete}
-								disabled={isDeleting}
-							>
-								<Trash2 className='h-4 w-4' />
-								{isDeleting ? 'Deleting...' : 'Delete profile'}
-							</DropdownMenuItem>
-						</DropdownMenuContent>
-					</DropdownMenu>
+						{photo?.startsWith('http') ?
+							<Image src={photo} alt='' width={52} height={52} unoptimized className='size-full object-cover' />
+						:	getAvatarInitials(profile.name)}
+					</span>
+					<div className='flex min-w-0 flex-col gap-0.5'>
+						<h2 className='truncate text-[17px] font-semibold'>{profile.name}</h2>
+						{profile.position && <p className='truncate text-sm text-[#9A9A9A]'>{profile.position}</p>}
+					</div>
 				</div>
+				{profile.is_default ?
+					<span className='inline-flex h-6 shrink-0 items-center rounded-full bg-cp-primary/15 px-2.5 text-xs font-semibold text-cp-primary'>
+						Default
+					</span>
+				:	<button
+						type='button'
+						onClick={handleSetDefault}
+						disabled={isSettingDefault}
+						className='shrink-0 text-[13px] font-semibold text-cp-primary disabled:opacity-50'
+					>
+						{isSettingDefault ? 'Saving...' : 'Make default'}
+					</button>
+				}
 			</div>
-		</div>
+
+			{profile.slug && (
+				<span className='truncate text-[13px] text-[#C9C6BF]'>{host}/p/{profile.slug}</span>
+			)}
+
+			<span className='text-[13px] text-[#9A9A9A]'>
+				{profile.viewsThisMonth?.toLocaleString() ?? '—'} {profile.viewsThisMonth === 1 ? 'view' : 'views'} this month
+			</span>
+
+			<div className='mt-auto flex flex-wrap gap-2'>
+				<Link href={`/settings/account/edit/${profile.id}`} className={GHOST}>
+					<Pencil className='size-4' />
+					Edit
+				</Link>
+				{profile.slug && (
+					<Link href={`/profiles/${profile.slug}/preview`} className={GHOST}>
+						<Eye className='size-4' />
+						Preview
+					</Link>
+				)}
+				<button type='button' onClick={handleClone} disabled={isCloning} className={ICON} aria-label='Make a copy' title='Make a copy'>
+					<Copy className='size-4' />
+				</button>
+				<AlertDialog>
+					<AlertDialogTrigger asChild>
+						<button type='button' disabled={isDeleting} className={ICON} aria-label='Delete card' title='Delete card'>
+							<Trash2 className='size-4' />
+						</button>
+					</AlertDialogTrigger>
+					<AlertDialogContent>
+						<AlertDialogHeader>
+							<AlertDialogTitle>Delete {profile.name}?</AlertDialogTitle>
+							<AlertDialogDescription>
+								Its link stops working. You can bring it back from Deleted cards.
+							</AlertDialogDescription>
+						</AlertDialogHeader>
+						<AlertDialogFooter>
+							<AlertDialogCancel>Keep it</AlertDialogCancel>
+							<AlertDialogAction onClick={handleDelete}>Delete card</AlertDialogAction>
+						</AlertDialogFooter>
+					</AlertDialogContent>
+				</AlertDialog>
+			</div>
+		</article>
 	);
 }
