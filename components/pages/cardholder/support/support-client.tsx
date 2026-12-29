@@ -25,8 +25,10 @@ import { formatDistanceToNow } from 'date-fns';
 
 export default function SupportClient({
 	accessToken,
+	prioritySupport,
 }: {
 	accessToken: string;
+	prioritySupport: boolean;
 }) {
 	const [requests, setRequests] = useState<SupportRequest[]>([]);
 	const [stats, setStats] = useState<SupportRequestStats | null>(null);
@@ -226,9 +228,16 @@ export default function SupportClient({
 								}
 							>
 								<div className='flex-1 min-w-0'>
-									<p className='text-sm font-medium text-white'>
-										{r.subject}
-									</p>
+									<div className='flex items-center gap-2'>
+										<p className='text-sm font-medium text-white'>
+											{r.subject}
+										</p>
+										{(r.isPriority || r.priority === 'HIGH') && (
+											<span className='rounded-full border border-violet-400/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold text-violet-300'>
+												Priority · {r.priority ?? 'HIGH'}
+											</span>
+										)}
+									</div>
 									<p className='text-xs text-white/30 mt-1'>
 										{formatDistanceToNow(
 											new Date(r.createdAt),
@@ -296,6 +305,14 @@ export default function SupportClient({
 				</p>
 				<p>Response time: within 24–48 hours</p>
 			</div>
+
+			{/* Upgrade Prompt */}
+			{!prioritySupport && (
+				<div className='rounded-xl border border-violet-400/20 bg-violet-500/10 p-3 text-sm text-violet-100'>
+					<p className='font-medium'>Priority support is available on Pro Plus.</p>
+					<a href='/settings/subscription' className='mt-1 inline-block text-xs font-semibold text-violet-300 underline underline-offset-4'>Upgrade your plan</a>
+				</div>
+			)}
 		</div>
 	);
 }

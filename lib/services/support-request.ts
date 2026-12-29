@@ -9,6 +9,8 @@ export interface SupportRequest {
 	userId: string;
 	subject: string;
 	message: string;
+	isPriority?: boolean;
+	priority?: 'HIGH' | 'NORMAL';
 	createdAt: string;
 	updatedAt: string;
 }

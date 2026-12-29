@@ -32,6 +32,7 @@ export async function generateMetadata({
   }
 
   const { profile } = profileData;
+  const publiclySearchable = profile.publiclySearchable !== false;
   const title = `${profile.name} | LYNCON`;
   const description =
     profile.bio ||
@@ -46,7 +47,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    robots: { index: true, follow: true },
+    robots: { index: publiclySearchable, follow: publiclySearchable },
     openGraph: {
       title,
       description,

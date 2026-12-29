@@ -73,10 +73,13 @@ export default function ContactsScreen({
   initial,
   profileId,
   accessToken,
+  exportAllowed,
 }: {
   initial: Page | null;
   profileId: string;
   accessToken: string;
+  /** false on a plan without contact export; undefined when the plan couldn't be read. */
+  exportAllowed?: boolean;
 }) {
   const [data, setData] = useState<Page | null>(initial);
   const [stats, setStats] = useState<Stats | null>(null);
@@ -86,7 +89,7 @@ export default function ContactsScreen({
   const [open, setOpen] = useState<ReceivedContact | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [locked, setLocked] = useState(false);
+  const [locked, setLocked] = useState(exportAllowed === false);
   const request = useRef(0);
   const first = useRef(true);
 
@@ -187,14 +190,14 @@ export default function ContactsScreen({
             People who shared their details with you from your card.
           </p>
         </div>
-        <button type="button" className={GHOST} onClick={exportCsv} disabled={busy || !stats?.totalContacts}>
+        <button type="button" className={GHOST} onClick={exportCsv} disabled={busy || locked || !stats?.totalContacts}>
           <Download className="h-4 w-4" /> Export CSV
         </button>
       </div>
 
       {locked && (
         <p role="status" className={`${PANEL} flex flex-wrap items-center justify-between gap-3 p-5 text-sm text-[#C9C6BF]`}>
-          Exporting contacts is part of the paid plans.
+          Exporting your contacts needs Pro Lite or higher.
           <Link href="/settings/subscription" className={PRIMARY}>See plans</Link>
         </p>
       )}
