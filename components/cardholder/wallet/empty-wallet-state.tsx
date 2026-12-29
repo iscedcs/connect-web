@@ -1,44 +1,30 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { GHOST, PANEL } from '@/components/cardholder/page-title';
 import WalletHeader from './wallet-header';
+import WalletFrame from './wallet-frame';
 
 export default function WalletEmptyState({
-	onTopUp,
+	notice,
 	...headerProps
-}: React.ComponentProps<typeof WalletHeader> & { onTopUp?: () => void }) {
-	const router = useRouter();
+}: React.ComponentProps<typeof WalletHeader> & { notice?: React.ReactNode }) {
 	return (
-		<div className='min-h-screen bg-black text-white'>
-			<WalletHeader
-				{...headerProps}
-				onTopUp={onTopUp}
-				onSend={
-					headerProps.onSend ?? (() => router.push('/wallet/send'))
-				}
-				onWithdraw={
-					headerProps.onWithdraw ??
-					(() => router.push('/wallet/withdraw'))
-				}
-			/>
-
-			<div className='px-4'>
-				<div className='py-14 text-center'>
-					<p className='text-white/80 font-medium'>
-						Nothing to see yet
-					</p>
-					<p className='text-xs text-white/60 mt-1'>
-						Make a transaction or top-up wallet
-					</p>
-					<Button
-						onClick={onTopUp}
-						className='mt-3 rounded-full bg-white/15 hover:bg-white/20 text-white px-4 py-1.5 text-sm'
-					>
-						Top-up
-					</Button>
-				</div>
-			</div>
-		</div>
+		<WalletFrame title='Wallet' text='Get paid on your card, pay for your plan and send money to anyone on ISCE.'>
+			{notice}
+			<WalletHeader {...headerProps} />
+			<section className={`${PANEL} flex flex-col items-center gap-3 px-6 py-12 text-center`}>
+				<p className='text-base font-medium'>Nothing here yet</p>
+				<p className='max-w-[420px] text-sm text-[#9A9A9A]'>
+					Top up by bank transfer to your account number, or share your card so people can pay you.
+				</p>
+				<Link href='/profiles' className={GHOST}>
+					Share my card
+				</Link>
+				<p className='mt-2 max-w-[420px] text-xs text-[#9A9A9A]'>
+					A 3% fee (up to ₦500) applies to bank transfers in.
+				</p>
+			</section>
+		</WalletFrame>
 	);
 }

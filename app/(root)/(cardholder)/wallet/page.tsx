@@ -9,6 +9,7 @@ import {
 import WalletHistoryList, {
 	type WalletTxn,
 } from '@/components/cardholder/wallet/wallet-history-list';
+import { txWhen } from '@/components/cardholder/wallet/wallet-frame';
 import WalletEmptyState from '@/components/cardholder/wallet/empty-wallet-state';
 import WalletSetupClient from '@/components/cardholder/wallet/wallet-setup-client';
 import AccountNumberNotice from '@/components/cardholder/wallet/account-number-notice';
@@ -21,25 +22,13 @@ function formatNaira(value: number | string | null): string {
 
 /** Map wallet-nest transaction to the presentational WalletTxn shape */
 function toWalletTxn(tx: WalletTransaction): WalletTxn {
-	const date = new Date(tx.createdAt);
-	const amount = parseFloat(tx.amount);
-	const prefix = tx.flow === 'CREDIT' ? '+' : '-';
-
+	const credit = tx.flow === 'CREDIT';
 	return {
 		id: tx.id,
 		title: tx.description || tx.type.replace(/_/g, ' '),
-		date: date.toLocaleDateString('en-NG', {
-			month: 'short',
-			day: 'numeric',
-			year: 'numeric',
-		}),
-		time: date.toLocaleTimeString('en-NG', {
-			hour: '2-digit',
-			minute: '2-digit',
-			hour12: true,
-		}),
-		amount: `${prefix}${formatNaira(amount)}`,
-		iconSrc: '/assets/Vector.svg',
+		when: txWhen(tx.createdAt),
+		amount: `${credit ? '+' : '−'}${formatNaira(parseFloat(tx.amount))}`,
+		credit,
 		href: `/wallet/tx/${tx.reference}`,
 	};
 }
@@ -120,28 +109,24 @@ export default async function WalletPage() {
 
 	if (transactions.length === 0) {
 		return (
-			<>
-				{notice}
-				<WalletEmptyState
-					balance={balance}
-					accountNumber={accountNumber || 'No account'}
-					accountLabel='Wallet account details'
-				/>
-			</>
+			<WalletEmptyState
+				notice={notice}
+				balance={balance}
+				accountNumber={accountNumber || 'No account'}
+				accountLabel='Account details'
+			/>
 		);
 	}
 
 	const items: WalletTxn[] = transactions.map(toWalletTxn);
 
 	return (
-		<>
-			{notice}
-			<WalletHistoryList
-				balance={balance}
-				accountNumber={accountNumber || 'No account'}
-				accountLabel='Wallet account details'
-				items={items}
-			/>
-		</>
+		<WalletHistoryList
+			notice={notice}
+			balance={balance}
+			accountNumber={accountNumber || 'No account'}
+			accountLabel='Account details'
+			items={items}
+		/>
 	);
 }

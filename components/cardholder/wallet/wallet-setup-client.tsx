@@ -10,9 +10,7 @@ import {
 	Tag,
 	Lock,
 	CheckCircle2,
-	ArrowLeft,
 } from 'lucide-react';
-import Link from 'next/link';
 
 type SetupStep = 'pending' | 'tag' | 'pin' | 'done';
 
@@ -187,26 +185,16 @@ export default function WalletSetupClient({
 
 	if (step === 'pending') {
 		return (
-			<div className='min-h-screen bg-black text-white'>
-				{/* Simple header */}
-				<div className='px-4 pt-4 pb-2'>
-					<Link
-						href='/'
-						className='text-white/90'
-					>
-						<ArrowLeft className='w-5 h-5' />
-					</Link>
-				</div>
-
-				<div className='flex flex-col items-center justify-center px-6 text-center gap-6 pt-20'>
+			<div className='mx-auto w-full max-w-[760px] px-4 py-5 text-[#F5F3EE] lg:px-8 lg:pt-9'>
+				<div className='flex flex-col items-center gap-6 rounded-[20px] border border-white/10 bg-[#131313] px-6 py-12 text-center'>
 					<div className='w-16 h-16 rounded-full bg-yellow-500/10 flex items-center justify-center'>
 						<RefreshCw className='w-8 h-8 text-yellow-400' />
 					</div>
 					<div>
 						<h2 className='text-xl font-semibold text-white mb-2'>
-							Verification In Progress
+							We’re checking your BVN
 						</h2>
-						<p className='text-white/60 text-sm max-w-xs'>
+						<p className='text-[#9A9A9A] text-sm max-w-xs'>
 							Your BVN has been submitted for verification. This
 							usually takes a few minutes.
 						</p>
@@ -214,12 +202,12 @@ export default function WalletSetupClient({
 					<button
 						onClick={handleRecheck}
 						disabled={rechecking}
-						className='flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full font-medium text-sm disabled:opacity-50 transition-opacity'
+						className='flex items-center gap-2 px-6 min-h-11 bg-cp-primary text-cp-on-primary rounded-full font-semibold hover:bg-cp-primary-hover text-sm disabled:opacity-50 transition-opacity'
 					>
 						{rechecking ?
 							<Loader2 className='w-4 h-4 animate-spin' />
 						:	<RefreshCw className='w-4 h-4' />}
-						{rechecking ? 'Checking...' : 'Check KYC Status'}
+						{rechecking ? 'Checking' : 'Check again'}
 					</button>
 				</div>
 			</div>
@@ -230,25 +218,16 @@ export default function WalletSetupClient({
 
 	if (step === 'tag') {
 		return (
-			<div className='min-h-screen bg-black text-white'>
-				<div className='px-4 pt-4 pb-2'>
-					<Link
-						href='/'
-						className='text-white/90'
-					>
-						<ArrowLeft className='w-5 h-5' />
-					</Link>
-				</div>
-
-				<div className='flex flex-col items-center px-6 pt-16 gap-6'>
-					<div className='w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center'>
-						<Tag className='w-8 h-8 text-green-400' />
+			<div className='mx-auto w-full max-w-[760px] px-4 py-5 text-[#F5F3EE] lg:px-8 lg:pt-9'>
+				<div className='flex flex-col items-center gap-6 rounded-[20px] border border-white/10 bg-[#131313] px-6 py-12'>
+					<div className='w-16 h-16 rounded-full bg-cp-success/12 flex items-center justify-center'>
+						<Tag className='w-8 h-8 text-cp-success' />
 					</div>
 					<div className='text-center'>
 						<h2 className='text-xl font-semibold text-white mb-2'>
 							Create Your ISCE Tag
 						</h2>
-						<p className='text-white/60 text-sm max-w-xs'>
+						<p className='text-[#9A9A9A] text-sm max-w-xs'>
 							Your tag is your unique identifier. Others can send
 							money to you using this tag.
 						</p>
@@ -281,7 +260,7 @@ export default function WalletSetupClient({
 						<button
 							onClick={handleSetTag}
 							disabled={submitting || tag.trim().length < 3}
-							className='w-full py-3 bg-white text-black rounded-full font-medium text-sm disabled:opacity-50 transition-opacity'
+							className='w-full min-h-11 bg-cp-primary text-cp-on-primary rounded-full font-semibold hover:bg-cp-primary-hover text-sm disabled:opacity-50 transition-opacity'
 						>
 							{submitting ?
 								<Loader2 className='w-4 h-4 animate-spin mx-auto' />
@@ -297,25 +276,16 @@ export default function WalletSetupClient({
 
 	if (step === 'pin') {
 		return (
-			<div className='min-h-screen bg-black text-white'>
-				<div className='px-4 pt-4 pb-2'>
-					<Link
-						href='/'
-						className='text-white/90'
-					>
-						<ArrowLeft className='w-5 h-5' />
-					</Link>
-				</div>
-
-				<div className='flex flex-col items-center px-6 pt-16 gap-6'>
-					<div className='w-16 h-16 rounded-full bg-blue-500/10 flex items-center justify-center'>
-						<Lock className='w-8 h-8 text-blue-400' />
+			<div className='mx-auto w-full max-w-[760px] px-4 py-5 text-[#F5F3EE] lg:px-8 lg:pt-9'>
+				<div className='flex flex-col items-center gap-6 rounded-[20px] border border-white/10 bg-[#131313] px-6 py-12'>
+					<div className='w-16 h-16 rounded-full bg-cp-primary/10 flex items-center justify-center'>
+						<Lock className='w-8 h-8 text-cp-primary' />
 					</div>
 					<div className='text-center'>
 						<h2 className='text-xl font-semibold text-white mb-2'>
 							Set Your Wallet PIN
 						</h2>
-						<p className='text-white/60 text-sm max-w-xs'>
+						<p className='text-[#9A9A9A] text-sm max-w-xs'>
 							Your PIN is required for sending money and
 							withdrawals. Choose a 4-6 digit PIN.
 						</p>
@@ -359,7 +329,7 @@ export default function WalletSetupClient({
 								pin.length < 4 ||
 								confirmPin.length < 4
 							}
-							className='w-full py-3 bg-white text-black rounded-full font-medium text-sm disabled:opacity-50 transition-opacity'
+							className='w-full min-h-11 bg-cp-primary text-cp-on-primary rounded-full font-semibold hover:bg-cp-primary-hover text-sm disabled:opacity-50 transition-opacity'
 						>
 							{submitting ?
 								<Loader2 className='w-4 h-4 animate-spin mx-auto' />
@@ -374,12 +344,12 @@ export default function WalletSetupClient({
 	// ─── Render: Done (brief success before refresh) ─────────────
 
 	return (
-		<div className='min-h-screen bg-black text-white flex flex-col items-center justify-center gap-4'>
-			<div className='w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center'>
-				<CheckCircle2 className='w-8 h-8 text-green-400' />
+		<div className='mx-auto my-10 flex w-[calc(100%-2rem)] max-w-[560px] flex-col items-center gap-4 rounded-[20px] border border-white/10 bg-[#131313] px-6 py-12 text-center text-[#F5F3EE]'>
+			<div className='w-16 h-16 rounded-full bg-cp-success/12 flex items-center justify-center'>
+				<CheckCircle2 className='w-8 h-8 text-cp-success' />
 			</div>
-			<h2 className='text-xl font-semibold'>Wallet Ready!</h2>
-			<p className='text-white/60 text-sm'>Loading your wallet...</p>
+			<h2 className='text-xl font-semibold'>Your wallet is ready</h2>
+			<p className='text-[#9A9A9A] text-sm'>Loading your wallet...</p>
 			<Loader2 className='w-5 h-5 animate-spin text-white/40' />
 		</div>
 	);

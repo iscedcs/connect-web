@@ -1,5 +1,7 @@
 'use client';
 
+import { GHOST, PANEL } from '@/components/cardholder/page-title';
+import WalletFrame from './wallet-frame';
 import { useState, useCallback } from 'react';
 import {
 	ArrowLeft,
@@ -185,49 +187,37 @@ export default function SendMoneyClient() {
 	// ── Render ────────────────────────────────────────────────────
 
 	return (
-		<div className='min-h-screen bg-black text-white'>
-			{/* Header */}
-			<div className='bg-neutral-900 rounded-b-4xl px-4 pt-3 pb-6'>
-				<div className='flex items-center gap-3'>
-					<button
-						onClick={goBack}
-						className='text-white/90'
-						aria-label='Go back'
-					>
-						<ArrowLeft className='w-5 h-5' />
+		<WalletFrame
+			narrow
+			title={step === 'method' ? 'Send money' : step === 'search' ? 'Find who to pay' : step === 'amount' ? 'How much?' : step === 'pin' ? 'Enter your PIN' : step === 'success' ? 'Money sent' : 'Send failed'}
+			text='Send to anyone on ISCE by their tag, or to a bank account.'
+			actions={
+				step !== 'method' && step !== 'success' ? (
+					<button onClick={goBack} className={GHOST}>
+						<ArrowLeft className='h-4 w-4' />
+						Back
 					</button>
-					<h1 className='text-lg font-semibold'>
-						{step === 'method' && 'Send Money'}
-						{step === 'search' &&
-							(method === 'tag' ? 'Find by ISCE Tag' : (
-								'Find by Account Number'
-							))}
-						{step === 'amount' && 'Enter Amount'}
-						{step === 'pin' && 'Enter PIN'}
-						{step === 'success' && 'Transfer Successful'}
-						{step === 'error' && 'Transfer Failed'}
-					</h1>
-				</div>
-			</div>
-
-			<div className='px-4 py-6'>
+				) : undefined
+			}
+		>
+			<div className={`${PANEL} p-5 lg:p-6`}>
 				{/* ── Step: Choose method ───────────────────────────── */}
 				{step === 'method' && (
 					<div className='space-y-3'>
-						<p className='text-sm text-white/70 mb-4'>
+						<p className='text-sm text-[#B8B5AE] mb-4'>
 							How would you like to find the recipient?
 						</p>
 
 						<button
 							onClick={() => selectMethod('tag')}
-							className='w-full flex items-center gap-4 rounded-xl bg-neutral-900 px-4 py-4 text-left hover:bg-neutral-800 transition-colors'
+							className='w-full flex items-center gap-4 rounded-2xl bg-white/[0.04] border border-white/8 px-4 py-4 text-left hover:bg-white/[0.07] transition-colors'
 						>
 							<div className='w-10 h-10 rounded-full bg-white/10 flex items-center justify-center'>
 								<Hash className='w-5 h-5 text-white/80' />
 							</div>
 							<div>
 								<p className='font-medium'>ISCE Tag</p>
-								<p className='text-xs text-white/60'>
+								<p className='text-xs text-[#9A9A9A]'>
 									Search by username (e.g. @rexed)
 								</p>
 							</div>
@@ -235,14 +225,14 @@ export default function SendMoneyClient() {
 
 						<button
 							onClick={() => selectMethod('dva')}
-							className='w-full flex items-center gap-4 rounded-xl bg-neutral-900 px-4 py-4 text-left hover:bg-neutral-800 transition-colors'
+							className='w-full flex items-center gap-4 rounded-2xl bg-white/[0.04] border border-white/8 px-4 py-4 text-left hover:bg-white/[0.07] transition-colors'
 						>
 							<div className='w-10 h-10 rounded-full bg-white/10 flex items-center justify-center'>
 								<CreditCard className='w-5 h-5 text-white/80' />
 							</div>
 							<div>
 								<p className='font-medium'>Account Number</p>
-								<p className='text-xs text-white/60'>
+								<p className='text-xs text-[#9A9A9A]'>
 									Enter their ISCE wallet account number
 								</p>
 							</div>
@@ -288,7 +278,7 @@ export default function SendMoneyClient() {
 						)}
 
 						{recipient && (
-							<div className='rounded-xl bg-neutral-900 p-4 space-y-4'>
+							<div className='rounded-2xl bg-white/[0.04] border border-white/8 p-4 space-y-4'>
 								<div className='flex items-center gap-3'>
 									<div className='w-12 h-12 rounded-full bg-white/10 flex items-center justify-center overflow-hidden'>
 										{recipient.displayPicture ?
@@ -297,7 +287,7 @@ export default function SendMoneyClient() {
 												alt=''
 												className='w-full h-full object-cover'
 											/>
-										:	<User className='w-6 h-6 text-white/60' />
+										:	<User className='w-6 h-6 text-[#9A9A9A]' />
 										}
 									</div>
 									<div>
@@ -306,7 +296,7 @@ export default function SendMoneyClient() {
 											{recipient.lastName}
 										</p>
 										{recipient.isceTag && (
-											<p className='text-sm text-white/60'>
+											<p className='text-sm text-[#9A9A9A]'>
 												{recipient.isceTag}
 											</p>
 										)}
@@ -315,7 +305,7 @@ export default function SendMoneyClient() {
 
 								<Button
 									onClick={confirmRecipient}
-									className='w-full rounded-full bg-white text-black hover:bg-white/90 font-medium'
+									className='w-full rounded-full bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover font-semibold min-h-11'
 								>
 									Send to this person
 								</Button>
@@ -328,7 +318,7 @@ export default function SendMoneyClient() {
 				{step === 'amount' && recipient && (
 					<div className='space-y-6'>
 						{/* Recipient card */}
-						<div className='flex items-center gap-3 rounded-xl bg-neutral-900 px-4 py-3'>
+						<div className='flex items-center gap-3 rounded-2xl bg-white/[0.04] border border-white/8 px-4 py-3'>
 							<div className='w-10 h-10 rounded-full bg-white/10 flex items-center justify-center overflow-hidden'>
 								{recipient.displayPicture ?
 									<img
@@ -336,14 +326,14 @@ export default function SendMoneyClient() {
 										alt=''
 										className='w-full h-full object-cover'
 									/>
-								:	<User className='w-5 h-5 text-white/60' />}
+								:	<User className='w-5 h-5 text-[#9A9A9A]' />}
 							</div>
 							<div className='flex-1'>
 								<p className='text-sm font-medium'>
 									{recipient.firstName} {recipient.lastName}
 								</p>
 								{recipient.isceTag && (
-									<p className='text-xs text-white/60'>
+									<p className='text-xs text-[#9A9A9A]'>
 										{recipient.isceTag}
 									</p>
 								)}
@@ -352,11 +342,11 @@ export default function SendMoneyClient() {
 
 						{/* Amount input */}
 						<div className='text-center space-y-2'>
-							<p className='text-sm text-white/70'>
+							<p className='text-sm text-[#B8B5AE]'>
 								Enter amount (₦)
 							</p>
 							<div className='relative inline-flex items-center'>
-								<span className='text-3xl font-semibold text-white/60 mr-1'>
+								<span className='text-3xl font-semibold text-[#9A9A9A] mr-1'>
 									₦
 								</span>
 								<input
@@ -369,7 +359,7 @@ export default function SendMoneyClient() {
 									autoFocus
 								/>
 							</div>
-							<p className='text-xs text-white/50'>
+							<p className='text-xs text-[#9A9A9A]'>
 								No fees for ISCE-to-ISCE transfers
 							</p>
 						</div>
@@ -377,7 +367,7 @@ export default function SendMoneyClient() {
 						<Button
 							onClick={confirmAmount}
 							disabled={!amount || parseFloat(amount) <= 0}
-							className='w-full rounded-full bg-white text-black hover:bg-white/90 font-medium disabled:opacity-40'
+							className='w-full rounded-full bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover font-semibold min-h-11 disabled:opacity-40'
 						>
 							Continue
 						</Button>
@@ -388,21 +378,21 @@ export default function SendMoneyClient() {
 				{step === 'pin' && recipient && (
 					<div className='space-y-6'>
 						{/* Summary */}
-						<div className='rounded-xl bg-neutral-900 p-4 space-y-2'>
+						<div className='rounded-2xl bg-white/[0.04] border border-white/8 p-4 space-y-2'>
 							<div className='flex justify-between text-sm'>
-								<span className='text-white/60'>To</span>
+								<span className='text-[#9A9A9A]'>To</span>
 								<span>
 									{recipient.firstName} {recipient.lastName}
 								</span>
 							</div>
 							{recipient.isceTag && (
 								<div className='flex justify-between text-sm'>
-									<span className='text-white/60'>Tag</span>
+									<span className='text-[#9A9A9A]'>Tag</span>
 									<span>{recipient.isceTag}</span>
 								</div>
 							)}
 							<div className='flex justify-between text-sm'>
-								<span className='text-white/60'>Amount</span>
+								<span className='text-[#9A9A9A]'>Amount</span>
 								<span className='font-semibold'>
 									₦
 									{parseFloat(amount).toLocaleString(
@@ -412,14 +402,14 @@ export default function SendMoneyClient() {
 								</span>
 							</div>
 							<div className='flex justify-between text-sm'>
-								<span className='text-white/60'>Fee</span>
-								<span className='text-green-400'>Free</span>
+								<span className='text-[#9A9A9A]'>Fee</span>
+								<span className='text-cp-success'>Free</span>
 							</div>
 						</div>
 
 						{/* PIN input */}
 						<div className='text-center space-y-3'>
-							<p className='text-sm text-white/70'>
+							<p className='text-sm text-[#B8B5AE]'>
 								Confirm your Fiscus PIN
 							</p>
 							<div className='flex flex-col items-center gap-3'>
@@ -433,7 +423,7 @@ export default function SendMoneyClient() {
 									href='https://wallet.isce.app/forgot-pin'
 									target='_blank'
 									rel='noopener noreferrer'
-									className='text-xs text-white/60 hover:text-white hover:underline'
+									className='text-xs text-[#9A9A9A] hover:text-white hover:underline'
 								>
 									Forgot PIN?
 								</a>
@@ -451,7 +441,7 @@ export default function SendMoneyClient() {
 						<Button
 							onClick={() => handleTransfer()}
 							disabled={pin.length < 4 || transferLoading}
-							className='w-full rounded-full bg-white text-black hover:bg-white/90 font-medium disabled:opacity-40'
+							className='w-full rounded-full bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover font-semibold min-h-11 disabled:opacity-40'
 						>
 							{transferLoading ?
 								<>
@@ -467,40 +457,40 @@ export default function SendMoneyClient() {
 				{/* ── Step: Success ─────────────────────────────────── */}
 				{step === 'success' && recipient && transferResult && (
 					<div className='text-center space-y-6 py-8'>
-						<div className='w-20 h-20 mx-auto rounded-full bg-green-500/20 flex items-center justify-center'>
-							<CheckCircle2 className='w-10 h-10 text-green-400' />
+						<div className='w-20 h-20 mx-auto rounded-full bg-cp-success/15 flex items-center justify-center'>
+							<CheckCircle2 className='w-10 h-10 text-cp-success' />
 						</div>
 						<div>
 							<h2 className='text-xl font-semibold'>
 								Transfer Successful!
 							</h2>
-							<p className='text-sm text-white/60 mt-1'>
+							<p className='text-sm text-[#9A9A9A] mt-1'>
 								₦{transferResult.amount} sent to{' '}
 								{recipient.firstName} {recipient.lastName}
 							</p>
 						</div>
 
-						<div className='rounded-xl bg-neutral-900 p-4 space-y-2 text-sm'>
+						<div className='rounded-2xl bg-white/[0.04] border border-white/8 p-4 space-y-2 text-sm'>
 							<div className='flex justify-between'>
-								<span className='text-white/60'>Reference</span>
+								<span className='text-[#9A9A9A]'>Reference</span>
 								<span className='font-mono text-xs'>
 									{transferResult.reference}
 								</span>
 							</div>
 							<div className='flex justify-between'>
-								<span className='text-white/60'>Recipient</span>
+								<span className='text-[#9A9A9A]'>Recipient</span>
 								<span>
 									{recipient.firstName} {recipient.lastName}
 								</span>
 							</div>
 							{recipient.isceTag && (
 								<div className='flex justify-between'>
-									<span className='text-white/60'>Tag</span>
+									<span className='text-[#9A9A9A]'>Tag</span>
 									<span>{recipient.isceTag}</span>
 								</div>
 							)}
 							<div className='flex justify-between'>
-								<span className='text-white/60'>Amount</span>
+								<span className='text-[#9A9A9A]'>Amount</span>
 								<span>₦{transferResult.amount}</span>
 							</div>
 						</div>
@@ -508,7 +498,7 @@ export default function SendMoneyClient() {
 						<div className='space-y-2'>
 							<Button
 								onClick={() => router.push('/wallet')}
-								className='w-full rounded-full bg-white text-black hover:bg-white/90 font-medium'
+								className='w-full rounded-full bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover font-semibold min-h-11'
 							>
 								Back to Wallet
 							</Button>
@@ -523,7 +513,7 @@ export default function SendMoneyClient() {
 									setSearchQuery('');
 								}}
 								variant='ghost'
-								className='w-full rounded-full text-white/70 hover:text-white hover:bg-white/10'
+								className='w-full rounded-full text-[#B8B5AE] hover:text-white hover:bg-white/10'
 							>
 								Send Another
 							</Button>
@@ -541,7 +531,7 @@ export default function SendMoneyClient() {
 							<h2 className='text-xl font-semibold'>
 								Transfer Failed
 							</h2>
-							<p className='text-sm text-white/60 mt-1'>
+							<p className='text-sm text-[#9A9A9A] mt-1'>
 								{transferError ||
 									'Something went wrong. Please try again.'}
 							</p>
@@ -554,14 +544,14 @@ export default function SendMoneyClient() {
 									setPin('');
 									setTransferError('');
 								}}
-								className='w-full rounded-full bg-white text-black hover:bg-white/90 font-medium'
+								className='w-full rounded-full bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover font-semibold min-h-11'
 							>
 								Try Again
 							</Button>
 							<Button
 								onClick={() => router.push('/wallet')}
 								variant='ghost'
-								className='w-full rounded-full text-white/70 hover:text-white hover:bg-white/10'
+								className='w-full rounded-full text-[#B8B5AE] hover:text-white hover:bg-white/10'
 							>
 								Back to Wallet
 							</Button>
@@ -569,6 +559,6 @@ export default function SendMoneyClient() {
 					</div>
 				)}
 			</div>
-		</div>
+		</WalletFrame>
 	);
 }
