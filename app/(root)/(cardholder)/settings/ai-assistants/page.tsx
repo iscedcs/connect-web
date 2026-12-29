@@ -14,7 +14,7 @@ import { ActivityList } from '@/components/cardholder/ai/activity-list';
 import { AssistantsSwitch } from '@/components/cardholder/ai/assistants-switch';
 import { Approvals } from '@/components/cardholder/ai/approvals';
 import { ConnectedApps } from '@/components/cardholder/ai/connected-apps';
-import { ConnectGuide } from '@/components/cardholder/ai/connect-guide';
+import { ConnectGuide, FillCardGuide } from '@/components/cardholder/ai/connect-guide';
 import { Sparkles } from 'lucide-react';
 
 export const metadata = generateMetadata({
@@ -69,6 +69,10 @@ export default async function AiAssistantsPage() {
 					<ConnectGuide url={url} />
 				</Section>
 
+				<Section title='Fill in your card for you' id='fill-card'>
+					<FillCardGuide />
+				</Section>
+
 				{activity && (
 					<Section title='What your assistants did'>
 						<ActivityList items={activity} cards={cards} />
@@ -80,9 +84,9 @@ export default async function AiAssistantsPage() {
 	);
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
 	return (
-		<section className='flex flex-col gap-3'>
+		<section id={id} className='flex scroll-mt-24 flex-col gap-3'>
 			<h2 className='font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9A9A]'>{title}</h2>
 			{children}
 		</section>

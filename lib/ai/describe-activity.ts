@@ -6,6 +6,8 @@ const RULES: Array<[RegExp, string, string]> = [
 	[/\/profiles\/all$/, 'Looked at your cards', ''],
 	[/\/profiles\/one\//, 'Looked at a card', ''],
 	[/\/profiles\/update\//, '', 'Changed a card’s details'],
+	[/\/contacts\/add$/, '', 'Added a phone number'],
+	[/\/contacts\//, 'Looked at your phone numbers', ''],
 	[/\/links\/add$/, '', 'Added a link'],
 	[/\/links\/update\//, '', 'Changed a link'],
 	[/\/links\/visibility\//, '', 'Showed or hid a link'],
