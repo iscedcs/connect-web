@@ -13,7 +13,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Inter_Tight, Geist_Mono } from 'next/font/google';
+import { geistMono as mono, interTight as sans } from '@/lib/fonts';
 import {
 	ArrowRight,
 	BarChart3,
@@ -36,11 +36,6 @@ import {
 } from '@/lib/types/subscription';
 import styles from './lyncon-home.module.css';
 
-const sans = Inter_Tight({
-	subsets: ['latin'],
-	weight: ['400', '500', '600', '700', '800'],
-});
-const mono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'] });
 
 /** Where the NFC card, sticker and wristband are sold (see next.config redirects). */
 const STORE_URL = '/store';
