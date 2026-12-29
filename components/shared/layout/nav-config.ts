@@ -52,7 +52,7 @@ export function navGroups(slug?: string | null): NavGroup[] {
     {
       label: "Devices",
       items: [
-        { label: "Devices", href: "/wearables", icon: Nfc },
+        { label: "Devices", href: "/devices", icon: Nfc },
         { label: "Buy a device", href: STORE_URL, icon: ShoppingBag, external: true },
       ],
     },

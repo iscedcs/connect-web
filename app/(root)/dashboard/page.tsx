@@ -192,7 +192,7 @@ export default async function DashboardPage({
                 { label: "Add a profile photo", href: profileId ? `/settings/account/edit/${profileId}` : "/profiles", done: !!connectProfile?.profilePhoto },
                 { label: "Add 3 links", href: "/content/links", done: linkCount >= 3 },
                 { label: "Add a social account", href: "/content/socials", done: socialCount > 0 },
-                { label: "Pair your NFC card", href: "/wearables", done: hasDevices },
+                { label: "Pair your NFC card", href: "/connect", done: hasDevices },
                 { label: "Turn on wallet payments", href: "/bvn", done: wallet?.kycStatus === "BVN_VERIFIED" },
               ]}
             />
