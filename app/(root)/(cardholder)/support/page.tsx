@@ -1,11 +1,11 @@
 import { getAuthInfo } from '@/actions/auth';
 import SupportClient from '@/components/pages/cardholder/support/support-client';
 import { generateMetadata } from '@/lib/metadata';
-import SubpageHeader from '@/components/shared/subpage-header';
+import PageTitle, { Screen } from '@/components/cardholder/page-title';
 import { getMyLimits } from '@/lib/services/subscription';
 
 export const metadata = generateMetadata({
-	title: 'Support',
+	title: 'Help',
 	description: 'Get help with your LYNCON account, profile, or devices.',
 	keywords: ['support', 'help', 'contact'],
 });
@@ -14,23 +14,26 @@ export default async function SupportPage() {
 	const authInfo = await getAuthInfo();
 
 	if ('error' in authInfo || authInfo.isExpired) {
-		return <div className='text-white p-6'>Redirecting to login...</div>;
+		return (
+			<Screen narrow>
+				<p className='text-[#9A9A9A]'>Taking you to sign in…</p>
+			</Screen>
+		);
 	}
 
 	const limits = await getMyLimits(authInfo.accessToken);
 
 	return (
-		<main className='min-h-screen bg-black text-white'>
-			<SubpageHeader
-				title='Support'
-				backHref='/settings'
+		<Screen narrow>
+			<PageTitle
+				eyebrow='Help'
+				title='Get help'
+				text='Ask us about your account, your cards or your devices. Your questions and our answers stay here.'
 			/>
-			<div className='p-6 space-y-4'>
-				<SupportClient
-					accessToken={authInfo.accessToken}
-					prioritySupport={limits?.prioritySupport === true}
-				/>
-			</div>
-		</main>
+			<SupportClient
+				accessToken={authInfo.accessToken}
+				prioritySupport={limits?.prioritySupport === true}
+			/>
+		</Screen>
 	);
 }
