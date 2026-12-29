@@ -1,15 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, Syne } from "next/font/google";
+import { Syne } from "next/font/google";
+import { interTight } from "@/lib/fonts";
 import "./globals.css";
 import { Toaster } from "sonner";
 import NextTopLoader from "nextjs-toploader";
 import { generateMetadata as generateMetadataUtil } from "@/lib/metadata";
-
-const interTight = Inter_Tight({
-  variable: "--inter-tight",
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-});
 
 const syne = Syne({
   variable: "--font-syne",
@@ -57,7 +52,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="LYNCON" />
       </head>
       <body
-        className={`${interTight} ${syne.variable} antialiased min-h-svh bg-background text-foreground`}
+        className={`${interTight.variable} ${syne.variable} antialiased min-h-svh bg-background text-foreground`}
       >
         <NextTopLoader color="#ffffff" showSpinner={false} />
         {children}
