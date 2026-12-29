@@ -1,40 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import WearablesCarousel from "./wearable-carousel";
-import { Button } from "@/components/ui/button";
+import PageTitle, { GHOST, PANEL, PRIMARY, Screen } from "@/components/cardholder/page-title";
+import { STORE_URL } from "@/components/shared/layout/nav-config";
 
-export default function WearablesScreen({
-  onConnect,
-}: {
-  onConnect?: () => void;
-}) {
+export default function WearablesScreen() {
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col">
-      <div className="mx-auto w-full max-w-screen-sm px-4 pb-4 pt-10">
-        <Link href="/" className="inline-flex items-center gap-2 text-white/90">
-          <ArrowLeft className="w-5 h-5" />
-        </Link>
-
-        <h1 className="mt-4 text-3xl font-bold leading-tight">
-          Contactless Wearables
-        </h1>
-
-        <div className="mt-20">
-          <WearablesCarousel />
-        </div>
-      </div>
-
-      {/* sticky bottom button (safe-area aware) */}
-      <div className="mt-auto px-4 pb-6">
-        <Button
-          asChild
-          onClick={onConnect}
-          className="w-full rounded-2xl bg-white text-black py-3 text-base font-medium shadow-sm active:translate-y-px">
-          <Link href="/connect">Connect</Link>
-        </Button>
-      </div>
-    </div>
+    <Screen narrow>
+      <PageTitle
+        eyebrow="Devices"
+        title="Wearables"
+        text="NFC cards, wristbands and stickers that open your card with a tap."
+        actions={
+          <>
+            <Link href="/connect" className={PRIMARY}>
+              Pair a device
+            </Link>
+            <Link href="/devices" className={GHOST}>
+              My devices
+            </Link>
+          </>
+        }
+      />
+      <section className={`${PANEL} px-5 py-8`}>
+        <WearablesCarousel />
+      </section>
+      <p className="text-sm text-[#9A9A9A]">
+        Need one?{" "}
+        <a href={STORE_URL} className="font-medium text-cp-primary hover:underline">
+          Buy a card, sticker or wristband
+        </a>
+        .
+      </p>
+    </Screen>
   );
 }

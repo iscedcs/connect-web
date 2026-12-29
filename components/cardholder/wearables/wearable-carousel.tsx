@@ -1,5 +1,6 @@
 "use client";
 
+import { STORE_URL } from "@/components/shared/layout/nav-config";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import { useState, useEffect } from "react";
@@ -87,13 +88,13 @@ export default function WearablesCarousel({
               {/* caption section */}
               <div className="mt-5 text-center">
                 <h3 className="text-lg font-semibold">{s.title}</h3>
-                <p className="text-xs text-white/70 mt-1">{s.subtitle}</p>
+                <p className="mt-1 text-sm text-[#9A9A9A]">{s.subtitle}</p>
 
-                <button
-                  type="button"
-                  className="mt-3 inline-flex items-center rounded-full bg-white/20 px-4 py-1.5 text-sm hover:bg-white/15">
-                  Learn more
-                </button>
+                <a
+                  href={STORE_URL}
+                  className="mt-3 inline-flex min-h-10 items-center rounded-full border border-white/28 px-4 text-sm font-medium hover:bg-white/5">
+                  Buy one
+                </a>
               </div>
             </div>
           </div>

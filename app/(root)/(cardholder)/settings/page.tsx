@@ -59,7 +59,7 @@ export default async function SettingsPage() {
 			rows: [
 				{ href: '/profiles', label: 'My cards', text: 'Make, edit, copy or restore cards', Icon: Contact },
 				{ href: '/settings/account/tag', label: 'ISCE tag', text: 'The @tag people use to find and pay you', Icon: AtSign },
-				{ href: '/wearables', label: 'Devices', text: 'NFC cards and wristbands paired to your cards', Icon: Nfc },
+				{ href: '/devices', label: 'Devices', text: 'NFC cards and wristbands paired to your cards', Icon: Nfc },
 				{ href: '/settings/connect-config', label: 'Look and layout', text: 'Style, colour and section order', Icon: Layers },
 			],
 		},
