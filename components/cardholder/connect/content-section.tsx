@@ -49,6 +49,8 @@ export interface SectionConfig {
   row: (item: Raw) => { title: string; sub: string; href?: string; open?: string; icon: ReactNode; badge?: string };
   /** A starred choice, such as the primary number or the featured video. */
   star?: { path: string; active: (item: Raw) => boolean; label: string; done: string; toggles?: boolean };
+  /** Something else the API changed along the way, from its answer, in words for the person. */
+  alsoChanged?: (data: Raw) => string | undefined;
   form?: FormSpec;
   /** For sections with their own editor. */
   editor?: (props: { item: Raw | null; profileId: string; accessToken: string; onClose: () => void; onSaved: () => Promise<void> }) => ReactNode;
@@ -138,6 +140,9 @@ export default function ContentSection({ config, accessToken, profileId }: { con
         return false;
       }
       if (done) toast.success(done);
+      // The id replaces the last one, so deleting several items leaves only the latest news.
+      const also = config.alsoChanged?.(json?.data);
+      if (also) toast.info(also, { id: "also-changed" });
       return true;
     } catch {
       toast.error("That did not work");
