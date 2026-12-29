@@ -478,7 +478,7 @@ export function WorkflowBuilderModal({
                       onClick={() => setSelectedKey(step.clientKey)}
                       className={`p-3 rounded-xl border cursor-pointer transition-colors space-y-1.5 ${
                         isSelected
-                          ? 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-primary,#10B981)]'
+                          ? 'bg-[var(--cp-surface-2,#1A1A1A)] border-cp-primary'
                           : 'bg-[var(--cp-surface-2,#1A1A1A)]/60 border-[var(--cp-border,#262626)] hover:border-[#444]'
                       }`}
                     >
@@ -770,7 +770,7 @@ export function WorkflowBuilderModal({
                                 }}
                                 className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
                                   active
-                                    ? 'bg-[var(--cp-primary,#10B981)] border-[var(--cp-primary,#10B981)] text-white'
+                                    ? 'bg-cp-primary border-cp-primary text-cp-on-primary'
                                     : 'bg-[var(--cp-surface,#141414)] border-[var(--cp-border,#333)] text-[var(--cp-text-2,#AAA)]'
                                 }`}
                               >
@@ -1191,7 +1191,7 @@ export function WorkflowBuilderModal({
             <button
               type="submit"
               disabled={saving || !name.trim()}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 disabled:opacity-50"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:opacity-90 disabled:opacity-50"
             >
               {saving
                 ? 'Saving...'

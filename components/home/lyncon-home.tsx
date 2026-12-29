@@ -159,7 +159,7 @@ function Tick({ size = 18 }: { size?: number }) {
 		<Check
 			aria-hidden
 			strokeWidth={2.2}
-			className='mt-0.5 flex-none text-[#4ADE80]'
+			className='mt-0.5 flex-none text-[#7DD3FC]'
 			style={{ width: size, height: size }}
 		/>
 	);
@@ -168,9 +168,9 @@ function Tick({ size = 18 }: { size?: number }) {
 const card =
 	'rounded-[22px] border border-white/12 bg-gradient-to-b from-[#151515] to-[#0F0F0F] p-7 md:p-[30px]';
 const btnPrimary =
-	'inline-flex items-center justify-center gap-2 rounded-full bg-[#22C55E] font-semibold text-[#05150B] shadow-[0_10px_30px_rgba(34,197,94,0.32)] transition hover:bg-[#2FD46B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C55E]';
+	'inline-flex items-center justify-center gap-2 rounded-full bg-[#38BDF8] font-semibold text-[#04131C] shadow-[0_10px_30px_rgba(56,189,248,0.32)] transition hover:bg-[#7DD3FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]';
 const btnGhost =
-	'inline-flex items-center justify-center rounded-full border border-white/28 font-medium text-[#F5F3EE] transition hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C55E]';
+	'inline-flex items-center justify-center rounded-full border border-white/28 font-medium text-[#F5F3EE] transition hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]';
 const wrap = 'mx-auto max-w-[1240px] px-5 md:px-8';
 const section = 'border-b border-white/10';
 const pad = 'py-20 md:py-32';
@@ -270,7 +270,7 @@ export function LynconHome({
 				style={{
 					backgroundColor: '#0B0B0B',
 					backgroundImage:
-						'radial-gradient(ellipse 55% 60% at 78% 45%, rgba(34,197,94,0.13), rgba(11,11,11,0) 70%), radial-gradient(rgba(245,243,238,0.07) 1px, transparent 1px)',
+						'radial-gradient(ellipse 55% 60% at 78% 45%, rgba(56,189,248,0.13), rgba(11,11,11,0) 70%), radial-gradient(rgba(245,243,238,0.07) 1px, transparent 1px)',
 					backgroundSize: 'auto, 28px 28px',
 				}}
 			>
@@ -279,13 +279,13 @@ export function LynconHome({
 						<span
 							className={`${mono.className} inline-flex items-center gap-2 self-start rounded-full border border-white/16 bg-[#121212]/80 px-3 py-[7px] text-xs tracking-[0.12em] text-[#C9C6BF]`}
 						>
-							<span className='h-[7px] w-[7px] rounded-full bg-[#22C55E] shadow-[0_0_0_4px_rgba(34,197,94,0.2)]' />
+							<span className='h-[7px] w-[7px] rounded-full bg-[#38BDF8] shadow-[0_0_0_4px_rgba(56,189,248,0.2)]' />
 							DIGITAL BUSINESS CARD · NFC + QR
 						</span>
 						<h1 className='m-0 text-[54px] font-extrabold leading-[0.95] tracking-[-0.045em] md:text-[96px]'>
 							Meet once.
 							<br />
-							<span className='text-[#4ADE80]'>Stay in their phone.</span>
+							<span className='text-[#7DD3FC]'>Stay in their phone.</span>
 						</h1>
 						<p className='m-0 max-w-[540px] text-lg leading-[1.55] text-[#C9C6BF] md:text-xl'>
 							LYNCON puts your contact, your links, your shop and your events behind one tap. Share by card,
@@ -319,8 +319,8 @@ export function LynconHome({
 
 					{/* Phone with a LYNCON card tapping it */}
 					<div className='relative mx-auto -mb-[98px] h-[700px] w-full max-w-[460px] origin-top scale-[0.86] sm:mb-0 sm:h-[720px] sm:scale-100 lg:mx-0 lg:h-[660px] lg:pl-9'>
-						<div aria-hidden className={`${styles.ripple} absolute left-[46px] top-[420px] h-[150px] w-[150px] rounded-full border-2 border-[#22C55E] opacity-35`} />
-						<div aria-hidden className={`${styles.rippleLate} absolute left-[46px] top-[420px] h-[150px] w-[150px] rounded-full border-2 border-[#22C55E] opacity-20`} />
+						<div aria-hidden className={`${styles.ripple} absolute left-[46px] top-[420px] h-[150px] w-[150px] rounded-full border-2 border-[#38BDF8] opacity-35`} />
+						<div aria-hidden className={`${styles.rippleLate} absolute left-[46px] top-[420px] h-[150px] w-[150px] rounded-full border-2 border-[#38BDF8] opacity-20`} />
 						<div className='relative mx-auto h-[640px] w-[312px] rounded-[46px] bg-[#1B1B1B] p-2.5 shadow-[0_40px_80px_rgba(0,0,0,0.55),0_0_0_1px_rgba(245,243,238,0.12)] lg:mx-0'>
 							<div
 								className={`flex h-full w-full flex-col overflow-hidden rounded-[37px] ${
@@ -358,7 +358,7 @@ export function LynconHome({
 									aria-pressed={look === k}
 									className={`h-11 rounded-full border px-4 text-sm font-semibold capitalize transition ${
 										look === k
-											? 'border-[#22C55E] bg-[#22C55E] text-[#05150B]'
+											? 'border-[#38BDF8] bg-[#38BDF8] text-[#04131C]'
 											: 'border-white/28 bg-transparent text-[#F5F3EE]'
 									}`}
 								>
@@ -400,7 +400,7 @@ export function LynconHome({
 					<div className='overflow-hidden rounded-[22px] border border-white/12 bg-[#101010]'>
 						<div className='grid grid-cols-2'>
 							<div className={`${mono.className} px-[18px] py-4 text-xs tracking-[0.12em] text-[#9A9A9A]`}>PAPER CARD</div>
-							<div className={`${mono.className} border-l border-white/10 bg-[#22C55E]/[0.04] px-[18px] py-4 text-xs tracking-[0.12em] text-[#4ADE80]`}>LYNCON</div>
+							<div className={`${mono.className} border-l border-white/10 bg-[#38BDF8]/[0.04] px-[18px] py-4 text-xs tracking-[0.12em] text-[#7DD3FC]`}>LYNCON</div>
 						</div>
 						{PAPER_VS.map(([a, b]) => (
 							<div key={a} className='grid grid-cols-2 border-t border-white/10'>
@@ -408,7 +408,7 @@ export function LynconHome({
 									<X aria-hidden className='mt-0.5 h-4 w-4 flex-none text-[#6B6B6B]' />
 									{a}
 								</div>
-								<div className='flex gap-2.5 border-l border-white/10 bg-[#22C55E]/[0.04] px-[18px] py-4 text-[15px] leading-[1.45]'>
+								<div className='flex gap-2.5 border-l border-white/10 bg-[#38BDF8]/[0.04] px-[18px] py-4 text-[15px] leading-[1.45]'>
 									<Tick size={16} />
 									{b}
 								</div>
@@ -504,7 +504,7 @@ export function LynconHome({
 										Pick a look and your own three colours. New themes are being made for every kind of work.
 									</p>
 								</div>
-								<span className={`${mono.className} rounded-full border border-[#4ADE80]/40 px-3 py-1.5 text-xs tracking-[0.08em] text-[#4ADE80]`}>
+								<span className={`${mono.className} rounded-full border border-[#7DD3FC]/40 px-3 py-1.5 text-xs tracking-[0.08em] text-[#7DD3FC]`}>
 									COMING SOON
 								</span>
 							</div>
@@ -572,7 +572,7 @@ export function LynconHome({
 							</div>
 							<h3 className='m-0 text-[22px]'>QR code and link</h3>
 							<p className='m-0 text-[15px] leading-normal text-[#B8B5AE]'>Print it on flyers, or share it on WhatsApp.</p>
-							<span className='mt-auto text-[15px] font-semibold text-[#4ADE80]'>Free with every card</span>
+							<span className='mt-auto text-[15px] font-semibold text-[#7DD3FC]'>Free with every card</span>
 						</article>
 					</div>
 					<div className='mt-[22px] grid gap-[18px] rounded-[22px] border border-[#E3DED3] bg-white p-[26px] md:grid-cols-3'>
@@ -634,7 +634,7 @@ export function LynconHome({
 							<PipeCol title='TALKING' items={[['Funke A.', 'Tapped Kemi’s card']]} />
 							<div className='flex flex-col gap-2'>
 								<span className={`${mono.className} text-[11px] tracking-[0.08em] text-[#9A9A9A]`}>WON</span>
-								<span className='rounded-xl border border-[#4ADE80]/40 bg-[#22C55E]/[0.14] p-3 text-[13px] font-semibold leading-snug'>
+								<span className='rounded-xl border border-[#7DD3FC]/40 bg-[#38BDF8]/[0.14] p-3 text-[13px] font-semibold leading-snug'>
 									Chidi &amp; Co.
 									<br />
 									<span className='font-normal text-[#B8B5AE]'>Office fit-out</span>
@@ -667,14 +667,14 @@ export function LynconHome({
 										key={p.key}
 										className={`flex flex-col gap-4 rounded-[22px] p-[30px] ${
 											featured
-												? 'border border-[#4ADE80]/55 bg-[#121410] shadow-[0_0_0_4px_rgba(34,197,94,0.08)]'
+												? 'border border-[#7DD3FC]/55 bg-[#121410] shadow-[0_0_0_4px_rgba(56,189,248,0.08)]'
 												: 'border border-white/14'
 										}`}
 									>
 										<div className='flex items-center justify-between'>
 											<h3 className='m-0 text-[22px]'>{p.name}</h3>
 											{featured && (
-												<span className={`${mono.className} rounded-full border border-[#4ADE80]/40 px-2.5 py-1 text-[11px] tracking-[0.08em] text-[#4ADE80]`}>
+												<span className={`${mono.className} rounded-full border border-[#7DD3FC]/40 px-2.5 py-1 text-[11px] tracking-[0.08em] text-[#7DD3FC]`}>
 													POPULAR
 												</span>
 											)}
@@ -722,7 +722,7 @@ export function LynconHome({
 						<H2>Good to know.</H2>
 						<p className='m-0 text-[17px] leading-relaxed text-[#B8B5AE]'>
 							Still unsure?{' '}
-							<a href='/support' className='text-[#4ADE80] underline-offset-4 hover:underline'>
+							<a href='/support' className='text-[#7DD3FC] underline-offset-4 hover:underline'>
 								Talk to us
 							</a>
 							.
@@ -742,7 +742,7 @@ export function LynconHome({
 										{f.q}
 										<span
 											aria-hidden
-											className={`flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/20 ${open ? 'text-[#4ADE80]' : ''}`}
+											className={`flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/20 ${open ? 'text-[#7DD3FC]' : ''}`}
 										>
 											{open ? <Minus className='h-4 w-4' /> : <Plus className='h-4 w-4' />}
 										</span>
@@ -780,7 +780,7 @@ export function LynconHome({
 				className='relative overflow-hidden border-t border-white/10'
 				style={{
 					background:
-						'radial-gradient(ellipse 60% 70% at 50% 100%, rgba(34,197,94,0.22), rgba(11,11,11,0) 70%), #0B0B0B',
+						'radial-gradient(ellipse 60% 70% at 50% 100%, rgba(56,189,248,0.22), rgba(11,11,11,0) 70%), #0B0B0B',
 				}}
 			>
 				<div className={`${wrap} flex flex-col items-center gap-[26px] py-20 text-center md:py-[120px]`}>
@@ -895,7 +895,7 @@ function LynconSymbol({ size }: { size: number }) {
 
 function NfcArcs() {
 	return (
-		<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#4ADE80' strokeWidth='2' strokeLinecap='round' aria-hidden>
+		<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#7DD3FC' strokeWidth='2' strokeLinecap='round' aria-hidden>
 			<path d='M6 9a4.5 4.5 0 010 6M10 6.5a8.5 8.5 0 010 11M14 4a12.5 12.5 0 010 16' />
 		</svg>
 	);

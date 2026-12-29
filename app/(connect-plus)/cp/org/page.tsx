@@ -142,7 +142,7 @@ export default function OrgDashboardPage() {
           </Link>
           <button
             onClick={() => setShowCreate(true)}
-            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 transition-colors shadow-sm"
+            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 transition-colors shadow-sm"
           >
             <Plus size={16} />
             <span>Create Workspace</span>
@@ -183,7 +183,7 @@ export default function OrgDashboardPage() {
             </p>
             <button
               onClick={() => setShowCreate(true)}
-              className="mt-4 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90"
+              className="mt-4 px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90"
             >
               Create Workspace Now
             </button>
@@ -194,7 +194,7 @@ export default function OrgDashboardPage() {
               <Link
                 key={ws.id}
                 href={`/cp/${ws.slug || ws.id}/dashboard`}
-                className="group relative p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] hover:border-[var(--cp-primary,#10B981)]/50 hover:bg-[var(--cp-surface-2,#1A1A1A)] transition-all shadow-sm"
+                className="group relative p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] hover:border-cp-primary/50 hover:bg-[var(--cp-surface-2,#1A1A1A)] transition-all shadow-sm"
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
@@ -205,12 +205,12 @@ export default function OrgDashboardPage() {
                         className="w-10 h-10 rounded-xl object-cover"
                       />
                     ) : (
-                      <div className="w-10 h-10 rounded-xl bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center font-bold text-base">
+                      <div className="w-10 h-10 rounded-xl bg-cp-primary/10 text-cp-primary flex items-center justify-center font-bold text-base">
                         {ws.name?.[0]?.toUpperCase() ?? 'W'}
                       </div>
                     )}
                     <div>
-                      <h4 className="font-bold text-[var(--cp-text-1,#FFF)] group-hover:text-[var(--cp-primary,#10B981)] transition-colors">
+                      <h4 className="font-bold text-[var(--cp-text-1,#FFF)] group-hover:text-cp-primary transition-colors">
                         {ws.name}
                       </h4>
                       <p className="text-xs text-[var(--cp-text-2,#888)]">
@@ -218,12 +218,12 @@ export default function OrgDashboardPage() {
                       </p>
                     </div>
                   </div>
-                  <ExternalLink size={16} className="text-[var(--cp-text-3,#555)] group-hover:text-[var(--cp-primary,#10B981)] transition-colors" />
+                  <ExternalLink size={16} className="text-[var(--cp-text-3,#555)] group-hover:text-cp-primary transition-colors" />
                 </div>
 
                 <div className="mt-6 flex items-center justify-between pt-4 border-t border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-3,#666)]">
                   <span>Role: <strong className="text-[var(--cp-text-2,#AAA)]">{ws.role || 'CREATOR'}</strong></span>
-                  <span className="text-[var(--cp-primary,#10B981)] font-medium group-hover:underline">Open Workspace →</span>
+                  <span className="text-cp-primary font-medium group-hover:underline">Open Workspace →</span>
                 </div>
               </Link>
             ))}
@@ -244,7 +244,7 @@ export default function OrgDashboardPage() {
               value={newWsName}
               onChange={(e) => setNewWsName(e.target.value)}
               placeholder="e.g. Acme Lagos Branch"
-              className="w-full px-3 py-2 text-sm rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 text-sm rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
             />
           </div>
           <div>
@@ -256,7 +256,7 @@ export default function OrgDashboardPage() {
               value={newWsCategory}
               onChange={(e) => setNewWsCategory(e.target.value)}
               placeholder="e.g. Technology, Retail, Hospitality"
-              className="w-full px-3 py-2 text-sm rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 text-sm rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
             />
           </div>
           <div className="flex justify-end gap-3 pt-4">
@@ -270,7 +270,7 @@ export default function OrgDashboardPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 disabled:opacity-50"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 disabled:opacity-50"
             >
               {submitting ? 'Creating...' : 'Create Workspace'}
             </button>

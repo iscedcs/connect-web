@@ -108,15 +108,15 @@ export function BankNameSelect({ value, onChange }: Props) {
                     }}
                     className={`w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#10B981]/15 text-[#10B981] font-bold'
+                        ? 'bg-cp-primary/15 text-cp-primary font-bold'
                         : 'text-neutral-300 hover:bg-neutral-800 hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <Building2 size={14} className={isSelected ? 'text-[#10B981]' : 'text-neutral-500'} />
+                      <Building2 size={14} className={isSelected ? 'text-cp-primary' : 'text-neutral-500'} />
                       <span>{bank}</span>
                     </div>
-                    {isSelected && <Check size={14} className="text-[#10B981]" />}
+                    {isSelected && <Check size={14} className="text-cp-primary" />}
                   </button>
                 )
               })

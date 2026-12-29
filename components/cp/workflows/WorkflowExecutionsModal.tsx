@@ -111,7 +111,7 @@ export function WorkflowExecutionsModal({
                 onClick={() => setStatusFilter(st)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
                   statusFilter === st
-                    ? 'bg-[var(--cp-primary,#10B981)] text-white'
+                    ? 'bg-cp-primary text-cp-on-primary'
                     : 'bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-2,#AAA)] hover:text-white'
                 }`}
               >
@@ -148,7 +148,7 @@ export function WorkflowExecutionsModal({
                   onClick={() => loadDetail(ex.id)}
                   className={`p-3 rounded-xl border cursor-pointer space-y-1.5 transition-colors ${
                     selectedExec?.id === ex.id
-                      ? 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-primary,#10B981)]'
+                      ? 'bg-[var(--cp-surface-2,#1A1A1A)] border-cp-primary'
                       : 'bg-[var(--cp-surface-2,#1A1A1A)]/60 border-[var(--cp-border,#262626)] hover:border-[#444]'
                   }`}
                 >

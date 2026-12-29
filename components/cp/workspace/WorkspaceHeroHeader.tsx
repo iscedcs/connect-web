@@ -79,7 +79,7 @@ export function WorkspaceHeroHeader({
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full bg-[#10B981]/20 text-[#10B981] flex items-center justify-center font-black text-2xl sm:text-3xl">
+            <div className="w-full h-full bg-cp-primary/20 text-cp-primary flex items-center justify-center font-black text-2xl sm:text-3xl">
               {(name || workspaceName)?.[0]?.toUpperCase() ?? 'S'}
             </div>
           )}

@@ -13,7 +13,7 @@ export function GeneralProfileSection({ profile, setProfile }: Props) {
   return (
     <div className="space-y-6">
       <h3 className="text-sm font-bold text-white border-b border-[#222222] pb-3 flex items-center gap-2">
-        <Building size={16} className="text-[#10B981]" />
+        <Building size={16} className="text-cp-primary" />
         <span>General Business Identity</span>
       </h3>
 
@@ -90,7 +90,7 @@ export function GeneralProfileSection({ profile, setProfile }: Props) {
       </div>
 
       <h3 className="text-sm font-bold text-white border-b border-[#222222] pb-3 pt-4 flex items-center gap-2">
-        <MapPin size={16} className="text-[#10B981]" />
+        <MapPin size={16} className="text-cp-primary" />
         <span>Physical & Registered Address</span>
       </h3>
 

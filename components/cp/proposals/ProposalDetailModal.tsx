@@ -101,15 +101,15 @@ export function ProposalDetailModal({
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CpStatusBadge status={proposal.status} />
-          <span className="text-base font-extrabold text-[var(--cp-primary,#10B981)]">
+          <span className="text-base font-extrabold text-cp-primary">
             {proposal.currency}{' '}
             {Number(proposal.totalAmount).toLocaleString()}
           </span>
         </div>
 
         {signingUrl && (
-          <div className="p-3.5 rounded-xl bg-[var(--cp-primary,#10B981)]/10 border border-[var(--cp-primary,#10B981)]/30 space-y-2">
-            <p className="text-xs font-bold text-[var(--cp-primary,#10B981)]">
+          <div className="p-3.5 rounded-xl bg-cp-primary/10 border border-cp-primary/30 space-y-2">
+            <p className="text-xs font-bold text-cp-primary">
               One-Time Signing Link (copy now — stored as a hash on the server)
             </p>
             <div className="flex items-center gap-2">
@@ -125,7 +125,7 @@ export function ProposalDetailModal({
                   navigator.clipboard.writeText(signingUrl)
                   toast.success('Signing link copied')
                 }}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary"
               >
                 <Copy size={13} />
                 <span>Copy</span>
@@ -148,7 +148,7 @@ export function ProposalDetailModal({
             </div>
             <Link
               href={`/cp/${workspaceSlug}/invoices/${proposal.convertedInvoice.id}`}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)]/15 text-[var(--cp-primary,#10B981)]"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-cp-primary/15 text-cp-primary"
             >
               <span>View Invoice</span>
               <ExternalLink size={12} />
@@ -157,7 +157,7 @@ export function ProposalDetailModal({
         )}
 
         {proposal.signedAt && (
-          <div className="p-3.5 rounded-xl bg-[var(--cp-primary,#10B981)]/10 border border-[var(--cp-primary,#10B981)]/25 text-xs text-white">
+          <div className="p-3.5 rounded-xl bg-cp-primary/10 border border-cp-primary/25 text-xs text-white">
             Signed by <strong>{proposal.signerName}</strong> (
             {proposal.signerEmail}) on{' '}
             {new Date(proposal.signedAt).toLocaleString()} ({proposal.signatureType})
@@ -284,7 +284,7 @@ export function ProposalDetailModal({
                   type="button"
                   disabled={busy}
                   onClick={handleSend}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:opacity-90 disabled:opacity-50"
                 >
                   <Send size={13} />
                   <span>{busy ? 'Sending...' : 'Send for Signature'}</span>

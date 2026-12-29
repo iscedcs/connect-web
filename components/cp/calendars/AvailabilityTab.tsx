@@ -237,7 +237,7 @@ export function AvailabilityTab() {
           type="button"
           disabled={saving || loading}
           onClick={handleSaveWeekly}
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-cp-primary text-cp-on-primary hover:opacity-90 disabled:opacity-50"
         >
           <Save size={14} />
           <span>{saving ? 'Saving...' : 'Save Weekly Schedule'}</span>
@@ -324,7 +324,7 @@ export function AvailabilityTab() {
                       <button
                         type="button"
                         onClick={() => addWindowForDay(dow)}
-                        className="text-[11px] font-semibold text-[var(--cp-primary,#10B981)] hover:underline shrink-0 pt-1"
+                        className="text-[11px] font-semibold text-cp-primary hover:underline shrink-0 pt-1"
                       >
                         + Add slot
                       </button>
@@ -469,7 +469,7 @@ export function AvailabilityTab() {
             <button
               type="submit"
               disabled={saving || !ovDate}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white disabled:opacity-50"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary disabled:opacity-50"
             >
               Save Override
             </button>

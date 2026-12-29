@@ -108,13 +108,13 @@ export default function SnapshotsPage() {
                 onClick={() => setImportJsonOpen(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] hover:bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs font-semibold text-white"
               >
-                <Upload size={13} className="text-[#10B981]" />
+                <Upload size={13} className="text-cp-primary" />
                 Import JSON
               </button>
               <button
                 type="button"
                 onClick={() => setCreateOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-xs font-semibold text-cp-on-primary"
               >
                 <Plus size={14} /> Export Snapshot
               </button>
@@ -142,7 +142,7 @@ export default function SnapshotsPage() {
               <button
                 type="button"
                 onClick={() => setCreateOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold"
               >
                 <Plus size={14} /> Export First Snapshot
               </button>
@@ -162,7 +162,7 @@ export default function SnapshotsPage() {
                     {snap.name}
                   </h3>
                   {snap.schemaVersion && (
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] text-[#10B981] border border-[var(--cp-border,#222)]">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary border border-[var(--cp-border,#222)]">
                       v{snap.schemaVersion}
                     </span>
                   )}
@@ -191,7 +191,7 @@ export default function SnapshotsPage() {
                     <button
                       type="button"
                       onClick={() => setCloneTarget(snap)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/15 hover:bg-[var(--cp-primary,#10B981)]/25 border border-[var(--cp-primary,#10B981)]/30 text-[#10B981] text-xs font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cp-primary/15 hover:bg-cp-primary/25 border border-cp-primary/30 text-cp-primary text-xs font-semibold"
                     >
                       <CopyPlus size={13} /> Clone
                     </button>

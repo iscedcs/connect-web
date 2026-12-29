@@ -129,7 +129,7 @@ export function TemplateFormModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Welcome Onboarding Email"
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           </div>
           <div>
@@ -141,7 +141,7 @@ export function TemplateFormModal({
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               placeholder="ONBOARDING / PROMO"
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           </div>
         </div>
@@ -156,7 +156,7 @@ export function TemplateFormModal({
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="Welcome to {{workspace.name}}, {{firstName}}!"
-            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
           />
         </div>
 
@@ -169,7 +169,7 @@ export function TemplateFormModal({
               <button
                 type="button"
                 onClick={() => setContentAiOpen(true)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#10B981]/15 hover:bg-[#10B981]/25 text-[#10B981] text-[11px] font-semibold mr-1"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-cp-primary/15 hover:bg-cp-primary/25 text-cp-primary text-[11px] font-semibold mr-1"
               >
                 <Sparkles size={12} /> Write with AI
               </button>
@@ -207,7 +207,7 @@ export function TemplateFormModal({
                 key={tag.token}
                 type="button"
                 onClick={() => insertToken(tag.token)}
-                className="px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-[10px] font-mono text-[#10B981]"
+                className="px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-[10px] font-mono text-cp-primary"
               >
                 {tag.token}
               </button>
@@ -229,7 +229,7 @@ export function TemplateFormModal({
               rows={8}
               value={htmlBody}
               onChange={(e) => setHtmlBody(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs font-mono text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs font-mono text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           )}
         </div>
@@ -243,7 +243,7 @@ export function TemplateFormModal({
             value={textBody}
             onChange={(e) => setTextBody(e.target.value)}
             placeholder="Plain text version for email clients without HTML..."
-            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] resize-none"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary resize-none"
           />
         </div>
 
@@ -258,7 +258,7 @@ export function TemplateFormModal({
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-50"
           >
             {saving
               ? 'Saving...'

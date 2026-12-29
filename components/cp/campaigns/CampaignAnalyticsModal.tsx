@@ -26,7 +26,7 @@ const EVENT_ROWS: Array<{
 }> = [
   { key: 'SENT', label: 'Sent', barClass: 'bg-blue-500' },
   { key: 'DELIVERED', label: 'Delivered', barClass: 'bg-emerald-500' },
-  { key: 'OPENED', label: 'Opened', barClass: 'bg-[#10B981]' },
+  { key: 'OPENED', label: 'Opened', barClass: 'bg-cp-primary' },
   { key: 'CLICKED', label: 'Clicked', barClass: 'bg-cyan-500' },
   { key: 'BOUNCED', label: 'Bounced', barClass: 'bg-orange-500' },
   { key: 'COMPLAINED', label: 'Complained', barClass: 'bg-red-500' },
@@ -128,7 +128,7 @@ export function CampaignAnalyticsModal({
               <span className="text-[11px] text-[var(--cp-text-3,#888)]">
                 Open Rate
               </span>
-              <p className="text-lg font-bold text-[#10B981] mt-0.5">
+              <p className="text-lg font-bold text-cp-primary mt-0.5">
                 {analytics.rates.openRate}%
               </p>
             </div>

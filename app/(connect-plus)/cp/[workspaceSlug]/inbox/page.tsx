@@ -325,14 +325,14 @@ export default function UnifiedInboxPage() {
             >
               <Settings size={14} />
               Channels
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-[var(--cp-primary,#10B981)]/15 text-[#10B981]">
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-cp-primary/15 text-cp-primary">
                 {activeChannelCount}
               </span>
             </button>
             <button
               type="button"
               onClick={() => setNewMsgModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-xs font-semibold text-white transition-opacity"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-xs font-semibold text-cp-on-primary transition-opacity"
             >
               <Plus size={14} />
               New Message
@@ -364,7 +364,7 @@ export default function UnifiedInboxPage() {
                   setPage(1)
                 }}
                 placeholder="Search contact or phone..."
-                className="w-full pl-8 pr-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full pl-8 pr-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
               />
             </div>
 
@@ -380,7 +380,7 @@ export default function UnifiedInboxPage() {
                     }}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors ${
                       channelFilter === ch
-                        ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+                        ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
                         : 'text-[var(--cp-text-3,#888)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
                     }`}
                   >
@@ -398,7 +398,7 @@ export default function UnifiedInboxPage() {
                   setUnassignedOnly(e.target.checked)
                   setPage(1)
                 }}
-                className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-[#10B981]"
+                className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary"
               />
               Unassigned threads only
             </label>
@@ -446,7 +446,7 @@ export default function UnifiedInboxPage() {
                     onClick={() => setActiveConv(conv)}
                     className={`w-full text-left p-3.5 transition-colors hover:bg-[var(--cp-surface-2,#1A1A1A)] ${
                       isSelected
-                        ? 'bg-[var(--cp-surface-2,#1A1A1A)] border-l-2 border-l-[#10B981]'
+                        ? 'bg-[var(--cp-surface-2,#1A1A1A)] border-l-2 border-l-cp-primary'
                         : ''
                     }`}
                   >
@@ -529,7 +529,7 @@ export default function UnifiedInboxPage() {
         >
           {!activeConv ? (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] flex items-center justify-center text-[var(--cp-primary,#10B981)] mb-3">
+              <div className="w-14 h-14 rounded-2xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] flex items-center justify-center text-cp-primary mb-3">
                 <Radio size={24} />
               </div>
               <h3 className="text-sm font-bold text-[var(--cp-text-1,#FFF)]">
@@ -552,7 +552,7 @@ export default function UnifiedInboxPage() {
                   >
                     <ArrowLeft size={16} />
                   </button>
-                  <div className="w-9 h-9 rounded-full bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-cp-primary/15 text-cp-primary flex items-center justify-center shrink-0">
                     <User size={16} />
                   </div>
                   <div className="min-w-0">
@@ -627,7 +627,7 @@ export default function UnifiedInboxPage() {
                         <div
                           className={`max-w-[80%] sm:max-w-[70%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                             isOutbound
-                              ? 'bg-[#10B981]/15 border border-[#10B981]/30 text-[var(--cp-text-1,#FFF)]'
+                              ? 'bg-cp-primary/15 border border-cp-primary/30 text-[var(--cp-text-1,#FFF)]'
                               : 'bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-[var(--cp-text-1,#FFF)]'
                           }`}
                         >
@@ -649,7 +649,7 @@ export default function UnifiedInboxPage() {
                               msg.deliveryStatus === 'READ' ? (
                                 <CheckCheck
                                   size={12}
-                                  className="text-[#10B981]"
+                                  className="text-cp-primary"
                                 />
                               ) : msg.deliveryStatus === 'SENT' ? (
                                 <Check size={12} className="text-blue-400" />
@@ -714,7 +714,7 @@ export default function UnifiedInboxPage() {
                     <button
                       type="button"
                       onClick={() => setShowWaTemplate((v) => !v)}
-                      className="text-[11px] font-medium text-[var(--cp-text-3,#888)] hover:text-[#10B981]"
+                      className="text-[11px] font-medium text-[var(--cp-text-3,#888)] hover:text-cp-primary"
                     >
                       {showWaTemplate
                         ? 'Hide WhatsApp template options'
@@ -727,14 +727,14 @@ export default function UnifiedInboxPage() {
                           value={waTemplateName}
                           onChange={(e) => setWaTemplateName(e.target.value)}
                           placeholder="Template name (optional)"
-                          className="sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                          className="sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                         />
                         <input
                           type="text"
                           value={waTemplateLang}
                           onChange={(e) => setWaTemplateLang(e.target.value)}
                           placeholder="en_US"
-                          className="px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                          className="px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                         />
                       </div>
                     )}
@@ -756,13 +756,13 @@ export default function UnifiedInboxPage() {
                       }
                     }}
                     placeholder={`Reply via ${MESSAGING_CHANNEL_META[activeConv.channel]?.label ?? activeConv.channel}...`}
-                    className="flex-1 px-3 py-2 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] resize-none"
+                    className="flex-1 px-3 py-2 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary resize-none"
                   />
                   <button
                     type="button"
                     onClick={() => setContentAiOpen(true)}
                     title="Generate reply with Content AI"
-                    className="h-10 px-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-[#10B981] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                    className="h-10 px-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-cp-primary text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors"
                   >
                     <Sparkles size={14} />
                     <span className="hidden sm:inline">Write with AI</span>
@@ -770,7 +770,7 @@ export default function UnifiedInboxPage() {
                   <button
                     type="submit"
                     disabled={sending || !composerText.trim()}
-                    className="h-10 px-4 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 shrink-0"
+                    className="h-10 px-4 rounded-xl bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 shrink-0"
                   >
                     <Send size={14} />
                     {sending ? 'Sending' : 'Send'}

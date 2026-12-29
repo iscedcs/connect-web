@@ -97,7 +97,7 @@ export function VoiceCallDetailModal({
           <div className="p-3.5 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <Phone size={14} className="text-[#10B981]" />
+                <Phone size={14} className="text-cp-primary" />
                 <span className="text-xs font-bold text-white">
                   {call.fromNumber} &rarr; {call.toNumber}
                 </span>
@@ -142,7 +142,7 @@ export function VoiceCallDetailModal({
             <div className="p-3.5 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-[var(--cp-text-1,#FFF)] inline-flex items-center gap-1.5">
-                  <Volume2 size={14} className="text-[#10B981]" />
+                  <Volume2 size={14} className="text-cp-primary" />
                   Call Recording
                 </span>
                 {call.recordingDurationSeconds ? (
@@ -165,7 +165,7 @@ export function VoiceCallDetailModal({
                 type="button"
                 disabled={summarizing || !call.transcript?.trim()}
                 onClick={handleSummarize}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cp-primary,#10B981)]/15 hover:bg-[var(--cp-primary,#10B981)]/25 border border-[var(--cp-primary,#10B981)]/30 text-[#10B981] text-[11px] font-semibold disabled:opacity-40"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cp-primary/15 hover:bg-cp-primary/25 border border-cp-primary/30 text-cp-primary text-[11px] font-semibold disabled:opacity-40"
               >
                 <Sparkles size={12} />
                 {summarizing
@@ -200,7 +200,7 @@ export function VoiceCallDetailModal({
                     key={`${turn.timestamp}-${idx}`}
                     className={`p-2.5 rounded-xl text-xs ${
                       turn.role === 'assistant'
-                        ? 'bg-[#10B981]/10 border border-[#10B981]/25 text-white'
+                        ? 'bg-cp-primary/10 border border-cp-primary/25 text-white'
                         : 'bg-black/30 border border-[var(--cp-border,#222)] text-neutral-200'
                     }`}
                   >

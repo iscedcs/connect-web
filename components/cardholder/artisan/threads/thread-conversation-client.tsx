@@ -682,7 +682,7 @@ export default function ThreadConversationClient({
 									<div className='flex gap-2'>
 										<Button
 											size='sm'
-											className='flex-1 bg-emerald-600 hover:bg-emerald-700'
+											className='flex-1 bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover'
 											disabled={
 												actionLoading ===
 												`accept-${msg.id}`
@@ -889,7 +889,7 @@ export default function ThreadConversationClient({
 						{booking.status === 'IN_PROGRESS' && (
 							<Button
 								size='sm'
-								className='flex-1 bg-emerald-600 hover:bg-emerald-700'
+								className='flex-1 bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover'
 								disabled={actionLoading === 'booking-complete'}
 								onClick={() => handleBookingAction('complete')}
 							>
@@ -1507,7 +1507,7 @@ export default function ThreadConversationClient({
 							Cancel
 						</Button>
 						<Button
-							className='bg-emerald-600 hover:bg-emerald-700'
+							className='bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover'
 							disabled={actionLoading === 'payment'}
 							onClick={handleConfirmPayment}
 						>

@@ -196,7 +196,7 @@ export default function ClientsPage() {
                 placeholder="Search clients by name, email, or phone..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-white border border-[var(--cp-border,#333)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full pl-9 pr-4 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-white border border-[var(--cp-border,#333)] outline-none focus:border-cp-primary"
               />
             </div>
 
@@ -243,7 +243,7 @@ export default function ClientsPage() {
 
       {/* Bulk Tagging Bar */}
       {!isClient && selectedClientIds.length > 0 && tags.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-primary,#10B981)]/40">
+        <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-cp-primary/40">
           <span className="text-xs font-semibold text-white">
             {selectedClientIds.length} selected
           </span>
@@ -263,7 +263,7 @@ export default function ClientsPage() {
             type="button"
             disabled={!bulkTagId || bulkBusy}
             onClick={() => handleBulkTags('add')}
-            className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white disabled:opacity-50"
+            className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary disabled:opacity-50"
           >
             Add Tag
           </button>
@@ -384,7 +384,7 @@ export default function ClientsPage() {
                           <button
                             type="button"
                             onClick={() => setInvitingClient(client)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-primary,#10B981)] hover:bg-[var(--cp-surface-3,#252525)] border border-[var(--cp-border,#333)] transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary hover:bg-[var(--cp-surface-3,#252525)] border border-[var(--cp-border,#333)] transition-colors"
                           >
                             <Mail size={14} />
                             <span>Send Portal Invite</span>
@@ -437,7 +437,7 @@ export default function ClientsPage() {
             <button
               type="submit"
               disabled={processing}
-              className="px-4 py-2 font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 disabled:opacity-50"
+              className="px-4 py-2 font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:opacity-90 disabled:opacity-50"
             >
               {processing ? 'Sending Invite...' : 'Send Portal Invitation'}
             </button>

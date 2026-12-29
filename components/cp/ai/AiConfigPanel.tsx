@@ -293,7 +293,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <KeyRound size={16} className="text-[#10B981]" />
+              <KeyRound size={16} className="text-cp-primary" />
               <h3 className="text-sm font-bold text-[var(--cp-text-1,#FFF)]">
                 AI Execution Mode & Provider (Hybrid / BYOK)
               </h3>
@@ -318,7 +318,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
               onClick={handleTestConnection}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-xs font-semibold text-[var(--cp-text-1,#FFF)] shrink-0 disabled:opacity-50"
             >
-              <FlaskConical size={14} className="text-[#10B981]" />
+              <FlaskConical size={14} className="text-cp-primary" />
               {testing ? 'Testing...' : 'Test Connection'}
             </button>
           )}
@@ -351,7 +351,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
                 <button
                   type="button"
                   onClick={() => handleModeChange('BYOK')}
-                  className="px-2.5 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-[11px] font-semibold"
+                  className="px-2.5 py-1.5 rounded-lg bg-cp-primary text-cp-on-primary text-[11px] font-semibold"
                 >
                   Switch to BYOK
                 </button>
@@ -368,17 +368,17 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
             onClick={() => handleModeChange('PLATFORM')}
             className={`p-4 rounded-xl border text-left transition-colors ${
               keyMode === 'PLATFORM'
-                ? 'bg-[var(--cp-primary,#10B981)]/10 border-[var(--cp-primary,#10B981)] text-white'
+                ? 'bg-cp-primary/10 border-cp-primary text-white'
                 : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#222)] text-[var(--cp-text-2,#999)] hover:text-white'
             } disabled:opacity-70`}
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold flex items-center gap-1.5">
-                <Sparkles size={14} className="text-[#10B981]" />
+                <Sparkles size={14} className="text-cp-primary" />
                 Platform Managed (PLATFORM)
               </span>
               {keyMode === 'PLATFORM' && (
-                <CheckCircle2 size={14} className="text-[#10B981]" />
+                <CheckCircle2 size={14} className="text-cp-success" />
               )}
             </div>
             <p className="text-[11px] opacity-80 mt-1">
@@ -393,17 +393,17 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
             onClick={() => handleModeChange('BYOK')}
             className={`p-4 rounded-xl border text-left transition-colors ${
               keyMode === 'BYOK'
-                ? 'bg-[var(--cp-primary,#10B981)]/10 border-[var(--cp-primary,#10B981)] text-white'
+                ? 'bg-cp-primary/10 border-cp-primary text-white'
                 : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#222)] text-[var(--cp-text-2,#999)] hover:text-white'
             } disabled:opacity-70`}
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold flex items-center gap-1.5">
-                <KeyRound size={14} className="text-[#10B981]" />
+                <KeyRound size={14} className="text-cp-primary" />
                 Bring Your Own Key (BYOK — Optional)
               </span>
               {keyMode === 'BYOK' && (
-                <CheckCircle2 size={14} className="text-[#10B981]" />
+                <CheckCircle2 size={14} className="text-cp-success" />
               )}
             </div>
             <p className="text-[11px] opacity-80 mt-1">
@@ -426,7 +426,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
                 placeholder="gemini-2.5-flash"
-                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] disabled:opacity-60"
+                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary disabled:opacity-60"
               />
             </div>
           </div>
@@ -448,7 +448,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
                       onClick={() => handleProviderChange(prov)}
                       className={`p-2.5 rounded-xl border text-left transition-colors ${
                         selected
-                          ? 'bg-neutral-800 border-[#10B981] text-white'
+                          ? 'bg-neutral-800 border-cp-primary text-white'
                           : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#222)] text-[var(--cp-text-2,#999)] hover:text-white'
                       }`}
                     >
@@ -473,7 +473,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
                   placeholder={AI_PROVIDER_META[provider].defaultModel}
-                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] disabled:opacity-60"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary disabled:opacity-60"
                 />
               </div>
 
@@ -525,7 +525,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
                         ? '•••••••••••••••• (leave blank to keep)'
                         : 'Paste secret key...'
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] disabled:opacity-50"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary disabled:opacity-50"
                 />
               </div>
             </div>
@@ -543,7 +543,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
                   value={customBaseUrl}
                   onChange={(e) => setCustomBaseUrl(e.target.value)}
                   placeholder="https://openrouter.ai/api/v1"
-                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] disabled:opacity-60"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary disabled:opacity-60"
                 />
               </div>
             )}
@@ -656,7 +656,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
       <div className="p-5 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-5">
         <div className="flex items-center justify-between pb-3 border-b border-[var(--cp-border,#222)]">
           <div className="flex items-center gap-2">
-            <Bot size={16} className="text-[#10B981]" />
+            <Bot size={16} className="text-cp-primary" />
             <h3 className="text-sm font-bold text-[var(--cp-text-1,#FFF)]">
               Conversation AI Employee Settings
             </h3>
@@ -668,7 +668,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
               disabled={!canManage}
               checked={isEnabled}
               onChange={(e) => setIsEnabled(e.target.checked)}
-              className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-[#10B981]"
+              className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary"
             />
             Enable Autonomous Replies
           </label>
@@ -731,7 +731,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
             value={systemPrompt}
             onChange={(e) => setSystemPrompt(e.target.value)}
             placeholder="You are a warm, concise assistant representing our business..."
-            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)] disabled:opacity-60"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary disabled:opacity-60"
           />
         </div>
 
@@ -752,7 +752,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
                       onClick={() => toggleChannel(ch)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
                         checked
-                          ? 'bg-[var(--cp-primary,#10B981)]/15 border-[var(--cp-primary,#10B981)] text-[#10B981]'
+                          ? 'bg-cp-primary/15 border-cp-primary text-cp-primary'
                           : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#222)] text-[var(--cp-text-3,#888)]'
                       }`}
                     >
@@ -771,7 +771,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
                 disabled={!canManage}
                 checked={allowBookingTool}
                 onChange={(e) => setAllowBookingTool(e.target.checked)}
-                className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-[#10B981]"
+                className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary"
               />
               Allow AI to check calendar availability & book appointments
             </label>
@@ -845,7 +845,7 @@ export function AiConfigPanel({ workspaceId, canManage, isCreator }: Props) {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-50"
             >
               <Save size={14} />
               {saving ? 'Saving...' : 'Save AI Configuration'}

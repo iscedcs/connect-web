@@ -385,7 +385,7 @@ export default function ChatPage() {
                   type="button"
                   onClick={() => setNewChatOpen(true)}
                   title="New direct conversation"
-                  className="p-1.5 rounded-lg text-[var(--cp-primary,#10B981)] hover:bg-[var(--cp-surface-2,#222)] transition-colors"
+                  className="p-1.5 rounded-lg text-cp-primary hover:bg-[var(--cp-surface-2,#222)] transition-colors"
                 >
                   <Plus size={18} />
                 </button>
@@ -402,7 +402,7 @@ export default function ChatPage() {
                 placeholder="Search conversations..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-[var(--cp-surface,#141414)] text-[var(--cp-text-1,#FFF)] border border-[var(--cp-border,#333)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-[var(--cp-surface,#141414)] text-[var(--cp-text-1,#FFF)] border border-[var(--cp-border,#333)] outline-none focus:border-cp-primary"
               />
             </div>
           </div>
@@ -442,7 +442,7 @@ export default function ChatPage() {
                     }}
                     className={`p-4 cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[var(--cp-primary,#10B981)]/10 border-l-4 border-[var(--cp-primary,#10B981)]'
+                        ? 'bg-cp-primary/10 border-l-4 border-cp-primary'
                         : 'hover:bg-[var(--cp-surface-2,#222)]'
                     }`}
                   >
@@ -480,11 +480,11 @@ export default function ChatPage() {
                   <button
                     type="button"
                     onClick={() => setActiveConv(null)}
-                    className="lg:hidden text-xs font-semibold text-[var(--cp-primary,#10B981)] pr-1"
+                    className="lg:hidden text-xs font-semibold text-cp-primary pr-1"
                   >
                     Back
                   </button>
-                  <div className="w-8 h-8 rounded-full bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center font-bold text-xs">
+                  <div className="w-8 h-8 rounded-full bg-cp-primary/10 text-cp-primary flex items-center justify-center font-bold text-xs">
                     {getConversationDisplayName(activeConv)[0]?.toUpperCase() ||
                       'C'}
                   </div>
@@ -492,7 +492,7 @@ export default function ChatPage() {
                     <h4 className="text-sm font-bold text-[var(--cp-text-1,#FFF)]">
                       {getConversationDisplayName(activeConv)}
                     </h4>
-                    <p className="text-[10px] text-[var(--cp-primary,#10B981)]">
+                    <p className="text-[10px] text-cp-primary">
                       {activeConv.type === 'DIRECT'
                         ? 'Direct Message'
                         : 'Workspace Channel'}
@@ -559,7 +559,7 @@ export default function ChatPage() {
                         <div
                           className={`max-w-[82%] sm:max-w-[75%] p-3 rounded-2xl text-xs space-y-2 ${
                             isMe
-                              ? 'bg-[var(--cp-primary,#10B981)] text-white rounded-br-none'
+                              ? 'bg-cp-primary text-cp-on-primary rounded-br-none'
                               : 'bg-[var(--cp-surface-2,#1F1F1F)] text-[var(--cp-text-1,#FFF)] rounded-bl-none border border-[var(--cp-border,#333)]'
                           }`}
                         >
@@ -602,7 +602,7 @@ export default function ChatPage() {
                                     handleSaveAllImages(imageAttachments)
                                   }
                                   className={`inline-flex items-center gap-1 text-[10px] font-semibold underline ${
-                                    isMe ? 'text-white/90' : 'text-[#10B981]'
+                                    isMe ? 'text-white/90' : 'text-cp-primary'
                                   }`}
                                 >
                                   <Download size={11} />
@@ -723,7 +723,7 @@ export default function ChatPage() {
                   }
                 }}
                 className={`border-t border-[var(--cp-border,#222)] bg-[var(--cp-surface-2,#181818)]/40 transition-colors ${
-                  dragActive ? 'ring-1 ring-[#10B981] bg-[#10B981]/5' : ''
+                  dragActive ? 'ring-1 ring-cp-primary bg-cp-primary/5' : ''
                 }`}
               >
                 {pendingFiles.length > 0 && (
@@ -742,7 +742,7 @@ export default function ChatPage() {
                               className="w-8 h-8 rounded-lg object-cover shrink-0"
                             />
                           ) : (
-                            <div className="w-8 h-8 rounded-lg bg-neutral-800 flex items-center justify-center text-[#10B981] shrink-0">
+                            <div className="w-8 h-8 rounded-lg bg-neutral-800 flex items-center justify-center text-cp-primary shrink-0">
                               {isAudio ? (
                                 <Mic size={14} />
                               ) : (
@@ -796,7 +796,7 @@ export default function ChatPage() {
                     disabled={sending}
                     onClick={() => fileInputRef.current?.click()}
                     title="Attach image, audio, PDF, or text file (max 25 MB)"
-                    className="p-2 rounded-lg text-[var(--cp-text-3,#888)] hover:text-[var(--cp-primary,#10B981)] hover:bg-[var(--cp-surface,#141414)] disabled:opacity-40 transition-colors"
+                    className="p-2 rounded-lg text-[var(--cp-text-3,#888)] hover:text-cp-primary hover:bg-[var(--cp-surface,#141414)] disabled:opacity-40 transition-colors"
                   >
                     <Paperclip size={18} />
                   </button>
@@ -807,7 +807,7 @@ export default function ChatPage() {
                     value={messageText}
                     onChange={(e) => setMessageText(e.target.value)}
                     disabled={sending}
-                    className="flex-1 px-4 py-2 text-xs rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)] disabled:opacity-60"
+                    className="flex-1 px-4 py-2 text-xs rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary disabled:opacity-60"
                   />
 
                   <button
@@ -816,7 +816,7 @@ export default function ChatPage() {
                       sending ||
                       (!messageText.trim() && pendingFiles.length === 0)
                     }
-                    className="p-2.5 rounded-xl bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 disabled:opacity-40 transition-colors"
+                    className="p-2.5 rounded-xl bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 disabled:opacity-40 transition-colors"
                   >
                     {sending ? (
                       <Loader2 size={16} className="animate-spin" />

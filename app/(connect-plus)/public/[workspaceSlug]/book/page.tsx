@@ -228,7 +228,7 @@ function PublicBookingContent() {
     return (
       <div className="min-h-screen bg-[#0D0D0D] text-white flex items-center justify-center p-4">
         <div className="w-full max-w-md bg-[#141414] border border-[#222] rounded-3xl p-8 text-center space-y-6 shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-[#10B981]/10 text-[#10B981] flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-full bg-cp-primary/10 text-cp-primary flex items-center justify-center mx-auto">
             <CheckCircle2 size={36} />
           </div>
           <div>
@@ -263,7 +263,7 @@ function PublicBookingContent() {
                 {nativeBookedStatus && (
                   <div className="flex justify-between">
                     <span>Status:</span>
-                    <strong className="text-[#10B981]">{nativeBookedStatus}</strong>
+                    <strong className="text-cp-primary">{nativeBookedStatus}</strong>
                   </div>
                 )}
               </>
@@ -285,7 +285,7 @@ function PublicBookingContent() {
 
           <Link
             href={`/public/${slug}`}
-            className="block w-full py-3 px-4 rounded-xl bg-[#10B981] text-white text-xs font-bold hover:bg-[#10B981]/90"
+            className="block w-full py-3 px-4 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-bold hover:bg-cp-primary/90"
           >
             Back to Business Profile
           </Link>
@@ -308,7 +308,7 @@ function PublicBookingContent() {
             >
               <ArrowLeft size={14} /> Back
             </Link>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#10B981]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-cp-primary">
               Live Availability · {visitorTimezone}
             </span>
           </div>
@@ -322,7 +322,7 @@ function PublicBookingContent() {
                   onClick={() => setSelectedCalendarSlug(cal.slug)}
                   className={`p-3.5 rounded-2xl border text-left transition-all ${
                     cal.slug === selectedCalendarSlug
-                      ? 'border-[#10B981] bg-[#10B981]/10'
+                      ? 'border-cp-primary bg-cp-primary/10'
                       : 'border-[#222] bg-[#1A1A1A] hover:border-[#333]'
                   }`}
                 >
@@ -346,7 +346,7 @@ function PublicBookingContent() {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-[#AAA] flex items-center gap-1.5">
-                <CalendarIcon size={14} className="text-[#10B981]" />
+                <CalendarIcon size={14} className="text-cp-primary" />
                 Select a Date
               </span>
               <div className="flex items-center gap-2">
@@ -392,9 +392,9 @@ function PublicBookingContent() {
                         }}
                         className={`px-3 py-2 rounded-xl text-xs font-semibold shrink-0 border transition-all ${
                           isSel
-                            ? 'bg-[#10B981] border-[#10B981] text-white'
+                            ? 'bg-cp-primary border-cp-primary text-cp-on-primary'
                             : hasSlots
-                              ? 'bg-[#1A1A1A] border-[#2A2A2A] text-white hover:border-[#10B981]/50'
+                              ? 'bg-[#1A1A1A] border-[#2A2A2A] text-cp-on-primary hover:border-cp-primary/50'
                               : 'bg-[#141414] border-[#222] text-[#555] cursor-not-allowed'
                         }`}
                       >
@@ -410,7 +410,7 @@ function PublicBookingContent() {
                 {activeDayObj && (
                   <div>
                     <p className="text-xs font-semibold text-[#AAA] mb-2 flex items-center gap-1.5">
-                      <Clock size={14} className="text-[#10B981]" />
+                      <Clock size={14} className="text-cp-primary" />
                       Available Times ({activeDayObj.date})
                     </p>
                     {activeDayObj.slots.length === 0 ? (
@@ -426,8 +426,8 @@ function PublicBookingContent() {
                             onClick={() => setSelectedIsoSlot(slot.startsAt)}
                             className={`py-2 px-2.5 rounded-xl text-xs font-semibold border transition-all ${
                               selectedIsoSlot === slot.startsAt
-                                ? 'bg-[#10B981] border-[#10B981] text-white'
-                                : 'bg-[#1A1A1A] border-[#2A2A2A] text-[#CCC] hover:border-[#10B981]/50'
+                                ? 'bg-cp-primary border-cp-primary text-cp-on-primary'
+                                : 'bg-[#1A1A1A] border-[#2A2A2A] text-[#CCC] hover:border-cp-primary/50'
                             }`}
                           >
                             {new Date(slot.startsAt).toLocaleTimeString([], {
@@ -497,7 +497,7 @@ function PublicBookingContent() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 rounded-xl bg-[#10B981] text-white text-xs font-bold hover:bg-[#10B981]/90 disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-bold hover:bg-cp-primary/90 disabled:opacity-50"
               >
                 {submitting ? 'Confirming Booking...' : 'Confirm Booking'}
               </button>
@@ -519,7 +519,7 @@ function PublicBookingContent() {
           >
             <ArrowLeft size={14} /> Back
           </Link>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#10B981]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-cp-primary">
             Step {step} of 4 • Booking Wizard
           </span>
         </div>
@@ -538,11 +538,11 @@ function PublicBookingContent() {
                 onClick={() => setLocationType('REMOTE')}
                 className={`p-5 rounded-2xl border cursor-pointer transition-all ${
                   locationType === 'REMOTE'
-                    ? 'border-[#10B981] bg-[#10B981]/10 text-white'
+                    ? 'border-cp-primary bg-cp-primary/10 text-white'
                     : 'border-[#222] bg-[#1A1A1A] text-[#AAA] hover:border-[#444]'
                 }`}
               >
-                <Video size={24} className="text-[#10B981] mb-2" />
+                <Video size={24} className="text-cp-primary mb-2" />
                 <h4 className="font-bold text-sm text-white">Remote Video Call</h4>
                 <p className="text-[10px] text-[#888] mt-1">
                   Virtual meeting via Google Meet or Zoom
@@ -553,11 +553,11 @@ function PublicBookingContent() {
                 onClick={() => setLocationType('ONSITE')}
                 className={`p-5 rounded-2xl border cursor-pointer transition-all ${
                   locationType === 'ONSITE'
-                    ? 'border-[#10B981] bg-[#10B981]/10 text-white'
+                    ? 'border-cp-primary bg-cp-primary/10 text-white'
                     : 'border-[#222] bg-[#1A1A1A] text-[#AAA] hover:border-[#444]'
                 }`}
               >
-                <MapPin size={24} className="text-[#10B981] mb-2" />
+                <MapPin size={24} className="text-cp-primary mb-2" />
                 <h4 className="font-bold text-sm text-white">Onsite Visit</h4>
                 <p className="text-[10px] text-[#888] mt-1">
                   In-person meeting at registered business address
@@ -567,7 +567,7 @@ function PublicBookingContent() {
 
             <button
               onClick={() => setStep(locationType === 'REMOTE' ? 2 : 3)}
-              className="w-full py-3 rounded-xl bg-[#10B981] text-white text-xs font-bold hover:bg-[#10B981]/90 flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-bold hover:bg-cp-primary/90 flex items-center justify-center gap-2"
             >
               <span>Continue</span>
               <ArrowRight size={16} />
@@ -591,7 +591,7 @@ function PublicBookingContent() {
                 onClick={() => setConnectionMethod('GOOGLE_MEET')}
                 className={`p-5 rounded-2xl border cursor-pointer transition-all ${
                   connectionMethod === 'GOOGLE_MEET'
-                    ? 'border-[#10B981] bg-[#10B981]/10 text-white'
+                    ? 'border-cp-primary bg-cp-primary/10 text-white'
                     : 'border-[#222] bg-[#1A1A1A] text-[#AAA]'
                 }`}
               >
@@ -605,7 +605,7 @@ function PublicBookingContent() {
                 onClick={() => setConnectionMethod('ZOOM')}
                 className={`p-5 rounded-2xl border cursor-pointer transition-all ${
                   connectionMethod === 'ZOOM'
-                    ? 'border-[#10B981] bg-[#10B981]/10 text-white'
+                    ? 'border-cp-primary bg-cp-primary/10 text-white'
                     : 'border-[#222] bg-[#1A1A1A] text-[#AAA]'
                 }`}
               >
@@ -618,7 +618,7 @@ function PublicBookingContent() {
 
             <button
               onClick={() => setStep(3)}
-              className="w-full py-3 rounded-xl bg-[#10B981] text-white text-xs font-bold hover:bg-[#10B981]/90 flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-bold hover:bg-cp-primary/90 flex items-center justify-center gap-2"
             >
               <span>Continue to Schedule</span>
               <ArrowRight size={16} />
@@ -662,7 +662,7 @@ function PublicBookingContent() {
                       onClick={() => setSelectedSlot(slot)}
                       className={`p-2.5 rounded-xl text-xs font-semibold transition-all ${
                         selectedSlot === slot
-                          ? 'bg-[#10B981] text-white'
+                          ? 'bg-cp-primary text-cp-on-primary'
                           : 'bg-[#1A1A1A] text-[#AAA] hover:bg-[#252525]'
                       }`}
                     >
@@ -675,7 +675,7 @@ function PublicBookingContent() {
 
             <button
               onClick={() => setStep(4)}
-              className="w-full py-3 rounded-xl bg-[#10B981] text-white text-xs font-bold hover:bg-[#10B981]/90 flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-bold hover:bg-cp-primary/90 flex items-center justify-center gap-2"
             >
               <span>Enter Contact Details</span>
               <ArrowRight size={16} />
@@ -738,7 +738,7 @@ function PublicBookingContent() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 rounded-xl bg-[#10B981] text-white text-xs font-bold hover:bg-[#10B981]/90 transition-colors shadow-lg disabled:opacity-50 mt-4"
+              className="w-full py-3 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-bold hover:bg-cp-primary/90 transition-colors shadow-lg disabled:opacity-50 mt-4"
             >
               {submitting ? 'Confirming...' : 'Confirm & Complete Booking'}
             </button>

@@ -93,7 +93,7 @@ export function SurveySubmissionsModal({ open, onOpenChange, survey }: Props) {
                     </span>
                   )}
                   {sub.scoreTier && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] text-[11px] font-semibold">
+                    <span className="px-2 py-0.5 rounded-full bg-cp-primary/15 text-cp-primary text-[11px] font-semibold">
                       {sub.scoreTier}
                     </span>
                   )}

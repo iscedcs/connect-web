@@ -77,7 +77,7 @@ export default function PublicUnsubscribePage() {
       <div className="w-full max-w-md rounded-2xl bg-[#141414] border border-[#222] p-6 sm:p-8 space-y-5 text-center">
         {loading ? (
           <div className="space-y-3 py-6">
-            <MailX size={32} className="mx-auto text-[#10B981] animate-pulse" />
+            <MailX size={32} className="mx-auto text-cp-primary animate-pulse" />
             <p className="text-sm text-neutral-300">
               Processing your unsubscribe request...
             </p>
@@ -90,7 +90,7 @@ export default function PublicUnsubscribePage() {
           </div>
         ) : (
           <div className="space-y-4">
-            <CheckCircle2 size={38} className="mx-auto text-[#10B981]" />
+            <CheckCircle2 size={38} className="mx-auto text-cp-success" />
             <div className="space-y-1.5">
               <h1 className="text-lg font-bold">You&apos;ve been unsubscribed</h1>
               <p className="text-xs text-neutral-400 leading-relaxed">
@@ -109,7 +109,7 @@ export default function PublicUnsubscribePage() {
             </div>
 
             {reasonSaved ? (
-              <p className="text-xs text-[#10B981] font-medium pt-2">
+              <p className="text-xs text-cp-primary font-medium pt-2">
                 Thank you for sharing your feedback.
               </p>
             ) : (
@@ -126,12 +126,12 @@ export default function PublicUnsubscribePage() {
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="Too many emails, not relevant, etc."
                   maxLength={200}
-                  className="w-full px-3 py-2 rounded-lg bg-[#1A1A1A] border border-[#222] text-xs text-white focus:outline-none focus:border-[#10B981]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#1A1A1A] border border-[#222] text-xs text-white focus:outline-none focus:border-cp-primary"
                 />
                 <button
                   type="submit"
                   disabled={savingReason || !reason.trim()}
-                  className="w-full py-2 rounded-lg bg-[#10B981] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-40"
+                  className="w-full py-2 rounded-lg bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-40"
                 >
                   {savingReason ? 'Submitting...' : 'Submit Feedback'}
                 </button>

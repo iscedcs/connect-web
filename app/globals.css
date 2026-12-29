@@ -9,8 +9,11 @@
 	--cp-surface: #1A1A1A;
 	--cp-surface-2: #242424;
 	--cp-border: #2E2E2E;
-	--cp-primary: #22C55E;
-	--cp-primary-dim: #166534;
+	--cp-primary: #38BDF8;
+	--cp-primary-hover: #7DD3FC;
+	--cp-primary-dim: #0369A1;
+	--cp-on-primary: #04131C;
+	--cp-success: #34D399;
 	--cp-accent: #EC4899;
 	--cp-text-1: #FFFFFF;
 	--cp-text-2: #9CA3AF;
@@ -44,6 +47,9 @@
 	--color-cp-border: var(--cp-border);
 	--color-cp-primary: var(--cp-primary);
 	--color-cp-primary-dim: var(--cp-primary-dim);
+	--color-cp-primary-hover: var(--cp-primary-hover);
+	--color-cp-on-primary: var(--cp-on-primary);
+	--color-cp-success: var(--cp-success);
 	--color-cp-accent: var(--cp-accent);
 	--color-cp-text-1: var(--cp-text-1);
 	--color-cp-text-2: var(--cp-text-2);

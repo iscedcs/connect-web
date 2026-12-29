@@ -207,7 +207,7 @@ export function CalendarMembersModal({
             type="button"
             disabled={saving || loading || personalWarning}
             onClick={handleSave}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 disabled:opacity-50"
+            className="px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:opacity-90 disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Save Hosts'}
           </button>

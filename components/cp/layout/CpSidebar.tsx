@@ -124,10 +124,10 @@ export function CpSidebar() {
         style={{ height: 64, borderBottom: '1px solid var(--cp-border, #222222)' }}
       >
         <div className="flex items-center gap-1.5 text-white font-extrabold">
-          <span className="text-lg tracking-tighter select-none font-mono text-[#10B981]">||</span>
+          <span className="text-lg tracking-tighter select-none font-mono text-cp-primary">||</span>
           <span className="text-xs font-black tracking-wider uppercase">IISCE ECOSYSTEM</span>
         </div>
-        <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/30">
+        <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-cp-primary/20 text-cp-primary border border-cp-primary/30">
           PLUS
         </span>
       </div>
@@ -156,7 +156,7 @@ export function CpSidebar() {
                     )}
                   >
                     <div className="flex items-center gap-3 truncate">
-                      <Icon size={16} className={cn('shrink-0 transition-colors', active ? 'text-[#10B981]' : 'text-neutral-400 group-hover:text-white')} />
+                      <Icon size={16} className={cn('shrink-0 transition-colors', active ? 'text-cp-primary' : 'text-neutral-400 group-hover:text-white')} />
                       <span className="truncate">{item.label}</span>
                     </div>
                     <ChevronRight size={14} className={cn('shrink-0 transition-colors', active ? 'text-white' : 'text-neutral-500 group-hover:text-neutral-300')} />
@@ -224,7 +224,7 @@ export function CpSidebar() {
           href="/cp/org"
           className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 transition-colors"
         >
-          <div className="w-7 h-7 rounded-full bg-[#10B981] flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-sm">
+          <div className="w-7 h-7 rounded-full bg-cp-primary flex items-center justify-center text-cp-on-primary text-xs font-bold shrink-0 shadow-sm">
             {workspaceName?.[0]?.toUpperCase() ?? 'W'}
           </div>
           <div className="min-w-0 flex-1">

@@ -51,7 +51,7 @@ export default function ShopManagementPage() {
 
         <button
           onClick={() => setShowAddProduct(true)}
-          className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 transition-colors shadow-sm"
+          className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 transition-colors shadow-sm"
         >
           <Plus size={16} />
           <span>Post New Item</span>
@@ -75,7 +75,7 @@ export default function ShopManagementPage() {
           onClick={() => setActiveTab('INVENTORY')}
           className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
             activeTab === 'INVENTORY'
-              ? 'bg-[var(--cp-primary,#10B981)] text-white'
+              ? 'bg-cp-primary text-cp-on-primary'
               : 'text-[var(--cp-text-2,#AAA)]'
           }`}
         >
@@ -85,7 +85,7 @@ export default function ShopManagementPage() {
           onClick={() => setActiveTab('TRANSACTIONS')}
           className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
             activeTab === 'TRANSACTIONS'
-              ? 'bg-[var(--cp-primary,#10B981)] text-white'
+              ? 'bg-cp-primary text-cp-on-primary'
               : 'text-[var(--cp-text-2,#AAA)]'
           }`}
         >
@@ -95,7 +95,7 @@ export default function ShopManagementPage() {
           onClick={() => setActiveTab('ORDERS')}
           className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
             activeTab === 'ORDERS'
-              ? 'bg-[var(--cp-primary,#10B981)] text-white'
+              ? 'bg-cp-primary text-cp-on-primary'
               : 'text-[var(--cp-text-2,#AAA)]'
           }`}
         >
@@ -124,7 +124,7 @@ export default function ShopManagementPage() {
                   <td className="px-4 py-3.5 font-bold text-[var(--cp-text-1,#FFF)]">{item.price}</td>
                   <td className="px-4 py-3.5 font-mono">{item.stock} pcs</td>
                   <td className="px-4 py-3.5">
-                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)]">
+                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-cp-primary/10 text-cp-primary">
                       {item.state}
                     </span>
                   </td>
@@ -153,7 +153,7 @@ export default function ShopManagementPage() {
               <div key={idx} className="flex items-start gap-4">
                 <div
                   className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold ${
-                    step.done ? 'bg-[var(--cp-primary,#10B981)] text-white' : 'bg-[var(--cp-surface-2,#222)] text-[var(--cp-text-3,#555)]'
+                    step.done ? 'bg-cp-primary text-cp-on-primary' : 'bg-[var(--cp-surface-2,#222)] text-[var(--cp-text-3,#555)]'
                   }`}
                 >
                   {step.done ? <CheckCircle2 size={14} /> : idx + 1}
@@ -189,7 +189,7 @@ export default function ShopManagementPage() {
           </div>
           <div className="flex justify-end gap-3 pt-4">
             <button type="button" onClick={() => setShowAddProduct(false)} className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-2,#AAA)]">Cancel</button>
-            <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white">Save Product</button>
+            <button type="submit" className="px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary">Save Product</button>
           </div>
         </form>
       </Dialog>

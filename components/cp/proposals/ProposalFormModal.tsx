@@ -335,7 +335,7 @@ export function ProposalFormModal({
               <button
                 type="button"
                 onClick={() => setContentAiOpen(true)}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#10B981] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-cp-primary hover:underline"
               >
                 <Sparkles size={13} />
                 <span>Write with AI</span>
@@ -345,7 +345,7 @@ export function ProposalFormModal({
                 onClick={() =>
                   setSections((prev) => [...prev, { heading: '', body: '' }])
                 }
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--cp-primary,#10B981)] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-cp-primary hover:underline"
               >
                 <Plus size={13} />
                 <span>Add Section</span>
@@ -413,7 +413,7 @@ export function ProposalFormModal({
                   { description: '', quantity: 1, unitPrice: 0 },
                 ])
               }
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--cp-primary,#10B981)] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-cp-primary hover:underline"
             >
               <Plus size={13} />
               <span>Add Item</span>
@@ -515,7 +515,7 @@ export function ProposalFormModal({
             <span className="text-[10px] text-[var(--cp-text-3,#777)]">
               Subtotal: {currency} {subtotal.toLocaleString()}
             </span>
-            <span className="text-sm font-extrabold text-[var(--cp-primary,#10B981)]">
+            <span className="text-sm font-extrabold text-cp-primary">
               Total: {currency} {grandTotal.toLocaleString()}
             </span>
           </div>
@@ -554,7 +554,7 @@ export function ProposalFormModal({
           <button
             type="submit"
             disabled={submitting}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 disabled:opacity-50"
+            className="px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:opacity-90 disabled:opacity-50"
           >
             {submitting
               ? 'Saving...'

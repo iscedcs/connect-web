@@ -83,7 +83,7 @@ export default function JobsPage() {
 
         <button
           onClick={() => setShowCreate(true)}
-          className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 transition-colors shadow-sm"
+          className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 transition-colors shadow-sm"
         >
           <Plus size={16} />
           <span>Publish New Job</span>
@@ -105,7 +105,7 @@ export default function JobsPage() {
             {jobs.map((job) => (
               <div
                 key={job.id}
-                className="p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-4 hover:border-[var(--cp-primary,#10B981)]/40 transition-all flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-4 hover:border-cp-primary/40 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between">
@@ -115,7 +115,7 @@ export default function JobsPage() {
                         <MapPin size={14} /> {job.location || 'Remote'}
                       </p>
                     </div>
-                    <span className="px-2 py-1 rounded text-[10px] font-bold bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)]">
+                    <span className="px-2 py-1 rounded text-[10px] font-bold bg-cp-primary/10 text-cp-primary">
                       {job.applicationsCount ?? 0} Applications
                     </span>
                   </div>
@@ -132,7 +132,7 @@ export default function JobsPage() {
 
                   <Link
                     href={`/cp/${workspaceSlug}/jobs/${job.id}`}
-                    className="flex items-center gap-1 text-xs font-semibold text-[var(--cp-primary,#10B981)] hover:underline"
+                    className="flex items-center gap-1 text-xs font-semibold text-cp-primary hover:underline"
                   >
                     <span>View Applicants</span>
                     <ExternalLink size={14} />
@@ -157,7 +157,7 @@ export default function JobsPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Senior Electrician & Installer"
-              className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -170,7 +170,7 @@ export default function JobsPage() {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="e.g. Lagos (Onsite) or Remote"
-              className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -183,7 +183,7 @@ export default function JobsPage() {
               value={salaryRange}
               onChange={(e) => setSalaryRange(e.target.value)}
               placeholder="e.g. $1,000 - $1,500 / mo"
-              className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -196,7 +196,7 @@ export default function JobsPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Outline role expectations and requirements..."
-              className="w-full p-3 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full p-3 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -211,7 +211,7 @@ export default function JobsPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 disabled:opacity-50"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 disabled:opacity-50"
             >
               {submitting ? 'Publishing...' : 'Publish Job Posting'}
             </button>

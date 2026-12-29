@@ -150,7 +150,7 @@ export function LeadFormModal({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Jane Doe"
-            className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white outline-none focus:border-cp-primary"
           />
         </div>
 
@@ -316,7 +316,7 @@ export function LeadFormModal({
           <button
             type="submit"
             disabled={submitting || !name.trim()}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 disabled:opacity-50"
+            className="px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:opacity-90 disabled:opacity-50"
           >
             {submitting ? 'Saving...' : isEdit ? 'Save Changes' : 'Create Lead'}
           </button>

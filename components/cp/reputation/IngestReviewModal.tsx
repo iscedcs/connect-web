@@ -173,7 +173,7 @@ export function IngestReviewModal({
           <button
             type="submit"
             disabled={saving || sources.length === 0}
-            className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-40"
+            className="px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-40"
           >
             {saving ? 'Saving...' : 'Save Review'}
           </button>

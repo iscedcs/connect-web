@@ -170,13 +170,13 @@ export function CompanyImageUploader({
           onClick={() => fileInputRef.current?.click()}
           className={`${isCover ? 'py-8' : 'py-10'} px-6 rounded-2xl bg-[#191919] border-2 border-dashed transition-all flex flex-col items-center justify-center gap-3 cursor-pointer group ${
             dragActive
-              ? 'border-[#10B981] bg-[#10B981]/5'
+              ? 'border-cp-primary bg-cp-primary/5'
               : 'border-[#2E2E2E] hover:border-neutral-500'
           }`}
         >
           {uploading ? (
             <div className="flex flex-col items-center gap-2 py-2">
-              <Loader2 className="w-8 h-8 text-[#10B981] animate-spin" />
+              <Loader2 className="w-8 h-8 text-cp-primary animate-spin" />
               <span className="text-xs font-semibold text-neutral-300">
                 Uploading {isCover ? 'cover image' : 'logo'} to DigitalOcean...
               </span>

@@ -257,7 +257,7 @@ export function ChannelSettingsModal({
                   <button
                     type="button"
                     onClick={() => openCreate('META_WHATSAPP')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold transition-opacity"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold transition-opacity"
                   >
                     <Plus size={14} /> Connect WhatsApp
                   </button>
@@ -449,14 +449,14 @@ export function ChannelSettingsModal({
                         onClick={() => setForm((f) => ({ ...f, provider: prov }))}
                         className={`p-3 rounded-xl border text-left transition-colors ${
                           selected
-                            ? 'bg-[var(--cp-primary,#10B981)]/15 border-[var(--cp-primary,#10B981)] text-white'
+                            ? 'bg-cp-primary/15 border-cp-primary text-white'
                             : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#222)] text-[var(--cp-text-2,#999)] hover:text-white'
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold">{meta.label}</span>
                           {selected && (
-                            <CheckCircle2 size={14} className="text-[#10B981]" />
+                            <CheckCircle2 size={14} className="text-cp-success" />
                           )}
                         </div>
                         <p className="text-[11px] opacity-75 mt-1">{meta.description}</p>
@@ -484,7 +484,7 @@ export function ChannelSettingsModal({
                       ? 'Primary Termii SMS'
                       : 'Support WhatsApp Line'
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                 />
               </div>
 
@@ -499,7 +499,7 @@ export function ChannelSettingsModal({
                     setForm((f) => ({ ...f, phoneNumber: e.target.value }))
                   }
                   placeholder="+2348012345678"
-                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                 />
               </div>
             </div>
@@ -520,7 +520,7 @@ export function ChannelSettingsModal({
                     placeholder={
                       editing ? '••••••••••••••••' : 'Enter Termii Live/Test API Key'
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                   />
                 </div>
                 <div>
@@ -535,7 +535,7 @@ export function ChannelSettingsModal({
                     }
                     placeholder="LYNCON"
                     maxLength={32}
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                   />
                 </div>
                 <div>
@@ -547,7 +547,7 @@ export function ChannelSettingsModal({
                     onChange={(e) =>
                       setForm((f) => ({ ...f, termiiChannel: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                   >
                     <option value="generic">generic (Standard)</option>
                     <option value="dnd">dnd (DND Bypass)</option>
@@ -572,7 +572,7 @@ export function ChannelSettingsModal({
                     placeholder={
                       editing ? '••••••••••••••••' : 'EAAG... System User Token'
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                   />
                 </div>
                 <div>
@@ -587,7 +587,7 @@ export function ChannelSettingsModal({
                       setForm((f) => ({ ...f, externalAccountId: e.target.value }))
                     }
                     placeholder="109876543210987"
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                   />
                 </div>
                 <div>
@@ -601,7 +601,7 @@ export function ChannelSettingsModal({
                       setForm((f) => ({ ...f, verifyToken: e.target.value }))
                     }
                     placeholder="Optional hub.verify_token"
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                   />
                 </div>
               </div>
@@ -619,7 +619,7 @@ export function ChannelSettingsModal({
                     setForm((f) => ({ ...f, webhookSecret: e.target.value }))
                   }
                   placeholder={editing ? '••••••••••••••••' : 'HMAC signature verification secret'}
-                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                 />
               </div>
 
@@ -636,7 +636,7 @@ export function ChannelSettingsModal({
                         status: e.target.value as CpChannelAccountStatus,
                       }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-sm text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
                   >
                     <option value="ACTIVE">ACTIVE</option>
                     <option value="INACTIVE">INACTIVE</option>
@@ -652,7 +652,7 @@ export function ChannelSettingsModal({
                 onChange={(e) =>
                   setForm((f) => ({ ...f, isDefault: e.target.checked }))
                 }
-                className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-[#10B981]"
+                className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary"
               />
               Set as workspace default for{' '}
               {CHANNEL_PROVIDER_META[form.provider].channel}
@@ -672,7 +672,7 @@ export function ChannelSettingsModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-50"
               >
                 {saving
                   ? 'Saving...'

@@ -210,7 +210,7 @@ export function PublicProposalSigner({ shareToken }: { shareToken: string }) {
                 className="w-11 h-11 rounded-xl object-cover border border-[#333]"
               />
             ) : (
-              <div className="w-11 h-11 rounded-xl bg-[#10B981]/15 text-[#10B981] flex items-center justify-center font-bold">
+              <div className="w-11 h-11 rounded-xl bg-cp-primary/15 text-cp-primary flex items-center justify-center font-bold">
                 <FileSignature size={20} />
               </div>
             )}
@@ -236,7 +236,7 @@ export function PublicProposalSigner({ shareToken }: { shareToken: string }) {
 
         {/* Status banners */}
         {proposal.status === 'SIGNED' && (
-          <div className="p-4 rounded-2xl bg-[#10B981]/10 border border-[#10B981]/30 flex items-center gap-3 text-xs text-[#10B981]">
+          <div className="p-4 rounded-2xl bg-cp-primary/10 border border-cp-primary/30 flex items-center gap-3 text-xs text-cp-primary">
             <CheckCircle2 size={20} className="shrink-0" />
             <div>
               <p className="font-bold">Proposal Signed &amp; Accepted</p>
@@ -328,7 +328,7 @@ export function PublicProposalSigner({ shareToken }: { shareToken: string }) {
                   {Number(proposal.discountAmount).toLocaleString()}
                 </div>
               )}
-              <div className="text-base font-extrabold text-[#10B981] pt-1">
+              <div className="text-base font-extrabold text-cp-primary pt-1">
                 Total: {proposal.currency}{' '}
                 {Number(proposal.totalAmount).toLocaleString()}
               </div>
@@ -392,7 +392,7 @@ export function PublicProposalSigner({ shareToken }: { shareToken: string }) {
                 onClick={() => setSignatureType('TYPED')}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border ${
                   signatureType === 'TYPED'
-                    ? 'bg-[#10B981]/15 border-[#10B981] text-[#10B981]'
+                    ? 'bg-cp-primary/15 border-cp-primary text-cp-primary'
                     : 'bg-[#1A1A1A] border-[#333] text-[#AAA]'
                 }`}
               >
@@ -404,7 +404,7 @@ export function PublicProposalSigner({ shareToken }: { shareToken: string }) {
                 onClick={() => setSignatureType('DRAWN')}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border ${
                   signatureType === 'DRAWN'
-                    ? 'bg-[#10B981]/15 border-[#10B981] text-[#10B981]'
+                    ? 'bg-cp-primary/15 border-cp-primary text-cp-primary'
                     : 'bg-[#1A1A1A] border-[#333] text-[#AAA]'
                 }`}
               >
@@ -463,7 +463,7 @@ export function PublicProposalSigner({ shareToken }: { shareToken: string }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full sm:w-auto px-6 py-2.5 text-xs font-bold rounded-xl bg-[#10B981] text-white hover:bg-[#10B981]/90 disabled:opacity-50"
+                className="w-full sm:w-auto px-6 py-2.5 text-xs font-bold rounded-xl bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 disabled:opacity-50"
               >
                 {submitting ? 'Signing...' : 'Accept & Sign Proposal'}
               </button>

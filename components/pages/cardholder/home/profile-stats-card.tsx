@@ -19,8 +19,8 @@ const STAT_ITEMS = [
 		key: 'contactsCount' as const,
 		label: 'Contacts',
 		icon: Users,
-		color: 'text-emerald-400',
-		bg: 'bg-emerald-400/10',
+		color: 'text-cp-primary',
+		bg: 'bg-cp-primary/10',
 		href: '/contacts',
 	},
 	{

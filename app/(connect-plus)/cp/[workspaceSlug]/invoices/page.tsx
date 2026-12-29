@@ -166,7 +166,7 @@ export default function InvoicesListPage() {
   function getStatusBadgeStyle(status: string) {
     switch (status.toUpperCase()) {
       case 'PAID':
-        return 'bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/40'
+        return 'bg-cp-primary/20 text-cp-primary border border-cp-primary/40'
       case 'UNPAID':
         return 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
       case 'PENDING':
@@ -187,7 +187,7 @@ export default function InvoicesListPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Paid */}
         <div className="p-5 rounded-2xl bg-[#141414] border border-[#222222] space-y-3">
-          <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#10B981]/20 text-[#10B981]">
+          <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-cp-primary/20 text-cp-primary">
             Paid
           </span>
           <div>
@@ -515,7 +515,7 @@ export default function InvoicesListPage() {
           <div className="space-y-6 max-h-[80vh] overflow-y-auto pr-1">
             {/* Status Banner & Action Buttons Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#141414] border border-[#222222]">
-              <span className="px-3 py-1.5 rounded-lg bg-[#10B981]/20 text-[#10B981] font-bold text-xs border border-[#10B981]/40 flex items-center gap-2 w-fit">
+              <span className="px-3 py-1.5 rounded-lg bg-cp-primary/20 text-cp-primary font-bold text-xs border border-cp-primary/40 flex items-center gap-2 w-fit">
                 <CheckCircle2 size={16} />
                 <span>Invoice Paid</span>
               </span>
@@ -546,7 +546,7 @@ export default function InvoicesListPage() {
             <div className="p-6 rounded-2xl bg-[#141414] border border-[#222222] space-y-6">
               <div className="flex items-center gap-3">
                 <span className="text-3xl font-black text-white">$2,990.00</span>
-                <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#10B981]/20 text-[#10B981]">
+                <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-cp-primary/20 text-cp-primary">
                   Paid
                 </span>
               </div>
@@ -573,15 +573,15 @@ export default function InvoicesListPage() {
               {/* Timeline */}
               <div className="space-y-2 pt-2 border-t border-[#222222]">
                 <div className="flex items-center gap-2 text-xs text-neutral-300">
-                  <CheckCircle2 size={14} className="text-[#10B981]" />
+                  <CheckCircle2 size={14} className="text-cp-success" />
                   <span>Invoice created: <strong className="text-white">05 July 2023</strong></span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-neutral-300">
-                  <CheckCircle2 size={14} className="text-[#10B981]" />
+                  <CheckCircle2 size={14} className="text-cp-success" />
                   <span>Invoice sent: <strong className="text-white">08 July 2023</strong></span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-neutral-300">
-                  <CheckCircle2 size={14} className="text-[#10B981]" />
+                  <CheckCircle2 size={14} className="text-cp-success" />
                   <span>Invoice paid: <strong className="text-white">08 July 2023</strong></span>
                 </div>
               </div>
@@ -642,7 +642,7 @@ export default function InvoicesListPage() {
                   </div>
                   <div className="flex justify-between pt-3 border-t border-[#222222] text-base font-black text-white">
                     <span>Order Summary</span>
-                    <span className="text-[#10B981]">$2,990</span>
+                    <span className="text-cp-primary">$2,990</span>
                   </div>
                 </div>
               </div>

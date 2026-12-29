@@ -464,7 +464,7 @@ export default function BookingDetailClient({
 						)}
 						{booking.status === 'IN_PROGRESS' && (
 							<Button
-								className='w-full bg-emerald-600 hover:bg-emerald-700'
+								className='w-full bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover'
 								disabled={actionLoading === 'complete'}
 								onClick={() => handleAction('complete')}
 							>

@@ -124,7 +124,7 @@ export default function DesktopProfileBanner({
             <Link
               href={connectProfile?.id ? `/settings/account/edit/${connectProfile.id}` : "/settings/account"}
               title="Edit Profile"
-              className="block rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="block rounded-full focus:outline-none focus:ring-2 focus:ring-cp-primary"
             >
               <Avatar className="w-14 h-14 ring-2 ring-[#0a0a0a] overflow-hidden hover:opacity-90 transition-opacity">
                 <AvatarImage

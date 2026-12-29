@@ -264,7 +264,7 @@ function CampaignsPageInner() {
                     setEditingTemplate(null)
                     setTemplateModalOpen(true)
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-xs font-semibold text-white"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-xs font-semibold text-cp-on-primary"
                 >
                   <Plus size={14} /> New Template
                 </button>
@@ -276,7 +276,7 @@ function CampaignsPageInner() {
                     setPrefillTemplate(null)
                     setCampaignFormOpen(true)
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-xs font-semibold text-white"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-xs font-semibold text-cp-on-primary"
                 >
                   <Plus size={14} /> New Campaign
                 </button>
@@ -305,7 +305,7 @@ function CampaignsPageInner() {
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
                 selected
-                  ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+                  ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
                   : 'text-[var(--cp-text-2,#999)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
               }`}
             >
@@ -353,7 +353,7 @@ function CampaignsPageInner() {
                   setCampaignPage(1)
                 }}
                 placeholder="Search campaigns..."
-                className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
               />
             </div>
           </div>
@@ -381,7 +381,7 @@ function CampaignsPageInner() {
                       setPrefillTemplate(null)
                       setCampaignFormOpen(true)
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold"
                   >
                     <Plus size={14} /> Create First Campaign
                   </button>
@@ -444,7 +444,7 @@ function CampaignsPageInner() {
                           <button
                             type="button"
                             onClick={() => setSendModalCampaign(camp)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-xs font-semibold text-white"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cp-primary hover:opacity-90 text-xs font-semibold text-cp-on-primary"
                           >
                             <Send size={13} /> Preview & Send
                           </button>
@@ -563,7 +563,7 @@ function CampaignsPageInner() {
                       setEditingTemplate(null)
                       setTemplateModalOpen(true)
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold"
                   >
                     <Plus size={14} /> Create Template
                   </button>
@@ -583,7 +583,7 @@ function CampaignsPageInner() {
                         {tpl.name}
                       </h4>
                       {tpl.category && (
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] text-[#10B981] border border-[var(--cp-border,#222)] shrink-0">
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary border border-[var(--cp-border,#222)] shrink-0">
                           {tpl.category}
                         </span>
                       )}
@@ -605,7 +605,7 @@ function CampaignsPageInner() {
                           setPrefillTemplate(tpl)
                           setCampaignFormOpen(true)
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cp-primary,#10B981)]/15 hover:bg-[var(--cp-primary,#10B981)]/25 text-[#10B981] text-[11px] font-semibold"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cp-primary/15 hover:bg-cp-primary/25 text-cp-primary text-[11px] font-semibold"
                       >
                         <Mail size={12} /> Use in Campaign
                       </button>

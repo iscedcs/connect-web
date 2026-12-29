@@ -272,7 +272,7 @@ export default function TeamPage() {
               onClick={handleCopyLink}
               className="px-3 py-1.5 rounded-lg bg-neutral-800 text-white font-semibold text-xs hover:bg-neutral-700 transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
             >
-              {copied ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
+              {copied ? <Check size={12} className="text-cp-success" /> : <Copy size={12} />}
               <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>

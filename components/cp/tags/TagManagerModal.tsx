@@ -121,12 +121,12 @@ export function TagManagerModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 maxLength={50}
-                className="flex-1 px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="flex-1 px-3 py-2 text-xs rounded-lg bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
               />
               <button
                 type="submit"
                 disabled={submitting || !name.trim()}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:opacity-90 disabled:opacity-50"
               >
                 <Plus size={14} />
                 <span>Add</span>
@@ -188,7 +188,7 @@ export function TagManagerModal({
                       type="button"
                       onClick={() => handleSaveEdit(tag.id)}
                       disabled={submitting}
-                      className="p-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/15 text-[var(--cp-primary,#10B981)]"
+                      className="p-1.5 rounded-lg bg-cp-primary/15 text-cp-primary"
                     >
                       <Check size={14} />
                     </button>

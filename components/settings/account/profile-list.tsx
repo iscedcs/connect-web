@@ -53,7 +53,7 @@ export default function ProfileList({
 				</button> */}
 
         <Button
-          className="h-10 px-4 rounded-full bg-neutral-100 text-neutral-900 font-semibold shadow-md shadow-emerald-500/20 hover:from-emerald-500 hover:to-teal-400"
+          className="h-10 px-4 rounded-full bg-neutral-100 text-neutral-900 font-semibold shadow-md shadow-cp-primary/20 hover:bg-cp-primary-hover hover:text-cp-on-primary"
           onClick={() => (window.location.href = "/settings/account/create")}
         >
           <Plus className="h-4 w-4 mr-2" />

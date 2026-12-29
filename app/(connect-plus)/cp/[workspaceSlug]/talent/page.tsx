@@ -120,7 +120,7 @@ export default function TalentSearchPage() {
             placeholder="Search by skill, title, or artisan name..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-1,#FFF)] border border-[var(--cp-border,#333)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-1,#FFF)] border border-[var(--cp-border,#333)] outline-none focus:border-cp-primary"
           />
         </div>
 
@@ -129,7 +129,7 @@ export default function TalentSearchPage() {
             onClick={() => setTab('SEARCH')}
             className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
               tab === 'SEARCH'
-                ? 'bg-[var(--cp-primary,#10B981)] text-white'
+                ? 'bg-cp-primary text-cp-on-primary'
                 : 'bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-2,#AAA)]'
             }`}
           >
@@ -139,7 +139,7 @@ export default function TalentSearchPage() {
             onClick={() => setTab('SAVED')}
             className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
               tab === 'SAVED'
-                ? 'bg-[var(--cp-primary,#10B981)] text-white'
+                ? 'bg-cp-primary text-cp-on-primary'
                 : 'bg-[var(--cp-surface-2,#1A1A1A)] text-[var(--cp-text-2,#AAA)]'
             }`}
           >
@@ -161,12 +161,12 @@ export default function TalentSearchPage() {
               return (
                 <div
                   key={artisan.id}
-                  className="p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-4 flex flex-col justify-between hover:border-[var(--cp-primary,#10B981)]/40 transition-all"
+                  className="p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-4 flex flex-col justify-between hover:border-cp-primary/40 transition-all"
                 >
                   <div>
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-full bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center font-bold text-lg">
+                        <div className="w-12 h-12 rounded-full bg-cp-primary/10 text-cp-primary flex items-center justify-center font-bold text-lg">
                           {artisan.name?.[0]?.toUpperCase()}
                         </div>
                         <div>
@@ -213,7 +213,7 @@ export default function TalentSearchPage() {
 
                     <button
                       onClick={() => setInvitingTalent(artisan)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90"
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90"
                     >
                       <Mail size={14} />
                       <span>Invite to Job</span>
@@ -245,7 +245,7 @@ export default function TalentSearchPage() {
             <textarea
               rows={3}
               placeholder="Hi, we saw your artisan profile and would love to invite you to apply for our installation project..."
-              className="w-full p-3 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full p-3 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-[var(--cp-text-1,#FFF)] outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -260,7 +260,7 @@ export default function TalentSearchPage() {
             <button
               type="submit"
               disabled={processing}
-              className="px-4 py-2 font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 disabled:opacity-50"
+              className="px-4 py-2 font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 disabled:opacity-50"
             >
               {processing ? 'Sending...' : 'Send Job Invitation'}
             </button>

@@ -56,12 +56,12 @@ export function CpBottomNav() {
               className={cn(
                 'transition-colors',
                 active
-                  ? 'text-[var(--cp-primary)]'
+                  ? 'text-cp-primary'
                   : 'text-[var(--cp-text-3)]',
               )}
             />
             {active && (
-              <span className="text-[10px] font-medium text-[var(--cp-primary)] leading-none">
+              <span className="text-[10px] font-medium text-cp-primary leading-none">
                 {tab.label}
               </span>
             )}

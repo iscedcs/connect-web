@@ -116,7 +116,7 @@ export function CreateSnapshotModal({
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
           >
             {saving ? 'Exporting...' : 'Create Snapshot'}
           </button>
@@ -216,7 +216,7 @@ export function ImportSnapshotModal({
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold"
             >
               Done
             </button>
@@ -257,7 +257,7 @@ export function ImportSnapshotModal({
               type="checkbox"
               checked={activateWorkflows}
               onChange={(e) => setActivateWorkflows(e.target.checked)}
-              className="rounded border-[var(--cp-border,#333)] text-[#10B981]"
+              className="rounded border-[var(--cp-border,#333)] text-cp-primary"
             />
             Keep imported ACTIVE workflows immediately active (otherwise imported
             as DRAFT)
@@ -274,7 +274,7 @@ export function ImportSnapshotModal({
             <button
               type="submit"
               disabled={importing}
-              className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
             >
               {importing ? 'Cloning...' : 'Clone Into Workspace'}
             </button>
@@ -371,7 +371,7 @@ export function ImportJsonSnapshotModal({
             Snapshot JSON Payload
           </span>
           <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-xs text-white cursor-pointer">
-            <Upload size={13} className="text-[#10B981]" />
+            <Upload size={13} className="text-cp-primary" />
             Load .json File
             <input
               type="file"
@@ -395,7 +395,7 @@ export function ImportJsonSnapshotModal({
             type="checkbox"
             checked={activateWorkflows}
             onChange={(e) => setActivateWorkflows(e.target.checked)}
-            className="rounded border-[var(--cp-border,#333)] text-[#10B981]"
+            className="rounded border-[var(--cp-border,#333)] text-cp-primary"
           />
           Activate imported ACTIVE workflows immediately
         </label>
@@ -411,7 +411,7 @@ export function ImportJsonSnapshotModal({
           <button
             type="submit"
             disabled={importing}
-            className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
           >
             {importing ? 'Importing...' : 'Import JSON'}
           </button>
@@ -509,7 +509,7 @@ export function SnapshotDetailModal({
                 className="p-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] flex items-center justify-between"
               >
                 <span className="text-xs text-[var(--cp-text-2,#AAA)] inline-flex items-center gap-1.5">
-                  <Layers size={12} className="text-[#10B981]" />
+                  <Layers size={12} className="text-cp-primary" />
                   {c.label}
                 </span>
                 <span className="text-sm font-bold text-white">{c.count}</span>
@@ -519,7 +519,7 @@ export function SnapshotDetailModal({
 
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[var(--cp-text-2,#AAA)] inline-flex items-center gap-1.5">
-              <FileJson size={14} className="text-[#10B981]" />
+              <FileJson size={14} className="text-cp-primary" />
               JSON Preview
             </span>
             <div className="flex items-center gap-2">
@@ -533,7 +533,7 @@ export function SnapshotDetailModal({
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold"
               >
                 <Download size={12} /> Download
               </button>

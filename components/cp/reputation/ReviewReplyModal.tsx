@@ -169,7 +169,7 @@ export function ReviewReplyModal({
           {/* AI Draft Assist */}
           <div className="p-3 rounded-xl bg-black/25 border border-[var(--cp-border,#222)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-[#10B981] inline-flex items-center gap-1">
+              <span className="text-[11px] font-bold text-cp-primary inline-flex items-center gap-1">
                 <Sparkles size={12} /> AI Review Responder
               </span>
               <div className="flex items-center gap-2">
@@ -188,7 +188,7 @@ export function ReviewReplyModal({
                   type="button"
                   disabled={suggesting}
                   onClick={handleSuggestAiReply}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cp-primary,#10B981)]/15 hover:bg-[var(--cp-primary,#10B981)]/25 border border-[var(--cp-primary,#10B981)]/30 text-[#10B981] text-[11px] font-semibold disabled:opacity-50"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cp-primary/15 hover:bg-cp-primary/25 border border-cp-primary/30 text-cp-primary text-[11px] font-semibold disabled:opacity-50"
                 >
                   <Sparkles size={11} />
                   {suggesting ? 'Drafting...' : 'Suggest AI Reply'}
@@ -217,7 +217,7 @@ export function ReviewReplyModal({
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
                 placeholder="Thank you so much for your feedback..."
-                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-white focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-white focus:outline-none focus:border-cp-primary"
               />
             </div>
 
@@ -232,7 +232,7 @@ export function ReviewReplyModal({
               <button
                 type="submit"
                 disabled={publishing || !replyText.trim()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-40"
               >
                 <Send size={13} />
                 {publishing ? 'Publishing...' : 'Publish Reply'}

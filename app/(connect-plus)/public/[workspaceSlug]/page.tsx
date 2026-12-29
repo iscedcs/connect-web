@@ -69,13 +69,13 @@ export default function PublicBusinessProfilePage() {
       <div className="w-full max-w-2xl bg-[#141414] border border-[#222] rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
         {/* Company Header */}
         <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-          <div className="w-20 h-20 rounded-2xl bg-[#10B981]/10 text-[#10B981] flex items-center justify-center font-bold text-3xl shrink-0">
+          <div className="w-20 h-20 rounded-2xl bg-cp-primary/10 text-cp-primary flex items-center justify-center font-bold text-3xl shrink-0">
             {profile?.name?.[0]?.toUpperCase() ?? 'B'}
           </div>
 
           <div className="space-y-1">
             <h1 className="text-2xl font-extrabold text-white">{profile?.name}</h1>
-            <p className="text-xs text-[#10B981] font-semibold">{profile?.category}</p>
+            <p className="text-xs text-cp-primary font-semibold">{profile?.category}</p>
             {profile?.address && (
               <p className="text-xs text-[#888] flex items-center justify-center sm:justify-start gap-1">
                 <MapPin size={14} /> {profile.address}
@@ -88,7 +88,7 @@ export default function PublicBusinessProfilePage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
           <Link
             href={`/public/${slug}/book`}
-            className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#10B981] text-white font-bold text-xs hover:bg-[#10B981]/90 transition-colors shadow-md col-span-2 sm:col-span-1"
+            className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-cp-primary text-cp-on-primary font-bold text-xs hover:bg-cp-primary/90 transition-colors shadow-md col-span-2 sm:col-span-1"
           >
             <Calendar size={16} />
             <span>Book Appointment</span>
@@ -98,7 +98,7 @@ export default function PublicBusinessProfilePage() {
             onClick={() => alert('Redirecting to payment gateway...')}
             className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#1A1A1A] text-white font-semibold text-xs border border-[#333] hover:bg-[#252525] transition-colors"
           >
-            <DollarSign size={16} className="text-[#10B981]" />
+            <DollarSign size={16} className="text-cp-primary" />
             <span>Send Money</span>
           </button>
 
@@ -124,11 +124,11 @@ export default function PublicBusinessProfilePage() {
         {/* Contact Info List */}
         <div className="pt-4 border-t border-[#222] grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#888]">
           <div className="flex items-center gap-2">
-            <Mail size={16} className="text-[#10B981]" />
+            <Mail size={16} className="text-cp-primary" />
             <span>{profile?.email || 'contact@company.app'}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Phone size={16} className="text-[#10B981]" />
+            <Phone size={16} className="text-cp-primary" />
             <span>{profile?.phone || '+234 800 123 4567'}</span>
           </div>
         </div>

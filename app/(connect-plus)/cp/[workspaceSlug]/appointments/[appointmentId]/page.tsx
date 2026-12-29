@@ -135,7 +135,7 @@ export default function AppointmentDetailPage() {
       <div className="p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--cp-border,#222)] pb-6">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] flex items-center justify-center font-bold">
+            <div className="w-12 h-12 rounded-xl bg-cp-primary/10 text-cp-primary flex items-center justify-center font-bold">
               {appt.type === 'REMOTE' ? <Video size={24} /> : <MapPin size={24} />}
             </div>
             <div>
@@ -148,7 +148,7 @@ export default function AppointmentDetailPage() {
             <span
               className={`px-3 py-1 rounded-full text-xs font-bold ${
                 appt.status === 'SCHEDULED'
-                  ? 'bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)]'
+                  ? 'bg-cp-primary/10 text-cp-primary'
                   : 'bg-red-500/10 text-red-400'
               }`}
             >
@@ -169,7 +169,7 @@ export default function AppointmentDetailPage() {
                 href={appt.meetingUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90"
               >
                 <span>Join Meeting</span>
                 <ExternalLink size={14} />
@@ -179,7 +179,7 @@ export default function AppointmentDetailPage() {
         ) : (
           <div className="p-4 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] space-y-3">
             <h4 className="text-xs font-bold text-[var(--cp-text-1,#FFF)] flex items-center gap-2">
-              <MapPin size={16} className="text-[var(--cp-primary,#10B981)]" /> Onsite Meeting Location
+              <MapPin size={16} className="text-cp-primary" /> Onsite Meeting Location
             </h4>
             <p className="text-xs text-[var(--cp-text-2,#AAA)]">{appt.location || '12 Marina Road, Victoria Island, Lagos'}</p>
           </div>
@@ -193,7 +193,7 @@ export default function AppointmentDetailPage() {
               onClick={() => setAttending(true)}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${
                 attending === true
-                  ? 'bg-[var(--cp-primary,#10B981)] text-white'
+                  ? 'bg-cp-primary text-cp-on-primary'
                   : 'bg-[var(--cp-surface,#141414)] text-[var(--cp-text-3,#666)]'
               }`}
             >
@@ -225,7 +225,7 @@ export default function AppointmentDetailPage() {
           <button
             onClick={() => handleStatusUpdate('COMPLETED')}
             disabled={processing}
-            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white hover:bg-[var(--cp-primary,#10B981)]/90 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary hover:bg-cp-primary/90 transition-colors"
           >
             <CheckCircle2 size={14} />
             <span>Mark Completed</span>
@@ -238,7 +238,7 @@ export default function AppointmentDetailPage() {
         <div className="p-6 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-4">
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-bold text-white flex items-center gap-2">
-              <Bell size={16} className="text-[var(--cp-primary,#10B981)]" />
+              <Bell size={16} className="text-cp-primary" />
               Automated Reminders
             </h4>
             <span className="text-[11px] text-[var(--cp-text-3,#777)]">

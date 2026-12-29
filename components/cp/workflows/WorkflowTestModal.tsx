@@ -173,7 +173,7 @@ export function WorkflowTestModal({
           <button
             type="submit"
             disabled={running}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-cp-primary text-cp-on-primary hover:opacity-90 disabled:opacity-50"
           >
             <Play size={14} />
             <span>{running ? 'Running...' : dryRun ? 'Run Simulation' : 'Enqueue Test Run'}</span>
@@ -224,7 +224,7 @@ export function WorkflowTestModal({
                 </div>
               </>
             ) : (
-              <p className="text-xs text-[var(--cp-primary,#10B981)]">
+              <p className="text-xs text-cp-primary">
                 Live test execution enqueued
                 {result.execution?.id ? ` (ID: ${result.execution.id})` : ''}. Check Execution History to view step logs.
               </p>

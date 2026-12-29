@@ -12,7 +12,7 @@ export function NotificationSection({ profile, setProfile }: Props) {
   return (
     <div className="space-y-6">
       <h3 className="text-sm font-bold text-white border-b border-[#222222] pb-3 flex items-center gap-2">
-        <Bell size={16} className="text-[#10B981]" />
+        <Bell size={16} className="text-cp-primary" />
         <span>Automated Notification Channels</span>
       </h3>
 
@@ -36,7 +36,7 @@ export function NotificationSection({ profile, setProfile }: Props) {
                 },
               }))
             }
-            className="accent-[#10B981] w-4 h-4 cursor-pointer"
+            className="accent-cp-primary w-4 h-4 cursor-pointer"
           />
         </label>
 
@@ -59,7 +59,7 @@ export function NotificationSection({ profile, setProfile }: Props) {
                 },
               }))
             }
-            className="accent-[#10B981] w-4 h-4 cursor-pointer"
+            className="accent-cp-primary w-4 h-4 cursor-pointer"
           />
         </label>
       </div>

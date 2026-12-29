@@ -198,7 +198,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
       {webhookPrefix && (
         <div className="p-5 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-3">
           <div className="flex items-center gap-2">
-            <Webhook size={16} className="text-[#10B981]" />
+            <Webhook size={16} className="text-cp-primary" />
             <h3 className="text-sm font-bold text-[var(--cp-text-1,#FFF)]">
               Twilio Voice Webhook Endpoints
             </h3>
@@ -225,7 +225,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
                   <button
                     type="button"
                     onClick={() => copyWebhook(item.path, item.label)}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/30 hover:bg-neutral-800 text-[10px] text-[#10B981] font-semibold"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/30 hover:bg-neutral-800 text-[10px] text-cp-primary font-semibold"
                   >
                     <Copy size={10} /> Copy
                   </button>
@@ -246,7 +246,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
       >
         <div className="flex items-center justify-between pb-3 border-b border-[var(--cp-border,#222)]">
           <div className="flex items-center gap-2">
-            <PhoneCall size={16} className="text-[#10B981]" />
+            <PhoneCall size={16} className="text-cp-primary" />
             <h3 className="text-sm font-bold text-[var(--cp-text-1,#FFF)]">
               Twilio Voice AI Receptionist
             </h3>
@@ -258,7 +258,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
               disabled={!canManage}
               checked={isEnabled}
               onChange={(e) => setIsEnabled(e.target.checked)}
-              className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-[#10B981]"
+              className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary"
             />
             Enable Voice AI Receptionist
           </label>
@@ -427,7 +427,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
                 disabled={!canManage}
                 checked={recordCalls}
                 onChange={(e) => setRecordCalls(e.target.checked)}
-                className="rounded border-[var(--cp-border,#333)] text-[#10B981]"
+                className="rounded border-[var(--cp-border,#333)] text-cp-primary"
               />
               Record inbound &amp; outbound calls
             </label>
@@ -437,7 +437,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
                 disabled={!canManage}
                 checked={transcribeCalls}
                 onChange={(e) => setTranscribeCalls(e.target.checked)}
-                className="rounded border-[var(--cp-border,#333)] text-[#10B981]"
+                className="rounded border-[var(--cp-border,#333)] text-cp-primary"
               />
               Auto-summarize transcripts with AI after call completion
             </label>
@@ -447,7 +447,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
                 disabled={!canManage}
                 checked={allowBookingTool}
                 onChange={(e) => setAllowBookingTool(e.target.checked)}
-                className="rounded border-[var(--cp-border,#333)] text-[#10B981]"
+                className="rounded border-[var(--cp-border,#333)] text-cp-primary"
               />
               Allow callers to check slots &amp; book appointments
             </label>
@@ -495,7 +495,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
         <div className="p-4 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <MessageSquare size={14} className="text-[#10B981]" />
+              <MessageSquare size={14} className="text-cp-primary" />
               <span className="text-xs font-bold text-[var(--cp-text-1,#FFF)]">
                 Missed-Call Text-Back Automation
               </span>
@@ -506,7 +506,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
                 disabled={!canManage}
                 checked={missedCallTextBackEnabled}
                 onChange={(e) => setMissedCallTextBackEnabled(e.target.checked)}
-                className="rounded border-[var(--cp-border,#333)] text-[#10B981]"
+                className="rounded border-[var(--cp-border,#333)] text-cp-primary"
               />
               Enable Auto Text-Back
             </label>
@@ -552,7 +552,7 @@ export function VoiceConfigPanel({ workspaceId, canManage }: Props) {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-50"
             >
               <Save size={14} />
               {saving ? 'Saving...' : 'Save Voice Settings'}

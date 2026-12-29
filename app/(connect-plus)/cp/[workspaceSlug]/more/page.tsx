@@ -120,7 +120,7 @@ export default function MobileMorePage() {
 
       {/* User Session Info Card */}
       <div className="p-4 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] flex items-center gap-3">
-        <div className="w-12 h-12 rounded-full bg-[var(--cp-primary,#10B981)] flex items-center justify-center text-white text-base font-bold shrink-0 overflow-hidden">
+        <div className="w-12 h-12 rounded-full bg-cp-primary flex items-center justify-center text-cp-on-primary text-base font-bold shrink-0 overflow-hidden">
           {user?.displayPicture ? (
             <img src={user.displayPicture} alt={displayName} className="w-full h-full object-cover" />
           ) : (
@@ -137,7 +137,7 @@ export default function MobileMorePage() {
             </p>
           )}
           {user?.userType && (
-            <span className="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)]">
+            <span className="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-cp-primary/10 text-cp-primary">
               {user.userType}
             </span>
           )}
@@ -160,7 +160,7 @@ export default function MobileMorePage() {
                   className="flex items-center justify-between p-3.5 hover:bg-[var(--cp-surface-2,#1F1F1F)] transition-colors group"
                 >
                   <div className="flex items-center gap-3 text-sm text-[var(--cp-text-1,#FFF)]">
-                    <Icon size={18} className="text-[var(--cp-text-3,#888)] group-hover:text-[var(--cp-primary,#10B981)] transition-colors" />
+                    <Icon size={18} className="text-[var(--cp-text-3,#888)] group-hover:text-cp-primary transition-colors" />
                     <span>{item.label}</span>
                   </div>
                   <ChevronRight size={16} className="text-[var(--cp-text-3,#555)]" />

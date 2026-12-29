@@ -79,7 +79,7 @@ export default function InvitePage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--cp-bg)' }}>
-        <div className="w-8 h-8 rounded-full border-2 border-[var(--cp-primary)] border-t-transparent animate-spin" />
+        <div className="w-8 h-8 rounded-full border-2 border-cp-primary border-t-transparent animate-spin" />
       </div>
     )
   }
@@ -93,7 +93,7 @@ export default function InvitePage() {
           <span className="text-base font-bold tracking-tight text-[var(--cp-text-1)]">ISCE</span>
           <span
             className="px-2 py-0.5 rounded-md text-[11px] font-extrabold tracking-wider"
-            style={{ background: 'var(--cp-primary)', color: '#000' }}
+            style={{ background: 'var(--cp-primary)', color: 'var(--cp-on-primary)' }}
           >
             CONNECT PLUS
           </span>
@@ -102,18 +102,18 @@ export default function InvitePage() {
         {screen === 'join' && info && (
           <div className="text-center space-y-5">
             <div className="w-20 h-20 rounded-2xl bg-[var(--cp-primary-dim)] flex items-center justify-center mx-auto">
-              <span className="text-3xl font-bold text-[var(--cp-primary)]">{info.workspaceName[0]}</span>
+              <span className="text-3xl font-bold text-cp-primary">{info.workspaceName[0]}</span>
             </div>
             <div>
               <h1 className="text-2xl font-bold text-[var(--cp-text-1)]">You're invited!</h1>
               <p className="text-sm text-[var(--cp-text-2)] mt-2">
                 <strong className="text-[var(--cp-text-1)]">{info.inviterName}</strong> has invited you to join the{' '}
                 <strong className="text-[var(--cp-text-1)]">{info.workspaceName}</strong> LYNCON Plus workspace as a{' '}
-                <span className="text-[var(--cp-primary)] font-semibold">{info.role}</span>.
+                <span className="text-cp-primary font-semibold">{info.role}</span>.
               </p>
               <p className="text-xs text-[var(--cp-text-3)] mt-1">{info.email}</p>
             </div>
-            <button onClick={acceptInvite} disabled={submitting} className="w-full py-3 rounded-xl bg-[var(--cp-primary)] text-white font-bold disabled:opacity-50">
+            <button onClick={acceptInvite} disabled={submitting} className="w-full py-3 rounded-xl bg-cp-primary text-cp-on-primary font-bold disabled:opacity-50">
               {submitting ? '…' : 'Accept & Join'}
             </button>
           </div>
@@ -130,7 +130,7 @@ export default function InvitePage() {
               <div><p className="text-xs text-[var(--cp-text-3)] mb-1">Password</p><Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></div>
               <div><p className="text-xs text-[var(--cp-text-3)] mb-1">Confirm password</p><Input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} /></div>
             </div>
-            <button onClick={setPasswordStep} disabled={submitting || !password || !confirm} className="w-full py-3 rounded-xl bg-[var(--cp-primary)] text-white font-bold disabled:opacity-50">
+            <button onClick={setPasswordStep} disabled={submitting || !password || !confirm} className="w-full py-3 rounded-xl bg-cp-primary text-cp-on-primary font-bold disabled:opacity-50">
               {submitting ? '…' : 'Continue'}
             </button>
           </div>
@@ -153,7 +153,7 @@ export default function InvitePage() {
                 maxLength={6}
               />
             </div>
-            <button onClick={verifyOtp} disabled={submitting || otp.length < 6} className="w-full py-3 rounded-xl bg-[var(--cp-primary)] text-white font-bold disabled:opacity-50">
+            <button onClick={verifyOtp} disabled={submitting || otp.length < 6} className="w-full py-3 rounded-xl bg-cp-primary text-cp-on-primary font-bold disabled:opacity-50">
               {submitting ? 'Verifying…' : 'Verify'}
             </button>
           </div>
@@ -171,7 +171,7 @@ export default function InvitePage() {
               <div><p className="text-xs text-[var(--cp-text-3)] mb-1">Last name</p><Input value={profile.lastName} onChange={(e) => setProfile((p) => ({ ...p, lastName: e.target.value }))} /></div>
               <div><p className="text-xs text-[var(--cp-text-3)] mb-1">Phone</p><Input value={profile.phone} onChange={(e) => setProfile((p) => ({ ...p, phone: e.target.value }))} /></div>
             </div>
-            <button onClick={saveProfile} disabled={submitting || !profile.firstName || !profile.lastName} className="w-full py-3 rounded-xl bg-[var(--cp-primary)] text-white font-bold disabled:opacity-50">
+            <button onClick={saveProfile} disabled={submitting || !profile.firstName || !profile.lastName} className="w-full py-3 rounded-xl bg-cp-primary text-cp-on-primary font-bold disabled:opacity-50">
               {submitting ? 'Saving…' : 'Complete Setup'}
             </button>
           </div>
@@ -180,12 +180,12 @@ export default function InvitePage() {
         {/* Done */}
         {screen === 'done' && info && (
           <div className="text-center space-y-5">
-            <CheckCircle size={64} className="text-[var(--cp-primary)] mx-auto" />
+            <CheckCircle size={64} className="text-cp-success mx-auto" />
             <div>
               <h1 className="text-2xl font-bold text-[var(--cp-text-1)]">You're all set!</h1>
               <p className="text-sm text-[var(--cp-text-2)] mt-2">You're now part of the <strong className="text-[var(--cp-text-1)]">{info.workspaceName}</strong> LYNCON Plus workspace.</p>
             </div>
-            <button onClick={() => router.push('/cp/org')} className="w-full py-3 rounded-xl bg-[var(--cp-primary)] text-white font-bold">
+            <button onClick={() => router.push('/cp/org')} className="w-full py-3 rounded-xl bg-cp-primary text-cp-on-primary font-bold">
               Open LYNCON Plus
             </button>
           </div>

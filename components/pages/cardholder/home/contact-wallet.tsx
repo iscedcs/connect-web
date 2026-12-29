@@ -60,11 +60,11 @@ export default function WalletCard({ compact }: { compact?: boolean }) {
     return (
       <div className="overflow-hidden">
         {/* Top: wallet card with account info */}
-        <div className="relative border-2 border-[#868686] rounded-2xl bg-gradient-to-br from-emerald-950 to-neutral-900">
+        <div className="relative border-2 border-[#868686] rounded-2xl bg-gradient-to-br from-[#0C2A3D] to-neutral-900">
           <div className="p-6 space-y-4">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm text-emerald-400 font-medium">
+                <p className="text-sm text-cp-primary font-medium">
                   ISCE Wallet
                 </p>
                 <h3 className="text-2xl font-bold text-white mt-1">
@@ -75,8 +75,8 @@ export default function WalletCard({ compact }: { compact?: boolean }) {
                   })}
                 </h3>
               </div>
-              <div className="bg-emerald-500/20 p-2 rounded-xl">
-                <Wallet className="w-6 h-6 text-emerald-400" />
+              <div className="bg-cp-primary/20 p-2 rounded-xl">
+                <Wallet className="w-6 h-6 text-cp-primary" />
               </div>
             </div>
 
@@ -95,7 +95,7 @@ export default function WalletCard({ compact }: { compact?: boolean }) {
         {/* Bottom: link to wallet page */}
         <div className="bg-neutral-900 border-2 border-t-0 border-[#868686] rounded-b-2xl max-w-80 mx-auto">
           <Link href="/wallet">
-            <Button className="w-full py-4 text-sm bg-emerald-600 hover:bg-emerald-700 transition">
+            <Button className="w-full py-4 text-sm bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover transition">
               Manage Wallet
             </Button>
           </Link>
@@ -144,7 +144,7 @@ export default function WalletCard({ compact }: { compact?: boolean }) {
           <div className="h-px bg-[#868686] mx-4" />
           <Link
             href="/bvn"
-            className="block w-full py-4 text-sm hover:bg-neutral-800 text-center text-emerald-400 transition"
+            className="block w-full py-4 text-sm hover:bg-neutral-800 text-center text-cp-primary transition"
           >
             Check verification status
           </Link>

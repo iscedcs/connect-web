@@ -144,7 +144,7 @@ export function CampaignSendModal({
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)]">
                 <div className="flex items-center gap-1.5 text-[11px] text-[var(--cp-text-3,#888)]">
-                  <Users size={13} className="text-[#10B981]" />
+                  <Users size={13} className="text-cp-primary" />
                   Eligible Recipients
                 </div>
                 <p className="text-xl font-bold text-[var(--cp-text-1,#FFF)] mt-1">
@@ -210,7 +210,7 @@ export function CampaignSendModal({
               onClick={() => setScheduleMode('NOW')}
               className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border text-xs font-semibold ${
                 scheduleMode === 'NOW'
-                  ? 'bg-[var(--cp-primary,#10B981)]/15 border-[var(--cp-primary,#10B981)] text-[#10B981]'
+                  ? 'bg-cp-primary/15 border-cp-primary text-cp-primary'
                   : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#222)] text-[var(--cp-text-2,#999)]'
               }`}
             >
@@ -221,7 +221,7 @@ export function CampaignSendModal({
               onClick={() => setScheduleMode('SCHEDULE')}
               className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border text-xs font-semibold ${
                 scheduleMode === 'SCHEDULE'
-                  ? 'bg-[var(--cp-primary,#10B981)]/15 border-[var(--cp-primary,#10B981)] text-[#10B981]'
+                  ? 'bg-cp-primary/15 border-cp-primary text-cp-primary'
                   : 'bg-[var(--cp-surface-2,#1A1A1A)] border-[var(--cp-border,#222)] text-[var(--cp-text-2,#999)]'
               }`}
             >
@@ -234,7 +234,7 @@ export function CampaignSendModal({
               type="datetime-local"
               value={scheduledAt}
               onChange={(e) => setScheduledAt(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           )}
         </div>
@@ -253,7 +253,7 @@ export function CampaignSendModal({
               submitting || loadingPreview || (preview?.eligibleCount ?? 0) === 0
             }
             onClick={handleSend}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-40"
           >
             <Send size={13} />
             {submitting

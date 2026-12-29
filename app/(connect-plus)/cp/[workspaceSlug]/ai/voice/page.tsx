@@ -137,7 +137,7 @@ export default function VoiceAiPage() {
           onClick={() => setActiveTab('calls')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold ${
             activeTab === 'calls'
-              ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+              ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
               : 'text-[var(--cp-text-2,#999)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
           }`}
         >
@@ -148,7 +148,7 @@ export default function VoiceAiPage() {
           onClick={() => setActiveTab('config')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold ${
             activeTab === 'config'
-              ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+              ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
               : 'text-[var(--cp-text-2,#999)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
           }`}
         >
@@ -207,7 +207,7 @@ export default function VoiceAiPage() {
                   setPage(1)
                 }}
                 placeholder="Search number or transcript..."
-                className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-white focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+                className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-white focus:outline-none focus:border-cp-primary"
               />
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function VoiceAiPage() {
                   <button
                     type="button"
                     onClick={() => setActiveTab('config')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold"
                   >
                     <PhoneCall size={14} /> View Twilio Webhooks
                   </button>
@@ -285,7 +285,7 @@ export default function VoiceAiPage() {
                         </td>
                         <td className="px-4 py-3">
                           {c.recordingUrl ? (
-                            <span className="inline-flex items-center gap-1 text-[#10B981]">
+                            <span className="inline-flex items-center gap-1 text-cp-primary">
                               <Volume2 size={13} /> Audio
                             </span>
                           ) : (

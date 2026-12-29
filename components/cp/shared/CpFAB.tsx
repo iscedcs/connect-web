@@ -19,8 +19,8 @@ export function CpFAB({ onClick, icon, label, className }: CpFABProps) {
         'lg:bottom-8 lg:right-8',
         'z-40 flex items-center justify-center',
         'w-14 h-14 rounded-full shadow-lg',
-        'bg-[var(--cp-primary)] text-white',
-        'hover:bg-[var(--cp-primary)]/90 active:scale-95 transition-all',
+        'bg-cp-primary text-cp-on-primary',
+        'hover:bg-cp-primary/90 active:scale-95 transition-all',
         className,
       )}
     >

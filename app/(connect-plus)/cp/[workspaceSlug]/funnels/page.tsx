@@ -129,7 +129,7 @@ export default function FunnelsPage() {
                 setEditingFunnel(null)
                 setFormOpen(true)
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-xs font-semibold text-cp-on-primary"
             >
               <Plus size={14} /> New Funnel
             </button>
@@ -144,7 +144,7 @@ export default function FunnelsPage() {
           onClick={() => setActiveTab('funnels')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold ${
             activeTab === 'funnels'
-              ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+              ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
               : 'text-[var(--cp-text-2,#999)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
           }`}
         >
@@ -155,7 +155,7 @@ export default function FunnelsPage() {
           onClick={() => setActiveTab('domains')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold ${
             activeTab === 'domains'
-              ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+              ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
               : 'text-[var(--cp-text-2,#999)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
           }`}
         >
@@ -207,7 +207,7 @@ export default function FunnelsPage() {
                       setEditingFunnel(null)
                       setFormOpen(true)
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold"
                   >
                     <Plus size={14} /> Create First Funnel
                   </button>
@@ -266,7 +266,7 @@ export default function FunnelsPage() {
                           href={livePath}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-xs text-[#10B981]"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] hover:bg-neutral-800 border border-[var(--cp-border,#222)] text-xs text-cp-primary"
                         >
                           <ExternalLink size={12} /> Open Site
                         </a>
@@ -275,7 +275,7 @@ export default function FunnelsPage() {
                       <button
                         type="button"
                         onClick={() => setPagesModalFunnelId(f.id)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/15 hover:bg-[var(--cp-primary,#10B981)]/25 border border-[var(--cp-primary,#10B981)]/30 text-[#10B981] text-xs font-semibold"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cp-primary/15 hover:bg-cp-primary/25 border border-cp-primary/30 text-cp-primary text-xs font-semibold"
                       >
                         <Layers size={12} /> Manage Pages
                       </button>

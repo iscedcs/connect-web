@@ -43,7 +43,7 @@ export default function WhiteLabelPage() {
             <button
               type="button"
               onClick={() => setProvisionOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-xs font-semibold text-cp-on-primary"
             >
               <Building2 size={14} /> Provision Sub-Account
             </button>
@@ -57,7 +57,7 @@ export default function WhiteLabelPage() {
           onClick={() => setActiveTab('branding')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold ${
             activeTab === 'branding'
-              ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+              ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
               : 'text-[var(--cp-text-2,#999)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
           }`}
         >
@@ -68,7 +68,7 @@ export default function WhiteLabelPage() {
           onClick={() => setActiveTab('plans')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold ${
             activeTab === 'plans'
-              ? 'bg-[var(--cp-primary,#10B981)]/15 text-[#10B981] border border-[var(--cp-primary,#10B981)]/30'
+              ? 'bg-cp-primary/15 text-cp-primary border border-cp-primary/30'
               : 'text-[var(--cp-text-2,#999)] hover:text-white hover:bg-[var(--cp-surface-2,#1A1A1A)]'
           }`}
         >

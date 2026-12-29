@@ -126,7 +126,7 @@ export function ContentAiStudio({
                   <button
                     type="button"
                     onClick={onOpenSettings}
-                    className="px-2.5 py-1 rounded-md bg-[var(--cp-primary,#10B981)] text-white text-[11px] font-semibold"
+                    className="px-2.5 py-1 rounded-md bg-cp-primary text-cp-on-primary text-[11px] font-semibold"
                   >
                     Configure BYOK Provider
                   </button>
@@ -228,7 +228,7 @@ export function ContentAiStudio({
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Draft a holiday discount offer for returning studio clients with a booking CTA..."
-            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
           />
         </div>
 
@@ -236,7 +236,7 @@ export function ContentAiStudio({
           <button
             type="submit"
             disabled={generating}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-50"
           >
             <Sparkles size={14} />
             {generating ? 'Generating...' : 'Generate Content'}
@@ -248,7 +248,7 @@ export function ContentAiStudio({
         <div className="p-4 rounded-2xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--cp-border,#222)]">
             <div className="flex items-center gap-2 text-[11px] text-[var(--cp-text-3,#888)]">
-              <span className="font-semibold text-[#10B981]">
+              <span className="font-semibold text-cp-primary">
                 {result.model}
               </span>
               <span>•</span>
@@ -270,7 +270,7 @@ export function ContentAiStudio({
                 <button
                   type="button"
                   onClick={() => onApply(result.content)}
-                  className="px-3 py-1 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                  className="px-3 py-1 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold"
                 >
                   Use Content
                 </button>

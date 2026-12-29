@@ -178,7 +178,7 @@ export function KnowledgeBasePanel({ workspaceId, canManage }: Props) {
                 setPage(1)
               }}
               placeholder="Search FAQs & policies..."
-              className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full pl-8 pr-3 py-2 rounded-xl bg-[var(--cp-surface,#141414)] border border-[var(--cp-border,#222)] text-xs text-[var(--cp-text-1,#FFF)] focus:outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -186,7 +186,7 @@ export function KnowledgeBasePanel({ workspaceId, canManage }: Props) {
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] hover:opacity-90 text-white text-xs font-semibold shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold shrink-0"
             >
               <Plus size={14} /> Add Knowledge
             </button>
@@ -213,7 +213,7 @@ export function KnowledgeBasePanel({ workspaceId, canManage }: Props) {
               <button
                 type="button"
                 onClick={openCreate}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cp-primary text-cp-on-primary text-xs font-semibold"
               >
                 <Plus size={14} /> Add First Knowledge Item
               </button>
@@ -234,7 +234,7 @@ export function KnowledgeBasePanel({ workspaceId, canManage }: Props) {
                   </h4>
                   <CpStatusBadge status={item.isActive ? 'ACTIVE' : 'INACTIVE'} />
                   {item.category && (
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] text-[#10B981] border border-[var(--cp-border,#222)]">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary border border-[var(--cp-border,#222)]">
                       {item.category}
                     </span>
                   )}
@@ -371,7 +371,7 @@ export function KnowledgeBasePanel({ workspaceId, canManage }: Props) {
               type="checkbox"
               checked={isActive}
               onChange={(e) => setIsActive(e.target.checked)}
-              className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-[#10B981]"
+              className="rounded border-[var(--cp-border,#333)] bg-[var(--cp-surface-2,#1A1A1A)] text-cp-primary"
             />
             Active in AI retrieval context
           </label>
@@ -387,7 +387,7 @@ export function KnowledgeBasePanel({ workspaceId, canManage }: Props) {
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-lg bg-[var(--cp-primary,#10B981)] text-white text-xs font-semibold disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-cp-primary text-cp-on-primary text-xs font-semibold disabled:opacity-50"
             >
               {saving ? 'Saving...' : editing ? 'Save Changes' : 'Add Item'}
             </button>

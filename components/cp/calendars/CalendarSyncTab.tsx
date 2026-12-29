@@ -196,7 +196,7 @@ export function CalendarSyncTab() {
                     type="button"
                     disabled={busy}
                     onClick={() => handleSyncNow(conn.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)]/15 text-[var(--cp-primary,#10B981)] hover:bg-[var(--cp-primary,#10B981)]/25"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-cp-primary/15 text-cp-primary hover:bg-cp-primary/25"
                   >
                     <RefreshCw size={13} />
                     <span>Sync Now</span>

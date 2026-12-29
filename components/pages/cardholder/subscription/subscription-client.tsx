@@ -904,14 +904,14 @@ export default function SubscriptionClient({
                   key={plan.id}
                   className={`rounded-xl border p-4 flex flex-col gap-3 transition ${
                     isCurrent
-                      ? "border-emerald-500/40 bg-emerald-500/6"
+                      ? "border-cp-primary/40 bg-cp-primary/6"
                       : "border-white/10 bg-white/3 hover:border-white/20"
                   }`}>
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-semibold">{plan.name}</p>
                       {isCurrent && (
-                        <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
+                        <span className="rounded-full bg-cp-primary/15 border border-cp-primary/30 px-2 py-0.5 text-[10px] font-bold text-cp-primary">
                           CURRENT
                         </span>
                       )}

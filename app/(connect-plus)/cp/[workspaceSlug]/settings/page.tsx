@@ -100,11 +100,11 @@ export default function WorkspaceSettingsPage() {
               className="p-6 rounded-2xl bg-[#141414] border border-[#222222] hover:border-neutral-600 transition-all flex items-center justify-between group cursor-pointer"
             >
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-12 h-12 rounded-xl bg-neutral-800 text-[#10B981] flex items-center justify-center font-bold shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-neutral-800 text-cp-primary flex items-center justify-center font-bold shrink-0 group-hover:scale-105 transition-transform">
                   <Icon size={24} />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-bold text-sm text-white group-hover:text-[#10B981] transition-colors truncate">
+                  <h4 className="font-bold text-sm text-white group-hover:text-cp-primary transition-colors truncate">
                     {module.title}
                   </h4>
                   <p className="text-xs text-neutral-400 mt-1 leading-relaxed line-clamp-2">

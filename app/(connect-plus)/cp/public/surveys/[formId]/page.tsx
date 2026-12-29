@@ -236,7 +236,7 @@ export default function PublicSurveyRunnerPage() {
   function renderFieldInput(field: CpSurveyFieldDef) {
     const val = answers[field.key]
     const commonCls =
-      'w-full px-3 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#2A2A2A] text-sm text-white focus:outline-none focus:border-[#10B981]'
+      'w-full px-3 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#2A2A2A] text-sm text-white focus:outline-none focus:border-cp-primary'
 
     switch (field.type) {
       case 'textarea':
@@ -289,7 +289,7 @@ export default function PublicSurveyRunnerPage() {
                   key={opt}
                   className={`flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer text-xs transition-colors ${
                     checked
-                      ? 'bg-[#10B981]/15 border-[#10B981] text-white'
+                      ? 'bg-cp-primary/15 border-cp-primary text-white'
                       : 'bg-[#1A1A1A] border-[#2A2A2A] text-neutral-300 hover:border-neutral-600'
                   }`}
                 >
@@ -298,7 +298,7 @@ export default function PublicSurveyRunnerPage() {
                     name={field.key}
                     checked={checked}
                     onChange={() => setAnswer(field.key, opt)}
-                    className="accent-[#10B981]"
+                    className="accent-cp-primary"
                   />
                   <span>{opt}</span>
                 </label>
@@ -317,7 +317,7 @@ export default function PublicSurveyRunnerPage() {
                   key={opt}
                   className={`flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer text-xs transition-colors ${
                     checked
-                      ? 'bg-[#10B981]/15 border-[#10B981] text-white'
+                      ? 'bg-cp-primary/15 border-cp-primary text-white'
                       : 'bg-[#1A1A1A] border-[#2A2A2A] text-neutral-300 hover:border-neutral-600'
                   }`}
                 >
@@ -330,7 +330,7 @@ export default function PublicSurveyRunnerPage() {
                         : [...selectedList, opt]
                       setAnswer(field.key, next)
                     }}
-                    className="accent-[#10B981]"
+                    className="accent-cp-primary"
                   />
                   <span>{opt}</span>
                 </label>
@@ -368,7 +368,7 @@ export default function PublicSurveyRunnerPage() {
           <div className="py-12 text-center space-y-3">
             <ClipboardList
               size={30}
-              className="mx-auto text-[#10B981] animate-pulse"
+              className="mx-auto text-cp-primary animate-pulse"
             />
             <p className="text-xs text-neutral-400">Loading questionnaire...</p>
           </div>
@@ -385,7 +385,7 @@ export default function PublicSurveyRunnerPage() {
             {result.disqualified ? (
               <XCircle size={40} className="mx-auto text-amber-400" />
             ) : (
-              <CheckCircle2 size={40} className="mx-auto text-[#10B981]" />
+              <CheckCircle2 size={40} className="mx-auto text-cp-success" />
             )}
 
             <div className="space-y-1.5">
@@ -404,7 +404,7 @@ export default function PublicSurveyRunnerPage() {
 
             {(result.scoreTier || result.score > 0) && !result.disqualified && (
               <div className="p-4 rounded-xl bg-[#1A1A1A] border border-[#222] inline-flex flex-col items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#10B981]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-cp-primary">
                   <Award size={15} />
                   {result.scoreTier
                     ? `Result: ${result.scoreTier}`
@@ -422,7 +422,7 @@ export default function PublicSurveyRunnerPage() {
               <div className="pt-2">
                 <a
                   href={result.redirectUrl}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#10B981] hover:opacity-90 text-white text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold"
                 >
                   Continue <ExternalLink size={13} />
                 </a>
@@ -500,7 +500,7 @@ export default function PublicSurveyRunnerPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#10B981] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-50"
               >
                 {submitting ? 'Submitting...' : 'Submit Responses'}
               </button>
@@ -510,7 +510,7 @@ export default function PublicSurveyRunnerPage() {
           <form onSubmit={handleNextStep} className="space-y-5">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-[11px] text-neutral-400">
-                <span className="uppercase font-bold tracking-wider text-[#10B981]">
+                <span className="uppercase font-bold tracking-wider text-cp-primary">
                   {survey.formType || 'SURVEY'}
                 </span>
                 {pages.length > 0 && currentPage && (
@@ -571,7 +571,7 @@ export default function PublicSurveyRunnerPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#10B981] hover:opacity-90 text-white text-xs font-semibold disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-cp-primary hover:opacity-90 text-cp-on-primary text-xs font-semibold disabled:opacity-50"
               >
                 {submitting ? 'Continuing...' : 'Continue'}
                 <ArrowRight size={14} />

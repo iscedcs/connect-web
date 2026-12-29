@@ -335,7 +335,7 @@ export default function LeadsPipelinePage() {
               onClick={() => setViewMode('kanban')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 viewMode === 'kanban'
-                  ? 'bg-[var(--cp-primary,#10B981)] text-white'
+                  ? 'bg-cp-primary text-cp-on-primary'
                   : 'text-[var(--cp-text-2,#AAA)] hover:text-white'
               }`}
             >
@@ -347,7 +347,7 @@ export default function LeadsPipelinePage() {
               onClick={() => setViewMode('table')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 viewMode === 'table'
-                  ? 'bg-[var(--cp-primary,#10B981)] text-white'
+                  ? 'bg-cp-primary text-cp-on-primary'
                   : 'text-[var(--cp-text-2,#AAA)] hover:text-white'
               }`}
             >
@@ -382,7 +382,7 @@ export default function LeadsPipelinePage() {
               setEditingLead(null)
               setShowLeadForm(true)
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[var(--cp-primary,#10B981)] text-white hover:opacity-90"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-cp-primary text-cp-on-primary hover:opacity-90"
           >
             <Plus size={15} />
             <span>New Lead</span>
@@ -427,7 +427,7 @@ export default function LeadsPipelinePage() {
               placeholder="Search leads by name, email, or phone..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-white border border-[var(--cp-border,#333)] outline-none focus:border-[var(--cp-primary,#10B981)]"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] text-white border border-[var(--cp-border,#333)] outline-none focus:border-cp-primary"
             />
           </div>
 
@@ -555,7 +555,7 @@ export default function LeadsPipelinePage() {
                   }}
                   className={`w-[300px] shrink-0 rounded-2xl bg-[var(--cp-surface,#141414)] border transition-colors flex flex-col max-h-[75vh] ${
                     isDropTarget
-                      ? 'border-[var(--cp-primary,#10B981)] bg-[var(--cp-primary,#10B981)]/5'
+                      ? 'border-cp-primary bg-cp-primary/5'
                       : 'border-[var(--cp-border,#222)]'
                   }`}
                 >
@@ -601,7 +601,7 @@ export default function LeadsPipelinePage() {
                             setDragOverStageId(null)
                           }}
                           onClick={() => setDetailLead(lead)}
-                          className="p-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#2A2A2A)] hover:border-[var(--cp-primary,#10B981)]/50 cursor-pointer space-y-2 transition-colors"
+                          className="p-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#2A2A2A)] hover:border-cp-primary/50 cursor-pointer space-y-2 transition-colors"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
@@ -616,7 +616,7 @@ export default function LeadsPipelinePage() {
                           </div>
 
                           {lead.dealValue && (
-                            <p className="text-xs font-bold text-[var(--cp-primary,#10B981)]">
+                            <p className="text-xs font-bold text-cp-primary">
                               {lead.currency || 'NGN'}{' '}
                               {Number(lead.dealValue).toLocaleString()}
                             </p>
@@ -661,7 +661,7 @@ export default function LeadsPipelinePage() {
         /* Table View */
         <div className="space-y-3">
           {selectedLeadIds.length > 0 && tags.length > 0 && (
-            <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-primary,#10B981)]/40">
+            <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-[var(--cp-surface-2,#1A1A1A)] border border-cp-primary/40">
               <span className="text-xs font-semibold text-white">
                 {selectedLeadIds.length} selected
               </span>
@@ -681,7 +681,7 @@ export default function LeadsPipelinePage() {
                 type="button"
                 disabled={!bulkTagId || bulkBusy}
                 onClick={() => handleBulkTags('add')}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--cp-primary,#10B981)] text-white disabled:opacity-50"
+                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-cp-primary text-cp-on-primary disabled:opacity-50"
               >
                 Add Tag
               </button>
@@ -779,7 +779,7 @@ export default function LeadsPipelinePage() {
                             </span>
                           )}
                           {lead.dealValue && (
-                            <div className="text-[11px] font-bold text-[var(--cp-primary,#10B981)] mt-0.5">
+                            <div className="text-[11px] font-bold text-cp-primary mt-0.5">
                               {lead.currency || 'NGN'}{' '}
                               {Number(lead.dealValue).toLocaleString()}
                             </div>
@@ -805,7 +805,7 @@ export default function LeadsPipelinePage() {
                               <button
                                 type="button"
                                 onClick={() => handleValidate(lead.id)}
-                                className="p-1.5 rounded-lg bg-[var(--cp-primary,#10B981)]/10 text-[var(--cp-primary,#10B981)] hover:bg-[var(--cp-primary,#10B981)]/20"
+                                className="p-1.5 rounded-lg bg-cp-primary/10 text-cp-primary hover:bg-cp-primary/20"
                                 title="Convert to Client"
                               >
                                 <CheckCircle2 size={15} />
@@ -909,7 +909,7 @@ export default function LeadsPipelinePage() {
             value={rejectReason}
             onChange={(e) => setRejectReason(e.target.value)}
             placeholder="e.g. Duplicate entry, spam submission, out of target service area"
-            className="w-full p-3 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white outline-none focus:border-[var(--cp-primary,#10B981)]"
+            className="w-full p-3 text-xs rounded-lg bg-[var(--cp-surface-2,#1A1A1A)] border border-[var(--cp-border,#333)] text-white outline-none focus:border-cp-primary"
           />
           <div className="flex justify-end gap-3 pt-2">
             <button
