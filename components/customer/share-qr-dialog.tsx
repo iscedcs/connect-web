@@ -14,7 +14,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import QRCode from 'qrcode';
 
-type ShareLink = {
+export type ShareLink = {
 	title?: string;
 	platform?: string;
 	url?: string;
@@ -50,7 +50,7 @@ function toSafeText(value?: string) {
 	return value.replace(/\r?\n/g, ' ').trim();
 }
 
-function buildVCard({
+export function buildVCard({
 	name,
 	title,
 	role,
