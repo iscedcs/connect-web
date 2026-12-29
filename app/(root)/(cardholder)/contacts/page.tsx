@@ -1,9 +1,8 @@
 import { getAuthInfo } from '@/actions/auth';
-import ContactsClient from '@/components/pages/cardholder/contact/contact-client';
+import ContactsScreen from '@/components/cardholder/contacts/contacts-screen';
 import { fetchReceivedContacts } from '@/lib/services/contact';
 import { getConnectProfile } from '@/lib/services/profile';
 import { generateMetadata } from '@/lib/metadata';
-import SubpageHeader from '@/components/shared/subpage-header';
 
 export const metadata = generateMetadata({
 	title: 'Contacts',
@@ -30,29 +29,19 @@ export default async function ReceivedContactsPage() {
 		);
 	}
 
+	// A failure here is retried by the screen itself.
 	const data = await fetchReceivedContacts({
 		profileId: profile.id,
 		accessToken,
 		page: 1,
-		limit: 10,
-	});
+		limit: 20,
+	}).catch(() => null);
 
 	return (
-		<main className='min-h-screen bg-black text-white'>
-			<SubpageHeader
-				title='Contacts'
-				backHref='/dashboard'
-			/>
-			<div className='p-6 space-y-4'>
-				{data.contacts.length === 0 ?
-					<p className='text-white/50'>No contacts received yet</p>
-				:	<ContactsClient
-						data={data}
-						profileId={profile.id}
-						accessToken={accessToken}
-					/>
-				}
-			</div>
-		</main>
+		<ContactsScreen
+			initial={data?.contacts ? data : null}
+			profileId={profile.id}
+			accessToken={accessToken}
+		/>
 	);
 }
