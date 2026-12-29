@@ -1,8 +1,8 @@
 "use client";
 
+import PageTitle, { GHOST, PANEL, Screen } from "@/components/cardholder/page-title";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ScanLine,
   ChevronDown,
   Loader2,
@@ -23,7 +23,6 @@ import { bvnSchema, type BvnInput } from "@/schemas/bvn";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { csrfFetch } from "@/lib/csrf-client";
-import PageTitle from "@/components/ui/page-title";
 
 interface Bank {
   name: string;
@@ -179,36 +178,19 @@ export default function BvnScreen({
     bankCode.length > 0;
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col">
-      {/* top bar */}
-      <div className="mx-auto w-full max-w-screen-sm px-4 pt-3">
-        {/* <<Link
-					href={backHref}
-					className='inline-block text-xl text-white/90'
-				>
-					<ArrowLeft />
-				</Link>> */}
-        <PageTitle title="Your Wallet" />
-      </div>
-
-      {/* body */}
-      <div className="mx-auto w-full max-w-screen-sm px-4 mt-3">
-        <div className="flex items-center gap-2 mb-4">
-          <button
-            type="button"
-            onClick={onScan}
-            className="p-1 rounded-md hover:bg-white/10"
-            aria-label="Scan BVN"
-          >
-            <ScanLine className="w-5 h-5" />
+    <Screen narrow>
+      <PageTitle
+        eyebrow="Fiscus wallet"
+        title="Verify your identity"
+        text="We need your BVN and bank account to turn on payments. Names must match your bank records exactly."
+        actions={
+          <button type="button" onClick={onScan} className={GHOST} aria-label="Scan BVN">
+            <ScanLine className="h-4 w-4" />
+            Scan
           </button>
-          <h1 className="text-2xl font-semibold">Verify Your Identity</h1>
-        </div>
-
-        <p className="text-white/60 text-sm mb-6">
-          We need your BVN and bank account details to activate your wallet.
-        </p>
-
+        }
+      />
+      <div className={`${PANEL} p-5 lg:p-6`}>
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(async (data) => {
@@ -357,7 +339,7 @@ export default function BvnScreen({
                     </div>
                   )}
                   {resolvedName && !resolving && (
-                    <div className="flex items-center gap-2 mt-2 text-sm text-green-400">
+                    <div className="flex items-center gap-2 mt-2 text-sm text-cp-success">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>{resolvedName}</span>
                     </div>
@@ -366,30 +348,31 @@ export default function BvnScreen({
               )}
             />
 
-            {/* Spacer + submit */}
-            <div className="h-[20vh]" />
-
-            <div className="pb-6">
+            <div className="pt-2">
               <Button
                 type="submit"
                 className={cn(
-                  "w-full rounded-2xl py-3 text-base font-medium shadow-sm",
-                  isValid ? "bg-white text-black" : "bg-white/30 text-black/60",
+                  "min-h-11 w-full rounded-full text-sm font-semibold",
+                  isValid ? "bg-cp-primary text-cp-on-primary hover:bg-cp-primary-hover" : "bg-white/12 text-white/50",
                 )}
               >
                 {form.formState.isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Submitting...
+                    Checking
                   </>
                 ) : (
-                  "Continue"
+                  "Verify"
                 )}
               </Button>
             </div>
           </form>
         </Form>
       </div>
-    </div>
+      <p className="text-sm text-[#9A9A9A]">
+        Nigerian banking rules require us to confirm who owns a wallet before it can receive payments.
+        Dial *565*0# from your bank phone number to see your BVN.
+      </p>
+    </Screen>
   );
 }

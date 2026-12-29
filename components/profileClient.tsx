@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { URLS } from '@/lib/const';
 import { useRouter } from 'next/navigation';
 import CardStylePicker from '@/components/cardholder/card-style-picker';
+import { GHOST, Screen } from '@/components/cardholder/page-title';
 
 export default function ProfileClient({
 	connectProfile,
@@ -16,6 +17,7 @@ export default function ProfileClient({
 	accessToken,
 }: any) {
 	const [loading, setLoading] = useState(false);
+	const [confirmDelete, setConfirmDelete] = useState(false);
 	const [profile, setProfile] = useState(connectProfile);
 	const router = useRouter();
 
@@ -107,7 +109,7 @@ export default function ProfileClient({
 	}
 
 	return (
-		<main className='min-h-screen bg-black text-white'>
+		<Screen narrow>
 			<EditProfileForm
 				defaultValues={defaults}
 				accessToken={accessToken}
@@ -171,8 +173,8 @@ export default function ProfileClient({
 
 						if (mode === 'update') {
 							await updateProfileFn(payload);
-							toast.success('Profile updated');
-							router.push('/settings/account');
+							toast.success('Card saved');
+							router.push('/profiles');
 						}
 						await refetch();
 					} catch (err: any) {
@@ -191,22 +193,44 @@ export default function ProfileClient({
 				/>
 			)}
 
-			<div className='px-4 pb-3'>
-				<button
-					className='mt-4 text-red-400 underline cursor-pointer'
-					onClick={async () => {
-						try {
-							await deleteProfileFn();
-							toast.success('Profile deleted');
-							window.location.href = '/settings/account';
-						} catch {
-							toast.error('Delete failed');
-						}
-					}}
-				>
-					Delete profile
-				</button>
-			</div>
-		</main>
+			{mode === 'update' && (
+				<section className='flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-red-500/25 p-5'>
+					<div>
+						<p className='text-[15px] font-semibold'>Delete this card</p>
+						<p className='mt-1 text-sm text-[#9A9A9A]'>
+							Its link stops working. You can bring it back from Deleted cards.
+						</p>
+					</div>
+					{confirmDelete ? (
+						<div className='flex flex-wrap gap-2.5'>
+							<button
+								className='inline-flex min-h-11 items-center justify-center rounded-full bg-red-600 px-5 text-sm font-semibold text-white hover:bg-red-700'
+								onClick={async () => {
+									try {
+										await deleteProfileFn();
+										toast.success('Card deleted');
+										window.location.href = '/profiles';
+									} catch {
+										toast.error('We couldn’t delete that card.');
+									}
+								}}
+							>
+								Yes, delete it
+							</button>
+							<button className={GHOST} onClick={() => setConfirmDelete(false)}>
+								Keep it
+							</button>
+						</div>
+					) : (
+						<button
+							className='inline-flex min-h-11 items-center justify-center rounded-full border border-red-500/40 px-5 text-sm font-semibold text-red-300 hover:bg-red-500/10'
+							onClick={() => setConfirmDelete(true)}
+						>
+							Delete card
+						</button>
+					)}
+				</section>
+			)}
+		</Screen>
 	);
 }

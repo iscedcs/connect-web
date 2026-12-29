@@ -1,5 +1,7 @@
 import { getAuthInfo } from '@/actions/auth';
+import { redirect } from 'next/navigation';
 import CloneProfileButton from '@/components/settings/account/clone-profile-button';
+import PageTitle, { PANEL, Screen } from '@/components/cardholder/page-title';
 import { BASE_URLS, URLS } from '@/lib/const';
 
 export default async function CloneProfilePage({
@@ -8,53 +10,48 @@ export default async function CloneProfilePage({
 	params: Promise<{ profileId: string }>;
 }) {
 	const auth = await getAuthInfo();
-	const accessToken = auth?.accessToken;
+	if ('error' in auth || auth.isExpired) redirect('/');
+	const { profileId } = await params;
 
-	// Fetch the profile we want to clone
+	// Fetch the profile we want to copy
 	const res = await fetch(
-		`${BASE_URLS.CONNECT_API}${URLS.multi_profile.one.replace(
-			'{profileId}',
-			(await params).profileId,
-		)}`,
+		`${BASE_URLS.CONNECT_API}${URLS.multi_profile.one.replace('{profileId}', profileId)}`,
 		{
-			headers: { Authorization: `Bearer ${accessToken}` },
+			headers: { Authorization: `Bearer ${auth.accessToken}` },
 			cache: 'no-store',
 		},
 	);
-
-	const json = await res.json();
+	const json = await res.json().catch(() => null);
 	const profile = json?.data?.profile;
 
 	return (
-		<main className='min-h-screen bg-black text-white p-4 pt-24'>
-			<h1 className='text-2xl font-bold'>Clone profile</h1>
-			<p className='text-white/50 text-sm mt-1 mb-6'>
-				Create a new profile using an existing one as a template.
-			</p>
-
-			{!profile ?
-				<p className='text-white/40'>Profile not found.</p>
-			:	<>
-					<div className='p-4 bg-neutral-900 rounded-xl border border-white/10'>
-						<p className='font-semibold'>{profile.name}</p>
-						<p className='text-white/40 text-sm'>
-							{profile.position}
-						</p>
-						{profile.profilePhoto && (
-							<img
-								title='profile photo'
-								src={profile.profilePhoto}
-								className='w-24 h-24 rounded-lg mt-3 object-cover'
-							/>
-						)}
+		<Screen narrow>
+			<PageTitle
+				eyebrow='My cards'
+				title='Copy a card'
+				text='Make a new card that starts with everything on this one.'
+			/>
+			{!profile ? (
+				<p className={`${PANEL} p-5 text-sm text-[#9A9A9A]`}>We couldn’t find that card.</p>
+			) : (
+				<section className={`${PANEL} flex flex-col gap-5 p-5`}>
+					<div className='flex items-center gap-4'>
+						<span className='flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/8 text-lg font-semibold text-[#C9C6BF]'>
+							{profile.profilePhoto ? (
+								// eslint-disable-next-line @next/next/no-img-element
+								<img src={profile.profilePhoto} alt='' className='h-full w-full object-cover' />
+							) : (
+								String(profile.name ?? '?').charAt(0).toUpperCase()
+							)}
+						</span>
+						<div className='min-w-0'>
+							<p className='truncate text-lg font-semibold'>{profile.name}</p>
+							{profile.position && <p className='truncate text-sm text-[#9A9A9A]'>{profile.position}</p>}
+						</div>
 					</div>
-
-					<CloneProfileButton
-						profileId={(await params).profileId}
-						accessToken={accessToken!}
-					/>
-				</>
-			}
-		</main>
+					<CloneProfileButton profileId={profileId} accessToken={auth.accessToken} />
+				</section>
+			)}
+		</Screen>
 	);
 }
