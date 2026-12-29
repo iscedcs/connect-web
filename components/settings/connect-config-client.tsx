@@ -13,7 +13,6 @@ import {
 	Loader2,
 	LayoutList,
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import type {
@@ -22,21 +21,23 @@ import type {
 	ConnectConfigTheme,
 } from '@/lib/services/connect-config';
 import type { PlanLimits } from '@/lib/types/subscription';
+import Link from 'next/link';
+import { PANEL, PRIMARY } from '@/components/cardholder/page-title';
 
 const MODULE_TYPES = [
 	{
 		type: 'socials',
-		label: 'Social Links',
+		label: 'Social links',
 		description: 'LinkedIn, Twitter, Instagram, etc.',
 	},
 	{
 		type: 'links',
-		label: 'Custom Links',
+		label: 'Links',
 		description: 'Website, portfolio, and other URLs',
 	},
 	{
 		type: 'contact',
-		label: 'Contact Info',
+		label: 'Contact details',
 		description: 'Phone numbers and contact details',
 	},
 	{
@@ -46,7 +47,7 @@ const MODULE_TYPES = [
 	},
 	{
 		type: 'meetings',
-		label: 'Meeting Links',
+		label: 'Meeting links',
 		description: 'Calendly, Zoom, Google Meet',
 	},
 	{
@@ -71,7 +72,7 @@ const MODULE_TYPES = [
 	},
 	{
 		type: 'wallets',
-		label: 'Crypto Wallets',
+		label: 'Crypto wallets',
 		description: 'Bitcoin, Ethereum, and other addresses',
 	},
 ];
@@ -180,10 +181,10 @@ export default function ConnectConfigClient({
 				body: JSON.stringify({ modules, theme }),
 			});
 			if (res.ok) {
-				toast.success('Configuration saved');
+				toast.success('Your card’s look is saved');
 			} else {
 				const err = await res.json().catch(() => null);
-				toast.error(err?.message || 'Failed to save configuration');
+				toast.error(err?.message || 'We couldn’t save your changes. Try again.');
 			}
 		} catch {
 			toast.error('Failed to save configuration');
@@ -201,18 +202,15 @@ export default function ConnectConfigClient({
 	];
 
 	return (
-		<div className='space-y-8'>
+		<div className='flex flex-col gap-6'>
 			{/* Module Order & Visibility */}
-			<section>
-				<div className='flex items-center gap-2 mb-4'>
-					<LayoutList className='h-5 w-5 text-sky-400' />
-					<h2 className='text-lg font-semibold'>
-						Module Order & Visibility
-					</h2>
+			<section className={`${PANEL} p-5`}>
+				<div className='mb-1.5 flex items-center gap-2'>
+					<LayoutList className='h-5 w-5 text-cp-primary' />
+					<h2 className='text-[17px] font-semibold'>Sections</h2>
 				</div>
-				<p className='text-sm text-white/60 mb-4'>
-					Drag to reorder, toggle to show/hide modules on your public
-					profile.
+				<p className='mb-4 text-sm text-[#9A9A9A]'>
+					Drag a section to move it. The switch shows or hides it on your card, and the eye keeps it to you only.
 				</p>
 
 				<div className='space-y-2'>
@@ -227,8 +225,8 @@ export default function ConnectConfigClient({
 								onDragEnd={handleDragEnd}
 								className={`flex items-center gap-3 rounded-xl border px-4 py-3 transition-all ${
 									draggedIdx === idx ?
-										'border-sky-500 bg-sky-500/10'
-									:	'border-white/10 bg-white/[0.03]'
+										'border-cp-primary bg-cp-primary/10'
+									:	'border-white/10 bg-white/[0.02]'
 								} ${!mod.enabled ? 'opacity-50' : ''}`}
 							>
 								<div className='cursor-grab active:cursor-grabbing text-white/40'>
@@ -236,25 +234,26 @@ export default function ConnectConfigClient({
 								</div>
 
 								<div className='flex-1 min-w-0'>
-									<p className='text-sm font-medium'>
+									<p className='text-[15px] font-medium'>
 										{meta.label}
 									</p>
-									<p className='text-xs text-white/50 truncate'>
+									<p className='truncate text-sm text-[#9A9A9A]'>
 										{meta.description}
 									</p>
 								</div>
 
 								<button
+									type='button'
 									onClick={() => toggleVisibility(mod.id)}
 									className='p-1.5 rounded-lg hover:bg-white/10 transition'
 									title={
 										mod.visibility === 'public' ?
-											'Public — click to make private'
-										:	'Private — click to make public'
+											'Everyone sees this. Click to keep it to you.'
+										:	'Only you see this. Click to show everyone.'
 									}
 								>
 									{mod.visibility === 'public' ?
-										<Eye className='h-4 w-4 text-green-400' />
+										<Eye className='h-4 w-4 text-cp-primary' />
 									:	<EyeOff className='h-4 w-4 text-white/40' />
 									}
 								</button>
@@ -270,32 +269,34 @@ export default function ConnectConfigClient({
 			</section>
 
 			{/* Theme */}
-			<section>
-				<div className='flex items-center gap-2 mb-4'>
-					<Palette className='h-5 w-5 text-amber-400' />
-					<h2 className='text-lg font-semibold'>Theme</h2>
+			<section className={`${PANEL} p-5`}>
+				<div className='mb-4 flex items-center gap-2'>
+					<Palette className='h-5 w-5 text-cp-primary' />
+					<h2 className='text-[17px] font-semibold'>Colours</h2>
 				</div>
 
-				<div className='rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-4'>
+				<div className='flex flex-col gap-4'>
 					{themeLocked && (
-						<div className='rounded-lg border border-amber-400/20 bg-amber-500/10 p-3 text-sm text-amber-200'>
-							<p className='font-medium'>Theme customization is available on paid plans.</p>
-							<a href='/settings/subscription' className='mt-2 inline-block text-xs font-semibold text-amber-300 underline underline-offset-4'>Upgrade to unlock presets</a>
+						<div className='flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4'>
+							<p className='text-sm text-[#C9C6BF]'>Colour themes come with Pro Lite and Pro Plus.</p>
+							<Link href='/settings/subscription' className={PRIMARY}>See plans</Link>
 						</div>
 					)}
 
 					{!themeLocked && (
 						<div>
-							<h3 className='text-sm font-medium text-white/80 mb-2'>Preset Themes</h3>
+							<h3 className='mb-2 text-sm font-medium text-[#C9C6BF]'>Ready-made themes</h3>
 							<div className='grid grid-cols-3 gap-2'>
 								{presets.map(({ name, theme: presetTheme }) => {
 									const active = theme.primary === presetTheme.primary;
 									return (
 										<button
+											type='button'
 											key={name}
 											onClick={() => setTheme(presetTheme)}
-											className={`rounded-lg border px-3 py-2 text-sm font-medium transition-all ${active ? 'border-sky-400 bg-sky-500/10 text-white' : 'border-white/10 text-white/70 hover:bg-white/10'}`}
+											className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 text-sm font-medium transition-all ${active ? 'border-cp-primary bg-cp-primary/10 text-white' : 'border-white/10 text-white/70 hover:bg-white/10'}`}
 										>
+											<span className='h-3 w-3 rounded-full' style={{ background: presetTheme.primary }} aria-hidden />
 											{name}
 										</button>
 									);
@@ -307,7 +308,7 @@ export default function ConnectConfigClient({
 					{themeLevel === 'full' && (
 						<>
 							<div className='flex items-center justify-between'>
-								<Label className='text-sm'>Dark Mode</Label>
+								<Label className='text-sm'>Dark card</Label>
 								<Switch
 									checked={theme.mode === 'dark'}
 									onCheckedChange={(checked) => setTheme((t) => ({ ...t, mode: checked ? 'dark' : 'light' }))
@@ -315,19 +316,19 @@ export default function ConnectConfigClient({
 								/>
 							</div>
 							<div className='flex items-center justify-between'>
-								<Label className='text-sm'>Primary Color</Label>
+								<Label className='text-sm'>Main colour</Label>
 								<input
-									title='Primary Color'
+									title='Main colour'
 									type='color'
 									value={theme.primary}
 									onChange={(e) => setTheme((t) => ({ ...t, primary: e.target.value }))}
-									className='h-8 w-8 rounded-lg border border-white/20 cursor-pointer bg-transparent'
+									className='h-9 w-9 cursor-pointer rounded-lg border border-white/20 bg-transparent'
 								/>
 							</div>
 							<div className='flex items-center justify-between'>
-								<Label className='text-sm'>Accent Color</Label>
+								<Label className='text-sm'>Second colour</Label>
 								<input
-									title='Accent Color'
+									title='Second colour'
 									type='color'
 									value={theme.accent}
 									onChange={(e) => setTheme((t) => ({ ...t, accent: e.target.value }))}
@@ -340,16 +341,17 @@ export default function ConnectConfigClient({
 			</section>
 
 			{/* Save */}
-			<Button
+			<button
+				type='button'
 				onClick={handleSave}
 				disabled={saving}
-				className='w-full rounded-full bg-sky-600 hover:bg-sky-700 text-white'
+				className={`${PRIMARY} w-full`}
 			>
 				{saving ?
-					<Loader2 className='h-4 w-4 animate-spin mr-2' />
-				:	<Save className='h-4 w-4 mr-2' />}
-				Save Configuration
-			</Button>
+					<Loader2 className='h-4 w-4 animate-spin' />
+				:	<Save className='h-4 w-4' />}
+				Save changes
+			</button>
 		</div>
 	);
 }
