@@ -10,7 +10,7 @@ import { isActive, navGroups, type NavItem } from "../nav-config";
 
 const ITEMS: NavItem[] = [
   { label: "Home", href: "/dashboard", icon: LayoutDashboard },
-  { label: "My card", href: "/connect/links", icon: CreditCard },
+  { label: "My card", href: "/content", icon: CreditCard },
   { label: "Contacts", href: "/contacts", icon: Contact2 },
   { label: "Wallet", href: "/wallet", icon: Wallet },
 ];

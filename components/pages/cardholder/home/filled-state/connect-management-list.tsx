@@ -12,7 +12,7 @@ export default function ConnectManagementList({
   title = "Connect management",
   subtitle = "Add links that will be accessible when your cards are scanned",
   rows,
-  href = "/connect/links",
+  href = "/content",
 }: {
   title?: string;
   subtitle?: string;

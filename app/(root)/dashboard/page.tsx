@@ -153,7 +153,7 @@ export default async function DashboardPage({
             ) : (
               <AddSlugDialog />
             )}
-            <Link href="/connect/links" className="flex min-h-11 items-center gap-2 rounded-full border border-white/28 px-5 text-sm font-medium hover:bg-white/5">
+            <Link href="/content" className="flex min-h-11 items-center gap-2 rounded-full border border-white/28 px-5 text-sm font-medium hover:bg-white/5">
               <Plus className="size-4" />
               Add to my card
             </Link>
@@ -190,8 +190,8 @@ export default async function DashboardPage({
             <Checklist
               steps={[
                 { label: "Add a profile photo", href: profileId ? `/settings/account/edit/${profileId}` : "/profiles", done: !!connectProfile?.profilePhoto },
-                { label: "Add 3 links", href: "/connect/links/links", done: linkCount >= 3 },
-                { label: "Add a social account", href: "/connect/links/socials", done: socialCount > 0 },
+                { label: "Add 3 links", href: "/content/links", done: linkCount >= 3 },
+                { label: "Add a social account", href: "/content/socials", done: socialCount > 0 },
                 { label: "Pair your NFC card", href: "/wearables", done: hasDevices },
                 { label: "Turn on wallet payments", href: "/bvn", done: wallet?.kycStatus === "BVN_VERIFIED" },
               ]}

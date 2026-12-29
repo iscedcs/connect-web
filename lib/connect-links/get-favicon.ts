@@ -1,3 +1,5 @@
+import { ICONS } from "@/lib/const";
+
 export function getFaviconFromUrl(url: string, size: number = 64) {
   try {
     const hostname = new URL(url).hostname;
@@ -14,4 +16,9 @@ export function getFileType(url: string) {
   if (url.match(/\.(png|jpg|jpeg|webp)$/i)) return "image";
   if (url.match(/\.(doc|docx)$/i)) return "document";
   return "other";
+}
+
+/** The icon visitors see beside a link: the website's own, else a plain link mark. */
+export function linkIcon(url: string) {
+  return /^https?:\/\//i.test(url) ? getFaviconFromUrl(url) : ICONS.link;
 }

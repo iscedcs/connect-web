@@ -25,7 +25,7 @@ export default function ConnectManagementWrapper({
           iconSrc: "/assets/Vector.svg",
           title: "Contact Card",
           subtitle: "Your personal contact info",
-          href: "/connect/links/contact",
+          href: "/content/contact",
         });
 
       // LINKS
@@ -35,7 +35,7 @@ export default function ConnectManagementWrapper({
           iconSrc: "/assets/336333cb08daaa72b8ac20c655e5f8de719c62f0.png",
           title: "Links",
           subtitle: "Your external links",
-          href: "/connect/links/links",
+          href: "/content/links",
         });
 
       // SOCIALS
@@ -45,7 +45,7 @@ export default function ConnectManagementWrapper({
           iconSrc: "/assets/entypo_email.svg",
           title: "Social Profiles",
           subtitle: "Your social media links",
-          href: "/connect/links/socials",
+          href: "/content/socials",
         });
 
       // VIDEOS
@@ -55,7 +55,7 @@ export default function ConnectManagementWrapper({
           iconSrc: "/assets/logos_youtube-icon.svg",
           title: "YouTube",
           subtitle: "Your YouTube videos",
-          href: "/connect/links/videos",
+          href: "/content/videos",
         });
 
       // FILES
@@ -65,7 +65,7 @@ export default function ConnectManagementWrapper({
           iconSrc: "/assets/bi_filetype-pdf.svg",
           title: "Files",
           subtitle: "Your file uploads",
-          href: "/connect/links/files",
+          href: "/content/files",
         });
 
       // FORMS
@@ -75,7 +75,7 @@ export default function ConnectManagementWrapper({
           iconSrc: "/assets/forms_2020q4_48dp.png",
           title: "Forms",
           subtitle: "Custom forms you created",
-          href: "/connect/links/forms",
+          href: "/content/forms",
         });
 
       // MEETINGS
@@ -85,7 +85,7 @@ export default function ConnectManagementWrapper({
           iconSrc: "/assets/Ellipse9.svg",
           title: "Calendly / Meetings",
           subtitle: "Your meeting schedules",
-          href: "/connect/links/meetings",
+          href: "/content/meetings",
         });
 
       // SPOTIFY
@@ -95,7 +95,7 @@ export default function ConnectManagementWrapper({
           iconSrc: "/assets/logos_spotify-icon.svg",
           title: "Spotify",
           subtitle: "Your Spotify profile",
-          href: "/connect/links/spotify",
+          href: "/content/spotify",
         });
       //APPOINTMENTS
       if (initialModules.appointments?.appointments?.length)
@@ -104,7 +104,7 @@ export default function ConnectManagementWrapper({
           iconSrc: "/assets/calendar_5264073.png",
           title: "Appointment",
           subtitle: "Your appointment bookings",
-          href: "/connect/links/appointments",
+          href: "/content/appointments",
         });
 
       setRows(preparedRows);

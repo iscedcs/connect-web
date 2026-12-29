@@ -23,6 +23,7 @@ export const protectedRoutes = [
   "/dashboard",
   "/bvn",
   "/connect",
+  "/content",
   "/devices",
   "/otp",
   "/profiles",

@@ -62,7 +62,7 @@ export default function ConnectManagement() {
       </div>
 
       <div className="mt-5">
-        <Link href="/connect/links">
+        <Link href="/content">
           <Button variant="secondary" className="rounded-full px-6">
             Add links
           </Button>

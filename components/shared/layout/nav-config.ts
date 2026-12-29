@@ -26,7 +26,7 @@ export function navGroups(slug?: string | null): NavGroup[] {
       label: "My card",
       items: [
         { label: "My cards", href: "/profiles", icon: Contact, exact: true },
-        { label: "Card content", href: "/connect/links", icon: LinkIcon },
+        { label: "Card content", href: "/content", icon: LinkIcon },
         { label: "Look & layout", href: "/settings/connect-config", icon: Layers },
         ...(slug
           ? [{ label: "Share & QR", href: `/profiles/${slug}/preview`, icon: QrCode }]
