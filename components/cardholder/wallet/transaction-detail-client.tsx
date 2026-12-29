@@ -1,5 +1,7 @@
 'use client';
 
+import { GHOST, PANEL } from '@/components/cardholder/page-title';
+import WalletFrame from './wallet-frame';
 import { useRouter } from 'next/navigation';
 import {
 	ArrowLeft,
@@ -22,7 +24,7 @@ function statusIcon(status: string) {
 			return (
 				<CheckCircle2
 					size={40}
-					className='text-green-400'
+					className='text-cp-success'
 				/>
 			);
 		case 'PENDING':
@@ -60,7 +62,7 @@ function statusIcon(status: string) {
 function statusColor(status: string) {
 	switch (status) {
 		case 'COMPLETED':
-			return 'text-green-400';
+			return 'text-cp-success';
 		case 'PENDING':
 		case 'PROCESSING':
 			return 'text-yellow-400';
@@ -105,8 +107,8 @@ function DetailRow({
 }) {
 	if (!value) return null;
 	return (
-		<div className='flex items-start justify-between py-3 border-b border-white/5 last:border-b-0'>
-			<span className='text-sm text-white/50'>{label}</span>
+		<div className='flex items-start justify-between py-3 border-b border-white/8 last:border-b-0'>
+			<span className='text-sm text-[#9A9A9A]'>{label}</span>
 			<span
 				className={cn(
 					'text-sm text-right max-w-[55%] break-all',
@@ -130,28 +132,23 @@ export default function TransactionDetailClient({
 	const prefix = tx.flow === 'CREDIT' ? '+' : '-';
 
 	return (
-		<div className='min-h-screen bg-black text-white'>
-			{/* Header */}
-			<div className='flex items-center gap-3 px-4 pt-6 pb-2'>
-				<button
-					title='back'
-					onClick={() => router.back()}
-					className='text-white'
-				>
-					<ArrowLeft size={20} />
+		<WalletFrame
+			narrow
+			title='Payment details'
+			actions={
+				<button onClick={() => router.back()} className={GHOST}>
+					<ArrowLeft className='h-4 w-4' />
+					Back
 				</button>
-				<h1 className='text-lg font-semibold'>Transaction Details</h1>
-			</div>
-
+			}
+		>
 			{/* Status + Amount hero */}
-			<div className='flex flex-col items-center pt-6 pb-8'>
+			<div className={`${PANEL} flex flex-col items-center px-5 py-8`}>
 				{statusIcon(tx.status)}
 				<p
 					className={cn(
-						'text-3xl font-bold mt-3',
-						tx.flow === 'CREDIT' ?
-							'text-green-300'
-						:	'text-red-300',
+						'mt-3 font-mono text-4xl font-bold tracking-[-0.03em]',
+						tx.flow === 'CREDIT' ? 'text-cp-success' : 'text-[#F5F3EE]',
 					)}
 				>
 					{prefix}
@@ -168,7 +165,7 @@ export default function TransactionDetailClient({
 			</div>
 
 			{/* Details card */}
-			<div className='mx-4 rounded-2xl bg-neutral-900 px-4 py-1'>
+			<div className={`${PANEL} px-5 py-1`}>
 				<DetailRow
 					label='Description'
 					value={tx.description || formatType(tx.type)}
@@ -206,7 +203,7 @@ export default function TransactionDetailClient({
 				)}
 				{tx.sourceReference && (
 					<DetailRow
-						label='Source Ref'
+						label='Source reference'
 						value={tx.sourceReference}
 						className='font-mono text-xs'
 					/>
@@ -214,18 +211,17 @@ export default function TransactionDetailClient({
 			</div>
 
 			{/* Balance info */}
-			<div className='mx-4 mt-4 rounded-2xl bg-neutral-900 px-4 py-1'>
+			<div className={`${PANEL} px-5 py-1`}>
 				<DetailRow
-					label='Balance Before'
+					label='Balance before'
 					value={formatNaira(tx.balanceBefore)}
 				/>
 				<DetailRow
-					label='Balance After'
+					label='Balance after'
 					value={formatNaira(tx.balanceAfter)}
 				/>
 			</div>
 
-			<div className='h-8' />
-		</div>
+		</WalletFrame>
 	);
 }

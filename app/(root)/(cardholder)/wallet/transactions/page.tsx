@@ -4,7 +4,7 @@ import { getWalletStatus, getTransactions } from '@/lib/services/wallet';
 import AllTransactionsClient from '@/components/cardholder/wallet/all-transactions-client';
 
 export const metadata = {
-	title: 'All Transactions — ISCE Wallet',
+	title: 'Transactions — LYNCON wallet',
 };
 
 export default async function AllTransactionsPage({

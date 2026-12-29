@@ -33,7 +33,7 @@ export default async function EmptyWalletPage() {
 		<WalletEmptyState
 			balance={balance}
 			accountNumber={accountNumber || 'No account'}
-			accountLabel='Wallet account details'
+			accountLabel='Account details'
 		/>
 	);
 }
