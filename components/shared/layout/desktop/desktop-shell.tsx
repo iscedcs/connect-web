@@ -1,47 +1,35 @@
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import type { ShellData } from "@/lib/services/shell-data";
+import { Geist_Mono, Inter_Tight } from "next/font/google";
 import DesktopNavbar from "./desktop-navbar";
 import DesktopSidebar from "./desktop-sidebar";
 
-interface ConnectDesktopShellProps {
-  children: React.ReactNode;
-  user: UserInfo | null;
-}
+const sans = Inter_Tight({ subsets: ["latin"] });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 /**
- * Desktop shell — wraps all protected cardholder routes.
- *
- * Layout:
- *   - lg+: sidebar (left) + inset with topbar + scrollable main
- *   - <lg: transparent pass-through (mobile layout handled per-page)
- *
- * The max-w-md mobile constraint lives inside each page's
- * content area, NOT here, so desktop gets full-width.
+ * Shell for the signed-in pages.
+ *   - lg+: 260px menu and the page together in one centred block (up to 1440px);
+ *          the whole window scrolls, with the menu and header held in place
+ *   - <lg: just the page (the mobile bar is added by the layout)
  */
 export default function ConnectDesktopShell({
   children,
-  user,
-}: ConnectDesktopShellProps) {
+  shell,
+}: {
+  children: React.ReactNode;
+  shell: ShellData;
+}) {
   return (
-    <SidebarProvider>
-      <div className="flex h-svh w-full overflow-hidden">
-        {/* Sidebar — desktop only */}
-        <div className="hidden lg:block">
-          <DesktopSidebar user={user} />
-        </div>
-
-        {/* Main area */}
-        <SidebarInset className="flex flex-1 flex-col overflow-hidden min-w-0">
-          {/* Top navbar — desktop only */}
-          <div className="hidden lg:block">
-            <DesktopNavbar user={user} />
+    <div className={`${sans.className} ${mono.variable} h-svh w-full overflow-y-auto overflow-x-hidden bg-[#0B0B0B] [color-scheme:dark]`}>
+      <div className="mx-auto flex min-h-full w-full max-w-[1440px] min-[1441px]:border-x min-[1441px]:border-white/8">
+        <DesktopSidebar shell={shell} />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="sticky top-0 z-30 hidden lg:block">
+            <DesktopNavbar shell={shell} />
           </div>
-
-          {/* Scrollable content */}
-          <main className="flex-1 overflow-y-auto w-full relative">
-            {children}
-          </main>
-        </SidebarInset>
+          <main className="relative w-full flex-1">{children}</main>
+        </div>
       </div>
-    </SidebarProvider>
+    </div>
   );
 }
