@@ -77,6 +77,8 @@ const contacts: SectionConfig = {
   paths: { all: URLS.profile_contact.all, add: URLS.profile_contact.add, update: URLS.profile_contact.update, delete: URLS.profile_contact.delete, restore: URLS.profile_contact.restore, visible: URLS.profile_contact.visible, showAll: URLS.profile_contact.all_visible },
   row: (i) => ({ title: i.phone_number, sub: i.label || "Phone", href: `tel:${i.phone_number}`, icon: <Phone className="size-4" />, badge: i.is_primary ? "Primary" : undefined }),
   star: { path: URLS.profile_contact.primary, active: (i) => Boolean(i.is_primary), label: "Make primary", done: "Primary number changed" },
+  // Hiding or deleting the primary number passes the role to the oldest one shown.
+  alsoChanged: (data) => data?.new_main && `${data.new_main.phone_number} is now your primary number`,
   form: {
     fields: [
       { name: "label", label: "Label", placeholder: "e.g. Office" },

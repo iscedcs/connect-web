@@ -2,10 +2,11 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
   AtSign, CalendarCheck, CalendarDays, ChevronRight, Eye, FileText, FolderOpen,
-  Layers, Link as LinkIcon, Music2, ShoppingBag, Users, Video,
+  Layers, Link as LinkIcon, Music2, ShoppingBag, Sparkles, Users, Video,
 } from "lucide-react";
 import { getAuthInfo } from "@/actions/auth";
 import ContentHeader from "@/components/cardholder/connect/content-header";
+import { aiConnectorUrl } from "@/lib/ai/config";
 import { getConnectModules } from "@/lib/services/connect-modules";
 import { getDefaultProfile } from "@/lib/services/default-profile";
 
@@ -61,6 +62,16 @@ export default async function CardContentPage() {
           </>
         }
       />
+      {profile && aiConnectorUrl() && (
+        <Link
+          href="/settings/ai-assistants#fill-card"
+          className="flex min-h-11 items-center gap-3 rounded-[20px] border border-white/10 bg-[#131313] px-5 py-3.5 text-sm hover:border-white/24"
+        >
+          <Sparkles className="size-5 shrink-0 text-cp-primary" />
+          <span className="flex-1">Already use Claude or ChatGPT? Let it fill in your card.</span>
+          <ChevronRight className="size-5 shrink-0 text-[#6B6B6B]" />
+        </Link>
+      )}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {sections.map((s) => (
           <Link

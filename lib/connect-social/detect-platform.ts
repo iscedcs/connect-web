@@ -140,6 +140,39 @@ export function detectPlatformFromUrl(url: string): string | null {
 	return null;
 }
 
+/** Where a handle lives on each platform. */
+const HANDLE_ADDRESS: Record<string, string> = {
+	instagram: 'https://instagram.com/',
+	facebook: 'https://facebook.com/',
+	twitter: 'https://x.com/',
+	x: 'https://x.com/',
+	'x (twitter)': 'https://x.com/',
+	linkedin: 'https://www.linkedin.com/in/',
+	tiktok: 'https://www.tiktok.com/@',
+	youtube: 'https://www.youtube.com/@',
+	snapchat: 'https://www.snapchat.com/add/',
+	telegram: 'https://t.me/',
+	pinterest: 'https://www.pinterest.com/',
+	reddit: 'https://www.reddit.com/user/',
+	github: 'https://github.com/',
+	threads: 'https://www.threads.net/@',
+	behance: 'https://www.behance.net/',
+	medium: 'https://medium.com/@',
+};
+
+/**
+ * The full address for a saved handle such as "@ada.designs", or null when the
+ * value is not a handle. A dot in a handle must not turn it into a website.
+ */
+function handleToAddress(platform?: string, value?: string): string | null {
+	const base = HANDLE_ADDRESS[platform?.trim().toLowerCase() ?? ''];
+	const match = value?.trim().match(/^(@?)([\w.-]+)$/);
+	if (!base || !match) return null;
+	// "instagram.com" without an @ is an address, not a handle.
+	if (!match[1] && detectPlatformFromUrl(match[2])) return null;
+	return base + match[2];
+}
+
 /**
  * Get platform info from social item
  */
@@ -149,7 +182,8 @@ export function getPlatformInfo(social: {
 	username?: string;
 	icon?: string;
 }): PlatformInfo {
-	const { platform, url, username } = social;
+	const { platform, username } = social;
+	const url = handleToAddress(platform, social.url) ?? social.url;
 
 	// First try to detect from URL
 	const detectedPlatform = url ? detectPlatformFromUrl(url) : null;
