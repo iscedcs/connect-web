@@ -22,10 +22,23 @@ export class AiApiError extends Error {
 	}
 }
 
+/** What a request would change. Missing on a server that only sends the words. */
+export type HeldActionDetails =
+	| { kind: 'main_phone'; from: string | null; to: string }
+	| { kind: 'delete_card'; links: number; socials: number; videos: number; phones: number }
+	| {
+			kind: 'remove_device';
+			deviceId: string;
+			name: string | null;
+			device: 'card' | 'wristband' | 'sticker' | null;
+			pairedAt: string;
+	  };
+
 /** Something an assistant asked to do that waits for the person. */
 export interface HeldAction {
 	id: string;
 	action: string;
+	details?: HeldActionDetails | null;
 	profileId: string | null;
 	connectionId: string;
 	createdAt: string;
@@ -34,7 +47,10 @@ export interface HeldAction {
 
 export interface AiActivityItem {
 	id: string;
+	connectionId?: string;
 	app: string | null;
+	/** The card's name, kept after the card is deleted. */
+	card?: string | null;
 	method: string;
 	route: string;
 	profileId: string | null;
@@ -80,19 +96,29 @@ const connect = <T>(path: string, init?: RequestInit) => call<T>(CONNECT_API_URL
 const signIn = <T>(path: string, init?: RequestInit) => call<T>(AUTH_API_URL, path, init);
 
 export const getWaitingApprovals = () => connect<HeldAction[]>('/ai/held-actions');
-export const getAiActivity = () => connect<AiActivityItem[]>('/ai/activity');
+export const getAiActivity = () => connect<AiActivityItem[]>('/ai/activity?changes=true');
 export const getAiSettings = () => connect<{ aiEnabled: boolean }>('/ai/settings');
 export const decideApproval = (id: string, approve: boolean) =>
 	connect(`/ai/held-actions/${id}/${approve ? 'approve' : 'refuse'}`, { method: 'POST' });
 export const setAiEnabled = (aiEnabled: boolean) =>
 	connect('/ai/settings', { method: 'PUT', body: JSON.stringify({ aiEnabled }) });
 
-/** Cards, so activity and approvals can name the card. */
-export async function getCardNames(): Promise<Record<string, string>> {
-	const answer = await connect<{ data?: { profiles?: Array<{ id: string; name: string }> } }>(
-		'/profiles/all?per_page=50',
+export interface CardBrief {
+	name: string;
+	position: string | null;
+	location: string | null;
+	profilePhoto: string | null;
+}
+
+/** The person's cards by id, so approvals and activity can show which one. */
+export async function getCards(): Promise<Record<string, CardBrief>> {
+	const answer = await connect<{ data?: { profiles?: Array<CardBrief & { id: string }> } }>('/profiles/all?per_page=50');
+	return Object.fromEntries(
+		(answer.data?.profiles ?? []).map(({ id, name, position, location, profilePhoto }) => [
+			id,
+			{ name, position, location, profilePhoto },
+		]),
 	);
-	return Object.fromEntries((answer.data?.profiles ?? []).map((p) => [p.id, p.name]));
 }
 
 /** Apps connected to LYNCON, with what the person allowed each. */

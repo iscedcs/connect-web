@@ -47,6 +47,7 @@ const ROUTE_LABELS: Record<string, string> = {
   settings: "Settings",
   account: "Account Settings",
   "connect-config": "Look & layout",
+  "ai-assistants": "AI assistants",
   notifications: "Notifications",
   support: "Support",
   devices: "Devices",
