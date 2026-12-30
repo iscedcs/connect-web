@@ -9,7 +9,7 @@ import {
 import WalletHistoryList, {
 	type WalletTxn,
 } from '@/components/cardholder/wallet/wallet-history-list';
-import { txWhen } from '@/components/cardholder/wallet/wallet-frame';
+import { txWhen } from '@/components/cardholder/wallet/tx-when';
 import WalletEmptyState from '@/components/cardholder/wallet/empty-wallet-state';
 import WalletSetupClient from '@/components/cardholder/wallet/wallet-setup-client';
 import AccountNumberNotice from '@/components/cardholder/wallet/account-number-notice';

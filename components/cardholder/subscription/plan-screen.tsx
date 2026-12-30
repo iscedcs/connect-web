@@ -18,6 +18,7 @@ import { csrfFetch } from "@/lib/csrf-client";
 import {
   accessEndsAt,
   formatLimit,
+  type LimitValue,
   formatNaira,
   formatPrice,
   formatStorage,
@@ -175,29 +176,34 @@ function formatDate(iso: string | null): string | null {
   });
 }
 
+/** "1 video", "3 videos", "Unlimited videos". */
+function counted(value: LimitValue, noun: string): string {
+  return `${formatLimit(value)} ${noun}${value === 1 ? "" : "s"}`;
+}
+
 /** The handful of limits worth showing on a plan card, in display order. */
 function headlineFeatures(
   limits: PlanLimits,
 ): { label: string; on: boolean }[] {
   return [
     {
-      label: `${formatLimit(limits.profiles)} profile${limits.profiles === 1 ? "" : "s"}`,
+      label: counted(limits.profiles, "profile"),
       on: true,
     },
     {
-      label: `${formatLimit(limits.socialLinks)} social links`,
+      label: counted(limits.socialLinks, "social link"),
       on: !isNone(limits.socialLinks),
     },
     {
-      label: `${formatLimit(limits.videos)} videos`,
+      label: counted(limits.videos, "video"),
       on: !isNone(limits.videos),
     },
     {
-      label: `${formatLimit(limits.files)} files · ${formatStorage(limits.storageBytes)}`,
+      label: `${counted(limits.files, "file")} · ${formatStorage(limits.storageBytes)}`,
       on: !isNone(limits.files),
     },
     {
-      label: `${formatLimit(limits.customForms)} custom forms`,
+      label: counted(limits.customForms, "custom form"),
       on: !isNone(limits.customForms),
     },
     {
@@ -426,9 +432,29 @@ export default function PlanScreen({
     startTransition(() => router.refresh());
   }
 
-  async function post(path: string, body?: unknown) {
+  const [savingRenew, setSavingRenew] = useState(false);
+
+  async function toggleAutoRenew(enabled: boolean) {
+    setSavingRenew(true);
+    setNotice(null);
+    try {
+      const result = await post("/api/subscriptions/auto-renew", { enabled }, "PATCH");
+      setNotice(
+        result.success
+          ? { kind: "ok", text: result.message || "Saved" }
+          : { kind: "err", text: result.message || "Could not save" },
+      );
+      if (result.success) refresh();
+    } catch {
+      setNotice({ kind: "err", text: "Could not save. Please try again." });
+    } finally {
+      setSavingRenew(false);
+    }
+  }
+
+  async function post(path: string, body?: unknown, method = "POST") {
     const res = await csrfFetch(path, {
-      method: "POST",
+      method,
       headers: body ? { "Content-Type": "application/json" } : undefined,
       body: body ? JSON.stringify(body) : undefined,
     });
@@ -798,6 +824,23 @@ export default function PlanScreen({
                       : `Paid until ${formatDate(endsAt)}. It won't renew by itself.`}
               </p>
             )}
+
+            {isPaidPlan &&
+              subscription.status !== "CANCELLED" &&
+              subscription.canAutoRenew !== undefined &&
+              (subscription.autoRenew || subscription.canAutoRenew) && (
+                <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm text-[#C9C6BF]">
+                  Renew automatically each month
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={Boolean(subscription.autoRenew)}
+                    disabled={savingRenew}
+                    onChange={(e) => toggleAutoRenew(e.target.checked)}
+                    className="h-5 w-5 accent-[#38BDF8]"
+                  />
+                </label>
+              )}
 
             {isLapsed && (
               <div className="flex items-start gap-2 rounded-lg bg-amber-500/10 border border-amber-500/20 px-3 py-2">

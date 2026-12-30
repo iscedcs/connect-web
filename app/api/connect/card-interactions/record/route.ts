@@ -1,4 +1,5 @@
 import { BASE_URLS, URLS } from '@/lib/const';
+import { visitorCountry } from '@/lib/visitor-country';
 
 /**
  * Public proxy for recording card interactions (no auth required).
@@ -20,7 +21,8 @@ export async function POST(req: Request) {
 			'Content-Type': 'application/json',
 			Accept: 'application/json',
 		},
-		body: JSON.stringify(payload),
+		// The country comes from this server, never from what the browser sent.
+		body: JSON.stringify({ ...payload, country: visitorCountry(req.headers) }),
 	});
 
 	const body = await res.text();

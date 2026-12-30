@@ -13,6 +13,8 @@ export interface CardInteraction {
 	method: ScanType;
 	deviceType?: string | null;
 	referrer?: string | null;
+	/** Two-letter code; null or missing when it was not known. */
+	country?: string | null;
 	createdAt: string;
 	updatedAt: string;
 }

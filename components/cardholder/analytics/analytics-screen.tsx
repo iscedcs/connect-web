@@ -60,6 +60,17 @@ async function fetchAll(accessToken: string, start: number, end: number) {
   return { items, capped: pages > MAX_PAGES };
 }
 
+const regions = new Intl.DisplayNames(["en"], { type: "region" });
+
+function countryName(code?: string | null) {
+  if (!code) return "Not known";
+  try {
+    return regions.of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
 /** `yyyy-mm-dd` in Lagos, for the date inputs. */
 const inputDate = (t: number) => new Date(t + 60 * 60 * 1000).toISOString().slice(0, 10);
 
@@ -166,17 +177,28 @@ export default function AnalyticsScreen({
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5);
 
+  // Shown only once some view has a country; the rest are counted as not known.
+  const countries = items.some((i) => i.country)
+    ? [...items.reduce((m, i) => {
+        const name = countryName(i.country);
+        return m.set(name, (m.get(name) ?? 0) + 1);
+      }, new Map<string, number>())]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+    : [];
+
   function report() {
     download(
       `lyncon-analytics-${inputDate(data!.start)}-to-${inputDate(data!.end)}.csv`,
       "text/csv;charset=utf-8",
       csv([
-        ["Date and time (Lagos)", "How", "Device", "Came from"],
+        ["Date and time (Lagos)", "How", "Device", "Came from", "Country"],
         ...items.map((i) => [
           dateTime(i.createdAt),
           i.method === "TAP" ? "NFC tap" : "QR scan",
           i.deviceType,
           i.referrer,
+          i.country ? countryName(i.country) : "",
         ]),
       ]),
     );
@@ -284,6 +306,15 @@ export default function AnalyticsScreen({
           </section>
         </div>
 
+        {countries.length > 0 && (
+          <section className={`${PANEL} flex flex-col gap-4 p-5`}>
+            <h2 className="text-lg font-semibold">Where they were</h2>
+            {countries.map(([name, n]) => (
+              <Meter key={name} label={name} value={n} total={items.length} />
+            ))}
+          </section>
+        )}
+
         <dl className="grid gap-3 sm:grid-cols-2">
           <Tile label="Busiest day" value={peak.day} />
           <Tile label="Busiest time" value={peak.time} />
@@ -312,7 +343,7 @@ export default function AnalyticsScreen({
                   <span className="min-w-0">
                     <span className="block text-sm font-medium">{i.method === "TAP" ? "NFC tap" : "QR scan"}</span>
                     <span className="block truncate text-xs text-[#9A9A9A]">
-                      {[dateTime(i.createdAt), i.deviceType].filter(Boolean).join(" · ")}
+                      {[dateTime(i.createdAt), i.deviceType, i.country && countryName(i.country)].filter(Boolean).join(" · ")}
                     </span>
                   </span>
                   <button type="button" onClick={() => remove(i.id)} onBlur={() => setRemoving(null)}

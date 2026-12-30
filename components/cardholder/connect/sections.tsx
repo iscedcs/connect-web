@@ -8,7 +8,7 @@ import { URLS } from "@/lib/const";
 import { uploadAsset } from "@/lib/client-upload";
 import { generateChecksum } from "@/lib/spaces/checksum";
 import { fetchSpotifyMetadata } from "@/lib/autofetch-metadata";
-import { getFaviconFromUrl } from "@/lib/connect-links/get-favicon";
+import { getFaviconFromUrl, linkPicture } from "@/lib/connect-links/get-favicon";
 import { detectAppointmentProvider } from "@/lib/connect-appointments/detect-provider";
 import { detectMeetingProvider, providerLabel } from "@/lib/connect-meetings/providers";
 import { autoLabel, detectSocialPlatform } from "@/lib/connect-social/detect-provider";
@@ -32,14 +32,38 @@ const links: SectionConfig = {
   addLabel: "Add a link",
   listKey: "links",
   paths: { all: URLS.links.all, add: URLS.links.add, update: URLS.links.update, delete: URLS.links.delete, restore: URLS.links.restore, visible: URLS.links.visible, showAll: URLS.links.all_visible, reorder: URLS.links.reorder },
-  row: (i) => ({ title: i.title, sub: bareUrl(i.url), href: i.url, icon: <SiteIcon url={i.url} fallback={<LinkIcon className="size-4" />} /> }),
+  row: (i) => {
+    const picture = linkPicture(i.image);
+    const taps: number | undefined = i.clicksThisMonth;
+    return {
+      title: i.title,
+      sub: bareUrl(i.url),
+      href: i.url,
+      // eslint-disable-next-line @next/next/no-img-element
+      icon: picture ? <img src={picture} alt="" className="size-full object-cover" /> : <SiteIcon url={i.url} fallback={<LinkIcon className="size-4" />} />,
+      note: taps === undefined ? undefined : `${taps} ${taps === 1 ? "tap" : "taps"} this month`,
+    };
+  },
   form: {
-    fields: [{ name: "title", label: "Title", placeholder: "e.g. My website" }, URL_FIELD],
-    values: (i) => ({ title: i?.title ?? "", url: i?.url ?? "" }),
-    body: (v, { item, count, visible }) =>
-      !v.title.trim() || !v.url.trim()
-        ? "Add a title and a link"
-        : { title: v.title.trim(), url: toHttps(v.url), is_visible: visible, ...(item ? {} : { image: "globe", order: count + 1 }) },
+    fields: [
+      { name: "title", label: "Title", placeholder: "e.g. My website" },
+      URL_FIELD,
+      { name: "image", label: "Picture (optional)", type: "picture", hint: "Shown on your card instead of the website's icon." },
+    ],
+    values: (i) => ({ title: i?.title ?? "", url: i?.url ?? "", image: linkPicture(i?.image) ?? "" }),
+    body: async (v, { item, count, visible, file }) => {
+      if (!v.title.trim() || !v.url.trim()) return "Add a title and a link";
+      if (file && !file.type.startsWith("image/")) return "Choose an image for the picture";
+      const picture = file ? (await uploadAsset(file, "link-pictures")).url : null;
+      const removed = item && linkPicture(item.image) && !v.image;
+      return {
+        title: v.title.trim(),
+        url: toHttps(v.url),
+        is_visible: visible,
+        ...(item ? {} : { image: "globe", order: count + 1 }),
+        ...(picture ? { image: picture } : removed ? { image: "" } : {}),
+      };
+    },
   },
 };
 

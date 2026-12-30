@@ -25,6 +25,7 @@ import {
   whatsappNumber,
   type ReceivedContact,
 } from "./export";
+import AddContact from "./add-contact";
 
 const PANEL = "rounded-[20px] border border-white/10 bg-[#131313]";
 const PRIMARY =
@@ -190,9 +191,22 @@ export default function ContactsScreen({
             People who shared their details with you from your card.
           </p>
         </div>
-        <button type="button" className={GHOST} onClick={exportCsv} disabled={busy || locked || !stats?.totalContacts}>
-          <Download className="h-4 w-4" /> Export CSV
-        </button>
+        <div className="flex flex-wrap gap-2.5">
+          <AddContact
+            profileId={profileId}
+            accessToken={accessToken}
+            className={PRIMARY}
+            onAdded={() => {
+              setQuery("");
+              setPage(1);
+              load(1, "");
+              loadStats();
+            }}
+          />
+          <button type="button" className={GHOST} onClick={exportCsv} disabled={busy || locked || !stats?.totalContacts}>
+            <Download className="h-4 w-4" /> Export CSV
+          </button>
+        </div>
       </div>
 
       {locked && (
@@ -273,7 +287,7 @@ export default function ContactsScreen({
                   <span className="hidden truncate text-sm text-[#C9C6BF] lg:block">{c.email || "—"}</span>
                   <span className="hidden lg:block">
                     <span className="rounded-full border border-white/12 px-2.5 py-1 text-xs text-[#C9C6BF]">
-                      {c.contactProfile ? "On LYNCON" : "Guest"}
+                      {c.source === "ADDED_BY_OWNER" ? "Added by you" : c.contactProfile ? "On LYNCON" : "Guest"}
                     </span>
                   </span>
                   <span className="hidden text-sm text-[#9A9A9A] lg:block">{day(c.createdAt)}</span>
@@ -306,7 +320,10 @@ export default function ContactsScreen({
                 <div className="min-w-0">
                   <SheetTitle className="truncate text-xl font-bold text-[#F5F3EE]">{contactName(open)}</SheetTitle>
                   <SheetDescription className="text-sm text-[#9A9A9A]">
-                    {open.contactProfile ? "On LYNCON" : "Guest"} · shared {day(open.createdAt)}
+                    {open.source === "ADDED_BY_OWNER"
+                      ? "Added by you"
+                      : `${open.contactProfile ? "On LYNCON" : "Guest"} · shared`}{" "}
+                    {day(open.createdAt)}
                   </SheetDescription>
                 </div>
               </div>

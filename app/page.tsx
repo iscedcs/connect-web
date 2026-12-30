@@ -5,6 +5,7 @@ import { Metadata, Viewport } from 'next';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { headers } from 'next/headers';
+import { visitorCountry } from '@/lib/visitor-country';
 import { verifyToken } from '@/lib/verify-jwt';
 
 export const metadata: Metadata = {
@@ -53,6 +54,7 @@ export default async function HomePage({
 						deviceId: id,
 						deviceType: type || null,
 						referrer: referrer,
+						country: visitorCountry(headersList),
 						method: scan === '1' ? 'SCAN' : 'TAP',
 					}),
 				}).catch(() => {});

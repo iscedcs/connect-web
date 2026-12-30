@@ -151,7 +151,11 @@ export const URLS = {
     recent_recieved: "/api/profiles/{profileId}/contact/recent",
     stats_recieved: "/api/profiles/{profileId}/contact/stats",
   },
+  me: {
+    export: "/api/me/export",
+  },
   links: {
+    click: "/api/public/links/{id}/click",
     add: "/api/profiles/{profileId}/links/add",
     all: "/api/profiles/{profileId}/links/all",
     one: "/api/profiles/{profileId}/links/one/{id}",
@@ -385,6 +389,7 @@ export const URLS = {
     plan_limit: "/api/subscriptions/limits",
     choose_plan: "/api/subscriptions/select-plan",
     cancel_plan: "/api/subscriptions/cancel",
+    auto_renew: "/api/subscriptions/auto-renew",
     initiate_payment: "/api/subscriptions/initiate-payment",
     quote: "/api/subscriptions/quote/{planKey}",
     admin_plans: "/api/subscriptions/admin/plans",

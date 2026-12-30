@@ -22,7 +22,8 @@ export interface FieldSpec {
   label: string;
   placeholder?: string;
   hint?: string;
-  type?: "text" | "url" | "select" | "file" | "readonly";
+  /** A "picture" keeps the current address as its value and offers a new image. */
+  type?: "text" | "url" | "select" | "file" | "picture" | "readonly";
   options?: { value: string; label: string }[];
   /** Only asked when adding, or only when editing. */
   only?: "add" | "edit";
@@ -46,7 +47,7 @@ export interface SectionConfig {
   addLabel: string;
   listKey: string;
   paths: { all: string; add?: string; update?: string; delete: string; restore: string; visible: string; showAll: string; reorder?: string; destroy?: string };
-  row: (item: Raw) => { title: string; sub: string; href?: string; open?: string; icon: ReactNode; badge?: string };
+  row: (item: Raw) => { title: string; sub: string; href?: string; open?: string; icon: ReactNode; badge?: string; note?: string };
   /** A starred choice, such as the primary number or the featured video. */
   star?: { path: string; active: (item: Raw) => boolean; label: string; done: string; toggles?: boolean };
   form?: FormSpec;
@@ -404,6 +405,23 @@ export default function ContentSection({ config, accessToken, profileId }: { con
                           <option key={o.value} value={o.value}>{o.label}</option>
                         ))}
                       </select>
+                    ) : field.type === "picture" ? (
+                      <>
+                        {values[field.name] && !file && (
+                          <span className="flex items-center gap-3">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={values[field.name]} alt="" className="size-12 rounded-xl object-cover" />
+                            <button type="button" className={GHOST} onClick={() => change(field.name, "")}>Remove</button>
+                          </span>
+                        )}
+                        <input
+                          key={fileKey}
+                          type="file"
+                          accept="image/jpeg,image/png,image/gif,image/webp"
+                          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                          className="text-sm font-normal file:mr-3 file:min-h-9 file:rounded-full file:border file:border-white/28 file:bg-transparent file:px-3.5 file:text-[13px] file:font-medium file:text-[#F5F3EE]"
+                        />
+                      </>
                     ) : field.type === "file" ? (
                       <input
                         key={fileKey}
@@ -495,6 +513,7 @@ function Row({
         ) : (
           <span className="truncate text-[13px] text-[#9A9A9A]">{row.sub}</span>
         )}
+        {row.note && <span className="text-[13px] text-cp-primary">{row.note}</span>}
       </span>
       <span className="ml-auto flex items-center gap-2.5">
         <span className={`w-12 text-right text-[13px] ${shown ? "text-[#9A9A9A]" : "text-[#6B6B6B]"}`}>{shown ? "Shown" : "Hidden"}</span>

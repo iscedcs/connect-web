@@ -78,6 +78,8 @@ export interface MySubscription {
 	// Automatic renewal and trials (connect-nest's auto-renew change).
 	/** Whether the plan renews itself by charging the saved card or the wallet. */
 	autoRenew?: boolean;
+	/** Whether renewal can be switched on without paying again; absent on an older API. */
+	canAutoRenew?: boolean;
 	/** What automatic renewals charge, or null when it doesn't renew by itself. */
 	paymentMethod?: PaymentMethod | null;
 	/** e.g. "visa •••• 4081" for a card; null for the wallet. */

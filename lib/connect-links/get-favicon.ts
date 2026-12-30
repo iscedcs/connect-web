@@ -18,6 +18,11 @@ export function getFileType(url: string) {
   return "other";
 }
 
+/** The owner's own picture for a link, when there is one. */
+export function linkPicture(image?: string | null) {
+  return image && /^https:\/\//i.test(image) ? image : null;
+}
+
 /** The icon visitors see beside a link: the website's own, else a plain link mark. */
 export function linkIcon(url: string) {
   return /^https?:\/\//i.test(url) ? getFaviconFromUrl(url) : ICONS.link;

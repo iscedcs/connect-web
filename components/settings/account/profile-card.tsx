@@ -39,11 +39,13 @@ const ICON =
 export default function ProfileCard({
 	profile,
 	index,
+	devices,
 	accessToken,
 	onUpdated,
 }: {
 	profile: Profile;
 	index: number;
+	devices?: number;
 	accessToken: string;
 	onUpdated: () => Promise<void>;
 }) {
@@ -182,6 +184,7 @@ export default function ProfileCard({
 
 			<span className='text-[13px] text-[#9A9A9A]'>
 				{profile.viewsThisMonth?.toLocaleString() ?? '—'} {profile.viewsThisMonth === 1 ? 'view' : 'views'} this month
+				{devices !== undefined && ` · ${devices} ${devices === 1 ? 'device' : 'devices'} paired`}
 			</span>
 
 			<div className='mt-auto flex flex-wrap gap-2'>

@@ -75,7 +75,7 @@ export default async function ShareAndPreviewPage({
 				</h2>
 			</Screen>
 			<div className='overflow-hidden border-t border-white/10'>
-				<PublicCard profileData={profileData} mode='slug' id={slug} isScan={false} />
+				<PublicCard profileData={profileData} mode='slug' id={slug} isScan={false} preview />
 			</div>
 		</>
 	);

@@ -1,8 +1,11 @@
 import { getAuthInfo } from '@/actions/auth';
 import { getConnectProfile } from '@/lib/services/profile';
 import { getMySubscription } from '@/lib/services/subscription';
+import { getDeviceBindings } from '@/lib/services/device-profile';
+import { getMyTag } from '@/lib/services/tag';
 import { planSummary } from '@/lib/types/subscription';
 import { generateMetadata } from '@/lib/metadata';
+import DownloadData from '@/components/cardholder/settings/download-data';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { aiConnectorUrl } from '@/lib/ai/config';
@@ -42,10 +45,13 @@ export default async function SettingsPage() {
 	const authInfo = await getAuthInfo();
 	if ('error' in authInfo || authInfo.isExpired) redirect('/');
 
-	const [connectProfile, subscription] = await Promise.all([
+	const [connectProfile, subscription, tag, bindingsData] = await Promise.all([
 		getConnectProfile(),
 		getMySubscription(authInfo.accessToken),
+		getMyTag(authInfo.accessToken),
+		getDeviceBindings(authInfo.accessToken),
 	]);
+	const paired = bindingsData ? new Set(bindingsData.bindings.map((b) => b.deviceId)).size : null;
 	const user = authInfo.user;
 	const name =
 		connectProfile?.name ||
@@ -58,8 +64,8 @@ export default async function SettingsPage() {
 			heading: 'Cards and devices',
 			rows: [
 				{ href: '/profiles', label: 'My cards', text: 'Make, edit, copy or restore cards', Icon: Contact },
-				{ href: '/settings/account/tag', label: 'ISCE tag', text: 'The @tag people use to find and pay you', Icon: AtSign },
-				{ href: '/devices', label: 'Devices', text: 'NFC cards and wristbands paired to your cards', Icon: Nfc },
+				{ href: '/settings/account/tag', label: 'ISCE tag', text: tag ? `@${tag}` : 'The @tag people use to find and pay you', Icon: AtSign },
+				{ href: '/devices', label: 'Devices', text: paired ? `${paired} paired to your cards` : 'NFC cards and wristbands paired to your cards', Icon: Nfc },
 				{ href: '/settings/connect-config', label: 'Look and layout', text: 'Style, colour and section order', Icon: Layers },
 			],
 		},
@@ -144,6 +150,8 @@ export default async function SettingsPage() {
 					</div>
 				</section>
 			))}
+
+			<DownloadData />
 
 			<section className={`${PANEL} flex flex-wrap items-center justify-between gap-4 p-5`}>
 				<p className='max-w-[460px] text-sm text-[#B8B5AE]'>

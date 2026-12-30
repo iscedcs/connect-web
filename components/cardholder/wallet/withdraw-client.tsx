@@ -28,6 +28,7 @@ type Step = 'amount' | 'pin' | 'success' | 'error';
 
 const WITHDRAWAL_FEE = 100;
 const MIN_WITHDRAWAL = 500;
+const QUICK_AMOUNTS = [5000, 20000, 50000];
 
 function formatNaira(value: number): string {
 	return `₦${value.toLocaleString('en-NG', {
@@ -45,12 +46,14 @@ function maskAccount(accountNumber: string): string {
 
 interface WithdrawClientProps {
 	kycAccount: KycBankAccount;
+	bankName?: string;
 	walletId: string;
 	balance: number;
 }
 
 export default function WithdrawClient({
 	kycAccount,
+	bankName,
 	balance,
 }: WithdrawClientProps) {
 	const router = useRouter();
@@ -190,7 +193,7 @@ export default function WithdrawClient({
 									</p>
 									<p className='text-xs text-[#9A9A9A]'>
 										{maskAccount(kycAccount.accountNumber)}{' '}
-										&middot; Bank {kycAccount.bankCode}
+										&middot; {bankName ?? `Bank ${kycAccount.bankCode}`}
 									</p>
 								</div>
 							</div>
@@ -237,6 +240,23 @@ export default function WithdrawClient({
 									className='text-3xl font-semibold bg-transparent border-none outline-none text-center w-44 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'
 									autoFocus
 								/>
+							</div>
+
+							<div className='flex flex-wrap justify-center gap-2 pt-1'>
+								{[...QUICK_AMOUNTS, Math.floor(balance - WITHDRAWAL_FEE)].map((value, i) => (
+									<button
+										key={i}
+										type='button'
+										disabled={value < MIN_WITHDRAWAL || value + WITHDRAWAL_FEE > balance}
+										onClick={() => {
+											setAmount(String(value));
+											setAmountError('');
+										}}
+										className='min-h-10 rounded-full border border-white/12 px-4 text-sm font-medium text-[#C9C6BF] hover:bg-white/8 disabled:opacity-40'
+									>
+										{i === QUICK_AMOUNTS.length ? 'All' : `₦${value.toLocaleString('en-NG')}`}
+									</button>
+								))}
 							</div>
 
 							{/* Fee breakdown */}

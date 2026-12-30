@@ -4,6 +4,22 @@ import { URLS } from '@/lib/const';
 const BASE =
 	process.env.CONNECT_API_URL || process.env.NEXT_PUBLIC_CONNECT_API_URL;
 
+/** Save someone by hand to the owner's card. */
+export async function addReceivedContact({
+	profileId,
+	accessToken,
+	contact,
+}: {
+	profileId: string;
+	accessToken: string;
+	contact: Record<string, string>;
+}) {
+	const res = await http.post(`${BASE}/api/profiles/${profileId}/contact`, contact, {
+		headers: { Authorization: `Bearer ${accessToken}` },
+	});
+	return res.data;
+}
+
 export async function fetchReceivedContacts({
 	profileId,
 	accessToken,
