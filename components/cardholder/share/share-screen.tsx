@@ -68,6 +68,25 @@ export default function ShareScreen({
     };
   }, [cardUrl, vcard]);
 
+  async function downloadSvg() {
+    const svg = await QRCode.toString(kind === "link" ? `${cardUrl}?scan=1` : vcard, { type: "svg", margin: 1 });
+    const href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = fileName.replace(/png$/, "svg");
+    a.click();
+    URL.revokeObjectURL(href);
+  }
+
+  const url = encodeURIComponent(cardUrl);
+  const message = encodeURIComponent(`${profile.name || "My"} LYNCON card`);
+  const shareTargets = [
+    ["WhatsApp", `https://wa.me/?text=${message}%20${url}`],
+    ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${url}`],
+    ["X", `https://twitter.com/intent/tweet?text=${message}&url=${url}`],
+    ["Email", `mailto:?subject=${message}&body=${url}`],
+  ];
+
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(cardUrl);
@@ -132,9 +151,14 @@ export default function ShareScreen({
         </p>
 
         {image && (
-          <a href={image} download={fileName} className={GHOST}>
-            <Download className="h-4 w-4" /> Download QR code
-          </a>
+          <div className="flex flex-wrap justify-center gap-2">
+            <a href={image} download={fileName} className={GHOST}>
+              <Download className="h-4 w-4" /> Download PNG
+            </a>
+            <button type="button" onClick={downloadSvg} className={GHOST}>
+              <Download className="h-4 w-4" /> Download SVG
+            </button>
+          </div>
         )}
       </section>
 
@@ -155,6 +179,15 @@ export default function ShareScreen({
               </button>
             )}
           </div>
+          {cardUrl && (
+            <div className="flex flex-wrap gap-2">
+              {shareTargets.map(([label, href]) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={GHOST}>
+                  {label}
+                </a>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className={`${PANEL} flex flex-col gap-3 p-5`}>

@@ -207,7 +207,7 @@ export default function ReferralClient({
       <PageTitle
         eyebrow="Earn & pay"
         title="Referrals"
-        text="Invite people to LYNCON and earn for each one who verifies their account."
+        text="Invite people to LYNCON and earn ₦500 for each card they buy."
       />
       {/* Hero & Referral Code Card */}
       <div className="relative overflow-hidden rounded-[20px] border border-white/10 bg-[#131313] p-6 md:p-8">
@@ -219,8 +219,8 @@ export default function ReferralClient({
             </h2>
             <p className="text-sm md:text-base text-[#9A9A9A] leading-relaxed">
               Invite your friends to LYNCON. They get access to seamless digital
-              cards and payments, and you earn a cash bonus for every friend who
-              verifies their account.
+              cards and payments, and you earn ₦500 for each card they buy.
+              Approved business referrers earn their own agreed rate.
             </p>
           </div>
 
@@ -416,15 +416,13 @@ export default function ReferralClient({
           </p>
         ) : referralList.length === 0 ? (
           <p className="text-sm text-[#9A9A9A]">
-            No one has signed up with your code yet. Share your link above —
-            every friend who verifies their account and makes a purchase adds to
-            your earnings.
+            No one has signed up with your code yet. Share your link above — every
+            card a friend buys adds to your earnings.
           </p>
         ) : (
           <>
             <p className="text-sm text-[#9A9A9A]">
-              Every friend who verifies their account and makes a purchase adds
-              to your earnings above.
+              Every card a friend buys adds to your earnings above.
             </p>
 
             <ul className="divide-y divide-white/5">

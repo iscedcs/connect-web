@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import {
   Calendar,
@@ -17,12 +17,12 @@ import { EventCard } from "@/components/customer/event-card";
 import { InlineRenderer } from "@/components/customer/inline-renderers/inline-renderer";
 import { getFaviconFromUrl, getFileType } from "@/lib/connect-links/get-favicon";
 import { SOCIAL_PLATFORMS } from "@/lib/connect-social/detect-platform";
-import type { CardStyle } from "@/lib/public-card/theme";
+import { URLS } from "@/lib/const";
 
 type Tab = "connect" | "store" | "events";
 
 type Props = {
-  variant: CardStyle;
+  variant: "classic" | "spotlight";
   themeVars: CSSProperties;
   connectItems: any[];
   events: any[];
@@ -31,6 +31,7 @@ type Props = {
   /** card code or slug, used for sub-pages */
   id: string;
   basePath: "/p" | "/customer";
+  preview?: boolean;
 };
 
 const isYouTubeUrl = (url?: string) => Boolean(url && /youtube\.com|youtu\.be/i.test(url));
@@ -65,7 +66,7 @@ function IconBox({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function CardTabs({ variant, themeVars, connectItems, events, shop, shopStore, id, basePath }: Props) {
+export default function CardTabs({ variant, themeVars, connectItems, events, shop, shopStore, id, basePath, preview }: Props) {
   const spot = variant === "spotlight";
   const [active, setActive] = useState<Tab>("connect");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -74,6 +75,14 @@ export default function CardTabs({ variant, themeVars, connectItems, events, sho
   const tabs: { key: Tab; label: string }[] = [{ key: "connect", label: "Connect" }];
   if (shop.length > 0) tabs.push({ key: "store", label: "Store" });
   if (events.length > 0) tabs.push({ key: "events", label: "Events" });
+
+  const counted = useRef(new Set<string>());
+  /** Tells the owner a link was tapped, once per visit, without making the visitor wait. */
+  const countTap = (linkId?: string) => {
+    if (preview || !linkId || counted.current.has(linkId)) return;
+    counted.current.add(linkId);
+    navigator.sendBeacon?.(`${process.env.NEXT_PUBLIC_CONNECT_API_URL}${URLS.links.click.replace("{id}", linkId)}`);
+  };
 
   const toggle = (itemId: string) => setOpenId((cur) => (cur === itemId ? null : itemId));
 
@@ -103,8 +112,23 @@ export default function CardTabs({ variant, themeVars, connectItems, events, sho
 
   const Row = ({ item, icon }: { item: any; icon?: React.ReactNode }) => (
     <div className="flex flex-col gap-2">
-      <button type="button" onClick={() => toggle(item.id)} aria-expanded={openId === item.id} className={`${rowBase} cursor-pointer`}>
-        <IconBox>{icon ?? <Link2 className="h-5 w-5" />}</IconBox>
+      <button
+        type="button"
+        onClick={() => {
+          if (openId !== item.id) countTap(item.linkId);
+          toggle(item.id);
+        }}
+        aria-expanded={openId === item.id}
+        className={`${rowBase} cursor-pointer`}
+      >
+        <IconBox>
+          {item.picture ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={item.picture} alt="" className="h-full w-full rounded-[14px] object-cover" />
+          ) : (
+            icon ?? <Link2 className="h-5 w-5" />
+          )}
+        </IconBox>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-semibold">{item.title || item.label}</span>
           <span className="mt-0.5 block truncate text-[13px] text-[var(--c-fa)]">{item.username || resolveUrl(item.url)}</span>
@@ -215,6 +239,7 @@ export default function CardTabs({ variant, themeVars, connectItems, events, sho
             <a
               key={b.id}
               href={b.url}
+              onClick={() => countTap(b.linkId)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3.5 rounded-3xl border border-[color-mix(in_srgb,var(--c-ac)_40%,transparent)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--c-ac)_25%,transparent),color-mix(in_srgb,var(--c-ac)_5%,transparent))] p-4 text-[var(--c-tx)]"

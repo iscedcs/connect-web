@@ -5,6 +5,8 @@ export interface ReceivedContact {
   email?: string | null;
   phone?: string | null;
   note?: string | null;
+  /** How it arrived; absent on older rows. */
+  source?: "LEFT_ON_CARD" | "ADDED_BY_OWNER" | null;
   createdAt: string;
   contactProfile?: {
     name?: string | null;

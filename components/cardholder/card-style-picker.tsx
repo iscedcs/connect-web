@@ -1,15 +1,26 @@
 'use client';
 
-import { useState } from 'react';
-import { Check, ExternalLink } from 'lucide-react';
-import { toast } from 'sonner';
-import { URLS } from '@/lib/const';
+import { useEffect, useState } from 'react';
+import { Lock } from 'lucide-react';
+import { THEMED_PALETTES, isThemedStyle, normalizeCardStyle, type CardStyle as Style, type ThemedStyle } from '@/lib/public-card/theme';
 
-type Style = 'classic' | 'spotlight';
+/** A thumbnail in the look's own colours. */
+function MiniThemed({ style }: { style: ThemedStyle }) {
+	const p = THEMED_PALETTES[style];
+	return (
+		<div aria-hidden className='relative h-[150px] w-[88px] shrink-0 overflow-hidden rounded-[10px] border border-white/10' style={{ background: p.bg }}>
+			<div className='h-6' style={{ background: p.ac }} />
+			<div className='mx-auto -mt-2.5 h-5 w-5 rounded-full border-2' style={{ background: p.surf2, borderColor: p.bg }} />
+			<div className='mx-auto mt-1.5 h-[5px] w-8 rounded' style={{ background: p.tx }} />
+			<div className='mx-1.5 mt-2 h-3' style={{ background: p.ac, borderRadius: p.radius }} />
+			<div className='mx-1.5 mt-1 h-3 border' style={{ background: p.surf, borderColor: p.bd, borderRadius: p.radius }} />
+		</div>
+	);
+}
 
 function MiniClassic() {
 	return (
-		<div aria-hidden className='relative h-[190px] w-[112px] shrink-0 overflow-hidden rounded-[14px] border border-white/10 bg-[#08080C]'>
+		<div aria-hidden className='relative h-[150px] w-[88px] shrink-0 overflow-hidden rounded-[14px] border border-white/10 bg-[#08080C]'>
 			<div className='h-[54px] bg-[linear-gradient(150deg,#7B93FFcc,#7B93FF33)]' />
 			<div className='-mt-[19px] ml-2.5 h-[38px] w-[38px] rounded-full border-[3px] border-[#7B93FF] bg-[#444]' />
 			<div className='ml-2.5 mt-2 h-2 w-[62px] rounded bg-white' />
@@ -28,7 +39,7 @@ function MiniClassic() {
 
 function MiniSpotlight() {
 	return (
-		<div aria-hidden className='relative h-[190px] w-[112px] shrink-0 overflow-hidden rounded-[14px] border border-white/10 bg-[#0D0B09]'>
+		<div aria-hidden className='relative h-[150px] w-[88px] shrink-0 overflow-hidden rounded-[14px] border border-white/10 bg-[#0D0B09]'>
 			<div className='h-24 bg-[radial-gradient(120%_90%_at_50%_20%,#6a5238,#2b2017_60%,#120d09)]' />
 			<div className='absolute left-2.5 top-[60px]'>
 				<div className='h-[9px] w-14 rounded bg-[#FFF8EE]' />
@@ -43,106 +54,78 @@ function MiniSpotlight() {
 	);
 }
 
-const OPTIONS: { key: Style; name: string; tag?: string; text: string }[] = [
-	{ key: 'classic', name: 'Classic', tag: 'Default', text: 'Cover, round photo, clean list of your links. Calm and easy to read.' },
+const OPTIONS: { key: Style; name: string; text: string }[] = [
+	{ key: 'classic', name: 'Classic', text: 'Cover, round photo, clean list of your links. Calm and easy to read.' },
 	{ key: 'spotlight', name: 'Spotlight', text: 'Your photo fills the top with your name over it. Bold, with big buttons and tiles.' },
+	{ key: 'clean', name: 'Clean', text: 'White and blue. For professionals and firms.' },
+	{ key: 'bold', name: 'Bold', text: 'Yellow and black with a large name. For promoters.' },
+	{ key: 'midnight', name: 'Midnight', text: 'Deep navy, centred. For DJs and artists.' },
+	{ key: 'naija', name: 'Naija', text: 'Green, pink and pattern. For fashion and events.' },
+	{ key: 'studio', name: 'Studio', text: 'A tall photo and elegant type. For photographers.' },
+	{ key: 'warm', name: 'Warm', text: 'Soft cream and terracotta. For coaches and wellness.' },
+	{ key: 'corporate', name: 'Corporate', text: 'A navy letterhead. For company staff.' },
+	{ key: 'craft', name: 'Craft', text: 'Kraft paper and serif type. For makers and artisans.' },
 ];
 
-/** Owner picks how the public card looks. Saved on the profile (cardStyle). */
+/** Owner picks how the public card looks. The card form saves the choice. */
 export default function CardStylePicker({
-	profileId,
-	accessToken,
-	current,
+	value,
+	saved,
+	onChange,
 	slug,
 }: {
-	profileId: string;
-	accessToken: string;
-	current?: string | null;
+	value: Style;
+	saved: Style;
+	onChange: (style: Style) => void;
 	slug?: string | null;
 }) {
-	const saved: Style = current === 'spotlight' ? 'spotlight' : 'classic';
-	const [savedStyle, setSavedStyle] = useState<Style>(saved);
-	const [picked, setPicked] = useState<Style>(saved);
-	const [busy, setBusy] = useState(false);
-	const changed = picked !== savedStyle;
-
-	async function save() {
-		setBusy(true);
-		try {
-			const res = await fetch(
-				`${process.env.NEXT_PUBLIC_CONNECT_API_URL}${URLS.multi_profile.update_one.replace('{profileId}', profileId)}`,
-				{
-					method: 'PATCH',
-					headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
-					body: JSON.stringify({ cardStyle: picked }),
-				},
-			);
-			const json = await res.json();
-			if (!res.ok || json?.success === false) throw new Error(json?.message || 'Could not save');
-			setSavedStyle(picked);
-			toast.success('Card style saved');
-		} catch (e: any) {
-			toast.error(e.message || 'Could not save card style');
-		} finally {
-			setBusy(false);
-		}
-	}
+	/** The themed looks are Pro Plus; the API refuses them otherwise. */
+	const [premium, setPremium] = useState(false);
+	useEffect(() => {
+		fetch('/api/subscriptions/limits')
+			.then((r) => r.json())
+			.then((j) => setPremium(j?.data?.limits?.themeCustomization === 'full'))
+			.catch(() => {});
+	}, []);
 
 	return (
-		<section className='px-4 pb-6' aria-labelledby='card-style-title'>
-			<h2 id='card-style-title' className='text-lg font-bold'>Card style</h2>
-			<p className='mb-4 mt-1 text-sm leading-relaxed text-white/70'>
-				Choose how your public card looks to people who tap or scan it.
-			</p>
-			<div role='radiogroup' aria-label='Card style' className='flex flex-col gap-3'>
+		<div className='flex flex-col gap-3'>
+			<div role='radiogroup' aria-label='Card look' className='grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-2.5'>
 				{OPTIONS.map((o) => {
-					const on = picked === o.key;
+					const on = value === o.key;
+					const locked = !premium && isThemedStyle(o.key) && o.key !== saved;
 					return (
 						<button
 							key={o.key}
 							type='button'
 							role='radio'
 							aria-checked={on}
-							onClick={() => setPicked(o.key)}
-							className={`flex items-center gap-3.5 rounded-[22px] bg-white/[0.06] p-3.5 text-left ${on ? 'border-2 border-white' : 'border border-white/15'}`}
+							disabled={locked}
+							title={locked ? `${o.text} Part of Pro Plus.` : o.text}
+							onClick={() => onChange(o.key)}
+							className={`flex flex-col items-center gap-2 rounded-2xl p-2.5 disabled:opacity-55 ${on ? 'border-2 border-cp-primary' : 'border border-white/14 hover:bg-white/5'}`}
 						>
-							{o.key === 'classic' ? <MiniClassic /> : <MiniSpotlight />}
-							<span className='min-w-0 flex-1'>
-								<span className='flex items-center'>
-									<span className='text-lg font-bold'>{o.name}</span>
-									{o.tag && <span className='ml-2 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold text-white/70'>{o.tag}</span>}
-								</span>
-								<span className='mt-1.5 block text-[13px] leading-relaxed text-white/70'>{o.text}</span>
-							</span>
-							<span
-								aria-hidden
-								className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${on ? 'bg-white text-black' : 'border-2 border-white/50'}`}
-							>
-								{on && <Check className='h-3.5 w-3.5' strokeWidth={3} />}
+							{isThemedStyle(o.key) ? <MiniThemed style={o.key} /> : o.key === 'classic' ? <MiniClassic /> : <MiniSpotlight />}
+							<span className='flex items-center gap-1 text-[13px] font-semibold'>
+								{locked && <Lock className='h-3 w-3' aria-label='Pro Plus' />}
+								{o.name}
 							</span>
 						</button>
 					);
 				})}
 			</div>
-			{slug && (
-				<a
-					href={`/p/${slug}`}
-					target='_blank'
-					rel='noopener noreferrer'
-					className='mt-4 flex h-12 items-center justify-center gap-2 rounded-[14px] border border-white/15 text-[15px] font-semibold'
-				>
-					<ExternalLink className='h-4 w-4' /> Preview on my card
-				</a>
-			)}
-			<p className='mt-3 text-xs text-white/60'>Your colour theme works with both styles. Preview shows the saved style.</p>
-			<button
-				type='button'
-				disabled={!changed || busy}
-				onClick={save}
-				className='mt-4 h-14 w-full rounded-2xl bg-white text-base font-bold text-black disabled:opacity-45'
-			>
-				{busy ? 'Saving...' : changed ? 'Save card style' : 'Saved'}
-			</button>
-		</section>
+			<p className='text-[13px] text-[#9A9A9A]'>
+				{OPTIONS.find((o) => o.key === value)?.text}{' '}
+				{slug && (
+					<a href={`/p/${slug}`} target='_blank' rel='noopener noreferrer' className='text-cp-primary hover:underline'>
+						Open my saved card
+					</a>
+				)}
+			</p>
+			<p className='text-[13px] text-[#9A9A9A]'>
+				Colours and section order are in{' '}
+				<a href='/settings/connect-config' className='text-cp-primary hover:underline'>Look &amp; layout</a>.
+			</p>
+		</div>
 	);
 }

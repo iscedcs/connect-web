@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { visitorCountry } from '@/lib/visitor-country';
 
 export async function GET(request: NextRequest) {
 	const searchParams = request.nextUrl.searchParams;
@@ -25,6 +26,7 @@ export async function GET(request: NextRequest) {
 					deviceId: id,
 					deviceType: deviceType || null,
 					referrer: referrer,
+					country: visitorCountry(request.headers),
 					method: scan === '1' ? 'SCAN' : 'TAP',
 				}),
 			}).catch(() => {});

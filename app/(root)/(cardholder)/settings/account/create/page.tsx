@@ -8,7 +8,7 @@ export default async function CreateProfilePage() {
   if ("error" in auth || auth.isExpired) redirect("/");
 
   return (
-    <Screen narrow>
+    <Screen>
       <CreateProfileClient
         accessToken={auth.accessToken}
         defaultValues={{

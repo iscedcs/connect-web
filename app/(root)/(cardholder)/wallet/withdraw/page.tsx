@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { getWalletStatus, getMyKycBankAccount } from '@/lib/services/wallet';
+import { getWalletStatus, getMyKycBankAccount, listBanks } from '@/lib/services/wallet';
 import WithdrawClient from '@/components/cardholder/wallet/withdraw-client';
 
 export default async function WithdrawPage() {
@@ -11,9 +11,10 @@ export default async function WithdrawPage() {
 		redirect('/auth/login?redirect=/wallet/withdraw');
 	}
 
-	const [walletStatus, kycAccount] = await Promise.all([
+	const [walletStatus, kycAccount, banks] = await Promise.all([
 		getWalletStatus(accessToken),
 		getMyKycBankAccount(accessToken),
+		listBanks(),
 	]);
 
 	// Guard: must have a verified wallet
@@ -39,6 +40,7 @@ export default async function WithdrawPage() {
 				...kycAccount,
 				accountName: kycAccount.accountName ?? 'Account Holder',
 			}}
+			bankName={banks.find((b) => b.code === kycAccount.bankCode)?.name}
 			walletId={walletStatus.walletId!}
 			balance={balance}
 		/>

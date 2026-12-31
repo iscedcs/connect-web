@@ -18,12 +18,15 @@ export default function ProfileList({
   cardLimit,
   planName,
   tag,
+  bindings,
 }: {
   profiles: Profile[];
   accessToken: string;
   cardLimit?: LimitValue;
   planName?: string;
   tag: string | null;
+  /** Missing when the API call failed; the cards then say nothing about devices. */
+  bindings?: { profileId: string }[];
 }) {
   const router = useRouter();
   const [list, setList] = useState<Profile[]>(profiles);
@@ -80,6 +83,7 @@ export default function ProfileList({
               key={profile.id}
               profile={profile}
               index={index}
+              devices={bindings?.filter((b) => b.profileId === profile.id).length}
               accessToken={accessToken}
               onUpdated={refresh}
             />

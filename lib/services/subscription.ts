@@ -206,6 +206,36 @@ export async function cancelSubscription(
 	}
 }
 
+/** Turn automatic renewal on or off. The plan and its dates don't change. */
+export async function setAutoRenew(
+	accessToken: string,
+	enabled: boolean,
+): Promise<MutationResult> {
+	if (!CONNECT_API_URL || !accessToken) {
+		return { success: false, status: 503, message: 'Service unavailable' };
+	}
+	try {
+		const res = await fetch(`${CONNECT_API_URL}${URLS.subscription.auto_renew}`, {
+			method: 'PATCH',
+			headers: {
+				Authorization: `Bearer ${accessToken}`,
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify({ enabled }),
+			cache: 'no-store',
+		});
+		const json = await readEnvelope<unknown>(res);
+		return {
+			success: res.ok && json.success !== false,
+			status: res.status,
+			message: json.message || (res.ok ? 'Saved' : 'Could not save'),
+			data: json.data,
+		};
+	} catch (err) {
+		return transportFailure('auto-renew', err);
+	}
+}
+
 /**
  * Start a checkout session for a paid plan.
  *

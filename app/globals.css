@@ -246,3 +246,7 @@
 html {
 	scroll-behavior: smooth;
 }
+/* Themed public cards set their own corners; circles and pills stay round. */
+main[data-card-themed] :is([class*="rounded-2xl"], [class*="rounded-3xl"], [class*="rounded-xl"], [class*="rounded-[1"], [class*="rounded-[2"]):not([class*="rounded-[56px"], header *) {
+  border-radius: var(--c-r);
+}
