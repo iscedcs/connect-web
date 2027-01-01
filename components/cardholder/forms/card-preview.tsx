@@ -55,7 +55,7 @@ export default function CardPreview({
 							{photo ? '' : initials(name)}
 						</span>
 						<span className='w-full break-words text-[19px] font-bold leading-tight'>{name || 'Your name'}</span>
-						{position && <span className='w-full truncate text-[13px] text-[var(--c-mu)]'>{position}</span>}
+						{position && <span className='line-clamp-2 w-full text-[13px] text-[var(--c-mu)]'>{position}</span>}
 						{bio && <span className='line-clamp-3 text-xs leading-relaxed text-[var(--c-mu)]'>{bio}</span>}
 						<span className='mt-1 flex h-[42px] w-full items-center justify-center rounded-full bg-[var(--c-ac)] text-sm font-semibold text-[var(--c-on)]'>
 							Save contact

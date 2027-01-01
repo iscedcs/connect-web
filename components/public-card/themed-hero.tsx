@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BadgeCheck, MapPin } from "lucide-react";
 import type { ThemedStyle } from "@/lib/public-card/theme";
+import { roleLine } from "@/lib/public-card/role-line";
 
 const isUrl = (v?: string) => Boolean(v && (v.startsWith("http") || v.startsWith("/")));
 
@@ -86,7 +87,7 @@ export default function ThemedHero({ profile, style }: { profile: any; style: Th
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-48 bg-[linear-gradient(0deg,rgba(20,19,17,.85),transparent)]" />
           <div className="absolute inset-x-7 bottom-6 text-white">
             {name}
-            {profile.position && <p className="mt-2 text-[14px] uppercase tracking-[0.15em]">{profile.position}</p>}
+            {roleLine(profile) && <p className="mt-2 text-[14px] uppercase tracking-[0.15em]">{roleLine(profile)}</p>}
           </div>
         </div>
         <div className="flex flex-col gap-2 px-5 pt-5">{details}</div>
@@ -102,7 +103,7 @@ export default function ThemedHero({ profile, style }: { profile: any; style: Th
           {picture}
           <div className="min-w-0">
             {name}
-            {profile.position && <p className="mt-1.5 text-[15px] opacity-80">{profile.position}</p>}
+            {roleLine(profile) && <p className="mt-1.5 text-[15px] opacity-80">{roleLine(profile)}</p>}
           </div>
         </div>
         <div className="flex flex-col gap-2 px-5 pt-5">{details}</div>
@@ -119,11 +120,11 @@ export default function ThemedHero({ profile, style }: { profile: any; style: Th
       <div className={`relative -mt-12 flex flex-col gap-2.5 px-6 ${centred ? "items-center text-center" : "items-start"}`}>
         {picture}
         {name}
-        {profile.position && (
+        {roleLine(profile) && (
           <p
             className={`text-base font-semibold text-[var(--c-ac)] ${style === "craft" ? "uppercase tracking-wider" : ""}`}
           >
-            {profile.position}
+            {roleLine(profile)}
           </p>
         )}
         {details}

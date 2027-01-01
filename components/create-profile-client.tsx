@@ -90,6 +90,7 @@ export default function CreateProfileClient({
 					};
 
 					if (slug) payload.slug = slug;
+					if (data.company?.trim()) payload.company = data.company.trim();
 
 					if (profilePhotoUrl) payload.profilePhoto = profilePhotoUrl;
 					if (coverPhotoUrl) payload.coverPhoto = coverPhotoUrl;

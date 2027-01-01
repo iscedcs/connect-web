@@ -21,6 +21,7 @@ import { ArrowLeft, Check, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { roleLine } from '@/lib/public-card/role-line';
 
 type Props = {
 	defaultValues?: Partial<EditProfileInput>;
@@ -67,6 +68,7 @@ export default function EditProfileForm({
 			name: '',
 			slug: '',
 			position: '',
+			company: '',
 			bio: '',
 			address: '',
 
@@ -82,6 +84,7 @@ export default function EditProfileForm({
 				name: defaultValues.name ?? '',
 				slug: defaultValues.slug ?? '',
 				position: defaultValues.position ?? '',
+				company: defaultValues.company ?? '',
 				bio: defaultValues.bio ?? '',
 				address: defaultValues.address ?? '',
 				profileImage: defaultValues.profileImage ?? null,
@@ -92,6 +95,7 @@ export default function EditProfileForm({
 		defaultValues?.name,
 		defaultValues?.slug,
 		defaultValues?.position,
+		defaultValues?.company,
 		defaultValues?.bio,
 		defaultValues?.address,
 		defaultValues?.profileImage,
@@ -109,7 +113,7 @@ export default function EditProfileForm({
 		}
 	});
 
-	const [name, position, bio, profileImage, coverImage] = form.watch(['name', 'position', 'bio', 'profileImage', 'coverImage']);
+	const [name, position, company, bio, profileImage, coverImage] = form.watch(['name', 'position', 'company', 'bio', 'profileImage', 'coverImage']);
 	const photoUrl = usePictureUrl(profileImage);
 	const coverUrl = usePictureUrl(coverImage);
 
@@ -182,7 +186,7 @@ export default function EditProfileForm({
 							control={form.control}
 							name='name'
 							render={({ field }) => (
-								<FormItem>
+								<FormItem className='sm:col-span-2'>
 									<p className={LABEL}>Full name</p>
 									<FormControl>
 										<Input {...field} value={field.value ?? ''} placeholder='Your name' className={INPUT} aria-invalid={!!form.formState.errors.name} />
@@ -199,6 +203,19 @@ export default function EditProfileForm({
 									<p className={LABEL}>Job or role</p>
 									<FormControl>
 										<Input {...field} value={field.value ?? ''} placeholder='e.g. Fashion designer' className={INPUT} aria-invalid={!!form.formState.errors.position} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name='company'
+							render={({ field }) => (
+								<FormItem>
+									<p className={LABEL}>Company or business</p>
+									<FormControl>
+										<Input {...field} maxLength={120} value={field.value ?? ''} placeholder='e.g. Adaeze Stitches' className={INPUT} aria-invalid={!!form.formState.errors.company} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -306,7 +323,7 @@ export default function EditProfileForm({
 
 				<CardPreview
 					name={name ?? ''}
-					position={position ?? ''}
+					position={roleLine({ position, company })}
 					bio={bio ?? ''}
 					photo={photoUrl}
 					cover={coverUrl}

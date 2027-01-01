@@ -58,6 +58,7 @@ export default function ProfileClient({
 				name: profile?.name ?? '',
 				slug: profile?.slug ?? '',
 				position: profile?.position ?? '',
+				company: profile?.company ?? '',
 				bio: profile?.description ?? '',
 				address:
 					profile?.address?.street ??
@@ -218,6 +219,8 @@ export default function ProfileClient({
 						if (slug) payload.slug = slug;
 						// Sent only when changed, so an older API still saves the rest.
 						if (style !== savedStyle) payload.cardStyle = style;
+						if ((data.company ?? '') !== (profile?.company ?? ''))
+							payload.company = data.company ?? '';
 
 						if (profilePhotoUrl)
 							payload.profilePhoto = profilePhotoUrl;
