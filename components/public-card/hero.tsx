@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BadgeCheck, MapPin } from "lucide-react";
 import { COVER_PHOTOS } from "@/lib/const";
+import { roleLine } from "@/lib/public-card/role-line";
 
 function hashCode(str: string): number {
   let hash = 0;
@@ -70,8 +71,8 @@ export function ClassicHero({ profile, seed }: { profile: any; seed: string }) {
           {profile.name}
           {profile.verifiedBadge && <Verified />}
         </h1>
-        {profile.position && (
-          <p className="mt-1.5 text-[15px] font-medium text-[var(--c-mu)]">{profile.position}</p>
+        {roleLine(profile) && (
+          <p className="mt-1.5 text-[15px] font-medium text-[var(--c-mu)]">{roleLine(profile)}</p>
         )}
         {profile.location && (
           <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-[var(--c-fa)]">
@@ -117,7 +118,7 @@ export function SpotlightHero({ profile, isArtisan }: { profile: any; isArtisan:
             {firstLine}
             {lastLine && (<><br />{lastLine}</>)}
           </h1>
-          {profile.position && <p className="mt-2.5 text-base font-medium text-[var(--c-mu)]">{profile.position}</p>}
+          {roleLine(profile) && <p className="mt-2.5 text-base font-medium text-[var(--c-mu)]">{roleLine(profile)}</p>}
           <div className="mt-2.5 flex flex-wrap gap-2">
             {profile.location && (
               <span className="inline-flex h-[30px] items-center gap-1.5 rounded-full border border-[var(--c-bd)] bg-white/10 px-3 text-[12.5px] font-semibold text-[var(--c-tx)] backdrop-blur">

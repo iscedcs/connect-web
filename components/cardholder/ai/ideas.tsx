@@ -7,7 +7,7 @@ const FILL_CARD = {
 	Icon: FileText,
 	title: 'Fill in your card',
 	message:
-		'Here is my CV or business card. Fill in my LYNCON card with my name, job title, short bio, city, phone, email, socials and website. Leave out my home address, date of birth and anyone else’s details. Show me everything before you save.',
+		'Here is my CV or business card. Fill in my LYNCON card with my name, job title, company, short bio, city, phone, email, socials and website. Leave out my home address, date of birth and anyone else’s details. Show me everything before you save.',
 };
 const NEW_NUMBER = {
 	Icon: Phone,

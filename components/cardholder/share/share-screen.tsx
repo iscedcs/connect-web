@@ -21,7 +21,7 @@ export default function ShareScreen({
   socials,
 }: {
   slug: string;
-  profile: { name?: string; position?: string; bio?: string };
+  profile: { name?: string; position?: string; company?: string; bio?: string };
   contact?: { primary?: { email?: string; phone_number?: string } };
   links: ShareLink[];
   socials: ShareLink[];
@@ -44,6 +44,7 @@ export default function ShareScreen({
       buildVCard({
         name: profile.name,
         title: profile.position,
+        company: profile.company,
         bio: profile.bio,
         email: contact?.primary?.email,
         phone: contact?.primary?.phone_number,

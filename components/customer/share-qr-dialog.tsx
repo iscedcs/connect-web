@@ -26,6 +26,7 @@ type Props = {
 		name?: string;
 		profilePhoto?: string;
 		position?: string;
+		company?: string;
 		title?: string;
 		role?: string;
 		bio?: string;
@@ -53,6 +54,7 @@ function toSafeText(value?: string) {
 export function buildVCard({
 	name,
 	title,
+	company,
 	role,
 	bio,
 	email,
@@ -63,6 +65,7 @@ export function buildVCard({
 }: {
 	name?: string;
 	title?: string;
+	company?: string;
 	role?: string;
 	bio?: string;
 	email?: string;
@@ -74,6 +77,7 @@ export function buildVCard({
 	const lines: string[] = ['BEGIN:VCARD', 'VERSION:3.0'];
 
 	if (name) lines.push(`FN:${toSafeText(name)}`);
+	if (company) lines.push(`ORG:${toSafeText(company).replace(/[\\;,]/g, '\\$&')}`);
 	if (title) lines.push(`TITLE:${toSafeText(title)}`);
 	if (role) lines.push(`ROLE:${toSafeText(role)}`);
 	if (email) lines.push(`EMAIL;TYPE=INTERNET:${email}`);
@@ -158,6 +162,7 @@ export default function ShareQrDialog({
 		return buildVCard({
 			name: profile?.name,
 			title: profile?.title ?? profile?.position,
+			company: profile?.company,
 			role: profile?.role,
 			bio: profile?.bio ?? profile?.description,
 			email: contact?.primary?.email,

@@ -3,6 +3,7 @@ import { CardNotAvailable } from "@/components/public-card/states";
 import { fetchPublicProfileUnified } from "@/lib/services/public-profile";
 import { COVER_PHOTOS } from "@/lib/const";
 import type { Metadata } from "next";
+import { roleLine } from "@/lib/public-card/role-line";
 
 /** Profile visibility - will be fetched from user settings in future */
 const profileIsPublic = false;
@@ -43,7 +44,7 @@ export async function generateMetadata({
 	const title = `${profile.name} | LYNCON`;
 	const description =
 		profile.bio ||
-		`${profile.name}${profile.position ? ` - ${profile.position}` : ""}. Connect with me on LYNCON.`;
+		`${profile.name}${roleLine(profile) ? ` - ${roleLine(profile)}` : ""}. Connect with me on LYNCON.`;
 	const fallbackCover = COVER_PHOTOS[hashCode(id) % COVER_PHOTOS.length];
 	const ogImage =
 		profile.coverPhoto?.startsWith("http") ? profile.coverPhoto

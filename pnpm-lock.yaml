@@ -194,6 +194,9 @@ importers:
       recharts:
         specifier: 2.15.4
         version: 2.15.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      sharp:
+        specifier: ^0.34.5
+        version: 0.34.5
       socket.io-client:
         specifier: ^4.8.3
         version: 4.8.3
@@ -234,9 +237,6 @@ importers:
       eslint:
         specifier: ^9.37.0
         version: 9.39.5(jiti@2.7.0)
-      sharp:
-        specifier: ^0.34.5
-        version: 0.34.5
       tailwindcss:
         specifier: ^4
         version: 4.3.2

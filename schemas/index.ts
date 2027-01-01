@@ -13,6 +13,7 @@ export const editProfileSchema = z.object({
 		.optional()
 		.or(z.literal('')),
 	position: z.string().optional(),
+	company: z.string().max(120, 'Company name should be 120 characters or fewer').optional(),
 	bio: z
 		.string()
 		.max(160, 'Bio should be short (≤160 characters)')
